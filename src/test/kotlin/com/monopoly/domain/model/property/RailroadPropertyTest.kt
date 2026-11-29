@@ -125,4 +125,16 @@ class RailroadPropertyTest : StringSpec({
 
         railroad.priceValue shouldBe Money(200)
     }
+
+    // TC-RAILROAD-009: Railroad rent value
+    "Railroad rent value should be the rent with 1 railroad ($25)" {
+        val railroad =
+            RailroadProperty(
+                name = "Reading Railroad",
+                position = 5,
+                price = 200,
+            )
+
+        railroad.rentValue shouldBe Money(25)
+    }
 })
