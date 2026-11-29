@@ -55,3 +55,22 @@ jobs:
       with:
         name: detekt-report
         path: '**/build/reports/detekt/'
+
+  rust:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: opponent-model
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Rust
+      run: rustup toolchain install stable --profile minimal --component clippy && rustup default stable
+
+    - name: Run clippy
+      run: cargo clippy --all-targets -- -D warnings
+
+    - name: Run tests
+      run: cargo test
