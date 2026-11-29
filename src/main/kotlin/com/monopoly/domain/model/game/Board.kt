@@ -37,5 +37,11 @@ class Board(
 
         /** 刑務所のマスの位置 */
         const val JAIL_POSITION: Int = 10
+
+        /** 所得税（Income Tax）のマスの位置 */
+        const val INCOME_TAX_POSITION: Int = 4
+
+        /** 物品税（Luxury Tax）のマスの位置 */
+        const val LUXURY_TAX_POSITION: Int = 38
     }
 }

@@ -364,12 +364,10 @@ class GameService(
         gameState: GameState,
         position: Int,
     ) {
-        // Determine tax amount based on position
-        // Standard Monopoly: Income Tax at position 4 ($200), Luxury Tax at position 38 ($100)
         val (taxAmount, taxName) =
             when (position) {
-                4 -> Pair(200, "Income Tax")
-                38 -> Pair(100, "Luxury Tax")
+                Board.INCOME_TAX_POSITION -> Pair(INCOME_TAX, "Income Tax")
+                Board.LUXURY_TAX_POSITION -> Pair(LUXURY_TAX, "Luxury Tax")
                 else -> return // Not a tax space
             }
 
@@ -877,5 +875,11 @@ class GameService(
 
         /** 刑務所にいられる最大のターン数。過ぎると罰金を払って強制的に出る */
         private const val MAX_TURNS_IN_JAIL = 3
+
+        /** 所得税のマスに止まったときに払う金額 */
+        private const val INCOME_TAX = 200
+
+        /** 物品税のマスに止まったときに払う金額 */
+        private const val LUXURY_TAX = 100
     }
 }
