@@ -660,7 +660,7 @@ class GameService(
         val turnsInJail = player.state.turnsInJail
 
         // 3ターン経過 → 強制脱出
-        if (turnsInJail >= 3) {
+        if (turnsInJail >= MAX_TURNS_IN_JAIL) {
             player.forceEscapeJail()
             gameState.events.add(
                 GameEvent.JailEscaped(
@@ -875,5 +875,8 @@ class GameService(
     companion object {
         /** 続けて出すと刑務所に送られるゾロ目の回数 */
         private const val CONSECUTIVE_DOUBLES_TO_JAIL = 3
+
+        /** 刑務所にいられる最大のターン数。過ぎると罰金を払って強制的に出る */
+        private const val MAX_TURNS_IN_JAIL = 3
     }
 }
