@@ -7,6 +7,7 @@ import com.monopoly.domain.model.game.DiceRoll
 import com.monopoly.domain.model.game.GameState
 import com.monopoly.domain.model.game.Space
 import com.monopoly.domain.model.game.SpaceType
+import com.monopoly.domain.model.jail.JailEscapeMethod
 import com.monopoly.domain.model.jail.JailReason
 import com.monopoly.domain.model.jail.JailStatus
 import com.monopoly.domain.model.player.Player
@@ -17,6 +18,7 @@ import com.monopoly.domain.strategy.AlwaysPlayerStrategy
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
+import io.kotest.matchers.types.shouldBeInstanceOf
 
 class GameServiceJailTest : StringSpec({
 
@@ -125,5 +127,74 @@ class GameServiceJailTest : StringSpec({
         val jailEvent = gameState.events.filterIsInstance<GameEvent.PlayerSentToJail>().firstOrNull()
         jailEvent shouldNotBe null
         jailEvent?.reason shouldBe JailReason.THREE_CONSECUTIVE_DOUBLES
+    }
+
+    fun jailedPlayerTurn(
+        player: Player,
+        roll: DiceRoll,
+    ): GameState {
+        val other = Player("Other", AlwaysPlayerStrategy())
+        val board = Board(List(40) { Space.Other(it, SpaceType.FREE_PARKING) })
+        val gameState = GameState(listOf(player, other), board)
+        GameService(BuildingService(MonopolyCheckerService())).executeTurn(gameState, MockDice(listOf(roll)))
+        return gameState
+    }
+
+    "player who has spent the maximum turns in jail is forced out by paying the fine without rolling" {
+        // Given: 刑務所で3ターン過ごしたプレイヤー
+        val player = Player("LongStay", PayStrategy(shouldPay = false))
+        player.sendToJail()
+        repeat(3) { player.incrementJailTurn() }
+        val initialMoney = player.money
+
+        // When: ターンを実行する
+        val gameState = jailedPlayerTurn(player, DiceRoll(2, 2))
+
+        // Then: 罰金を払って強制的に出る。サイコロは振らず、動かず、次のプレイヤーの番になる
+        player.state.jailStatus shouldBe JailStatus.Free
+        player.money shouldBe initialMoney - Player.JAIL_FINE
+        gameState.events.filterIsInstance<GameEvent.JailEscaped>().single().method shouldBe JailEscapeMethod.FORCED
+        gameState.events.any { it is GameEvent.DiceRolled } shouldBe false
+        gameState.events.any { it is GameEvent.PlayerMoved } shouldBe false
+        gameState.events.last().shouldBeInstanceOf<GameEvent.TurnEnded>()
+        gameState.currentPlayer shouldNotBe player
+    }
+
+    "player in jail who chooses to pay leaves jail without rolling" {
+        // Given: 罰金を払うことを選ぶプレイヤー
+        val player = Player("Payer", PayStrategy(shouldPay = true))
+        player.sendToJail()
+        val initialMoney = player.money
+
+        // When
+        val gameState = jailedPlayerTurn(player, DiceRoll(2, 2))
+
+        // Then: 罰金を払って出る。サイコロは振らず、動かず、次のプレイヤーの番になる
+        player.state.jailStatus shouldBe JailStatus.Free
+        player.money shouldBe initialMoney - Player.JAIL_FINE
+        gameState.events.filterIsInstance<GameEvent.JailEscaped>().single().method shouldBe JailEscapeMethod.PAYMENT
+        gameState.events.any { it is GameEvent.DiceRolled } shouldBe false
+        gameState.events.any { it is GameEvent.PlayerMoved } shouldBe false
+        gameState.events.last().shouldBeInstanceOf<GameEvent.TurnEnded>()
+        gameState.currentPlayer shouldNotBe player
+    }
+
+    "player in jail who rolls doubles leaves jail but does not move or take another turn" {
+        // Given: 罰金を払わないプレイヤーが、ゾロ目を出す
+        val player = Player("Lucky", PayStrategy(shouldPay = false))
+        player.sendToJail()
+        val initialMoney = player.money
+
+        // When
+        val gameState = jailedPlayerTurn(player, DiceRoll(4, 4))
+
+        // Then: お金を払わずに出る。動かず、追加のターンもなく、次のプレイヤーの番になる
+        player.state.jailStatus shouldBe JailStatus.Free
+        player.money shouldBe initialMoney
+        gameState.events.filterIsInstance<GameEvent.JailEscaped>().single().method shouldBe JailEscapeMethod.DOUBLES
+        gameState.events.any { it is GameEvent.DiceRolled } shouldBe true
+        gameState.events.any { it is GameEvent.PlayerMoved } shouldBe false
+        gameState.events.last().shouldBeInstanceOf<GameEvent.TurnEnded>()
+        gameState.currentPlayer shouldNotBe player
     }
 })
