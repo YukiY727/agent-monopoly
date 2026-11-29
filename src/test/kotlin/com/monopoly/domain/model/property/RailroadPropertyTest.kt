@@ -10,11 +10,12 @@ class RailroadPropertyTest : StringSpec({
 
     // TC-RAILROAD-001: Calculate rent with 1 railroad
     "Rent with 1 railroad should be $25" {
-        val railroad = RailroadProperty(
-            name = "Reading Railroad",
-            position = 5,
-            price = 200
-        )
+        val railroad =
+            RailroadProperty(
+                name = "Reading Railroad",
+                position = 5,
+                price = 200,
+            )
 
         val rent: Int = railroad.calculateRentWithCount(1)
 
@@ -23,11 +24,12 @@ class RailroadPropertyTest : StringSpec({
 
     // TC-RAILROAD-002: Calculate rent with 2 railroads
     "Rent with 2 railroads should be $50" {
-        val railroad = RailroadProperty(
-            name = "Pennsylvania Railroad",
-            position = 15,
-            price = 200
-        )
+        val railroad =
+            RailroadProperty(
+                name = "Pennsylvania Railroad",
+                position = 15,
+                price = 200,
+            )
 
         val rent: Int = railroad.calculateRentWithCount(2)
 
@@ -36,11 +38,12 @@ class RailroadPropertyTest : StringSpec({
 
     // TC-RAILROAD-003: Calculate rent with 3 railroads
     "Rent with 3 railroads should be $100" {
-        val railroad = RailroadProperty(
-            name = "B&O Railroad",
-            position = 25,
-            price = 200
-        )
+        val railroad =
+            RailroadProperty(
+                name = "B&O Railroad",
+                position = 25,
+                price = 200,
+            )
 
         val rent: Int = railroad.calculateRentWithCount(3)
 
@@ -49,11 +52,12 @@ class RailroadPropertyTest : StringSpec({
 
     // TC-RAILROAD-004: Calculate rent with 4 railroads
     "Rent with 4 railroads should be $200" {
-        val railroad = RailroadProperty(
-            name = "Short Line",
-            position = 35,
-            price = 200
-        )
+        val railroad =
+            RailroadProperty(
+                name = "Short Line",
+                position = 35,
+                price = 200,
+            )
 
         val rent: Int = railroad.calculateRentWithCount(4)
 
@@ -62,11 +66,12 @@ class RailroadPropertyTest : StringSpec({
 
     // TC-RAILROAD-005: Calculate rent with 0 railroads (edge case)
     "Rent with 0 railroads should be $0" {
-        val railroad = RailroadProperty(
-            name = "Reading Railroad",
-            position = 5,
-            price = 200
-        )
+        val railroad =
+            RailroadProperty(
+                name = "Reading Railroad",
+                position = 5,
+                price = 200,
+            )
 
         val rent: Int = railroad.calculateRentWithCount(0)
 
@@ -76,11 +81,12 @@ class RailroadPropertyTest : StringSpec({
     // TC-RAILROAD-006: Railroad ownership
     "Railroad can be owned by player" {
         val player = Player("Alice", AlwaysPlayerStrategy())
-        val railroad = RailroadProperty(
-            name = "Reading Railroad",
-            position = 5,
-            price = 200
-        )
+        val railroad =
+            RailroadProperty(
+                name = "Reading Railroad",
+                position = 5,
+                price = 200,
+            )
 
         railroad.isOwned() shouldBe false
 
@@ -93,11 +99,12 @@ class RailroadPropertyTest : StringSpec({
     // TC-RAILROAD-007: Railroad can be released
     "Railroad can be released from ownership" {
         val player = Player("Bob", AlwaysPlayerStrategy())
-        val railroad = RailroadProperty(
-            name = "Reading Railroad",
-            position = 5,
-            price = 200
-        ).withOwner(player)
+        val railroad =
+            RailroadProperty(
+                name = "Reading Railroad",
+                position = 5,
+                price = 200,
+            ).withOwner(player)
 
         railroad.isOwned() shouldBe true
 
@@ -109,11 +116,12 @@ class RailroadPropertyTest : StringSpec({
 
     // TC-RAILROAD-008: Railroad price value
     "Railroad price value should match price" {
-        val railroad = RailroadProperty(
-            name = "Reading Railroad",
-            position = 5,
-            price = 200
-        )
+        val railroad =
+            RailroadProperty(
+                name = "Reading Railroad",
+                position = 5,
+                price = 200,
+            )
 
         railroad.priceValue shouldBe Money(200)
     }

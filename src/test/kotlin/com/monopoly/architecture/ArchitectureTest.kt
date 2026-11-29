@@ -153,7 +153,7 @@ class ArchitectureTest : StringSpec({
             .and()
             .areNotInterfaces()
             .and()
-            .areNotMemberClasses()  // Exclude companion objects and inner classes
+            .areNotMemberClasses() // Exclude companion objects and inner classes
             .and()
             .haveSimpleNameNotEndingWith("Test")
             .should()
