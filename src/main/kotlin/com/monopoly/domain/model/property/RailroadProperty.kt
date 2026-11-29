@@ -23,7 +23,8 @@ data class RailroadProperty(
     override val rentValue: Money
         get() = Money(calculateRent())
 
-    override fun withOwner(newOwner: Player): RailroadProperty = copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
+    override fun withOwner(newOwner: Player): RailroadProperty =
+        copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
 
     override fun withoutOwner(): RailroadProperty = copy(ownership = PropertyOwnership.Unowned)
 

@@ -21,7 +21,8 @@ data class UtilityProperty(
     override val rentValue: Money
         get() = Money(calculateRent())
 
-    override fun withOwner(newOwner: Player): UtilityProperty = copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
+    override fun withOwner(newOwner: Player): UtilityProperty =
+        copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
 
     override fun withoutOwner(): UtilityProperty = copy(ownership = PropertyOwnership.Unowned)
 
