@@ -89,7 +89,7 @@ class GameService(
             )
 
             // 3回連続ゾロ目の場合
-            if (newConsecutiveDoubles >= 3) {
+            if (newConsecutiveDoubles >= CONSECUTIVE_DOUBLES_TO_JAIL) {
                 // ThreeConsecutiveDoublesイベントを記録
                 gameState.events.add(
                     GameEvent.ThreeConsecutiveDoubles(
@@ -870,5 +870,10 @@ class GameService(
                 gameState.updateProperty(ownedProperty)
             }
         }
+    }
+
+    companion object {
+        /** 続けて出すと刑務所に送られるゾロ目の回数 */
+        private const val CONSECUTIVE_DOUBLES_TO_JAIL = 3
     }
 }
