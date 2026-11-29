@@ -676,53 +676,34 @@ class GameService(
         gameState: GameState,
         dice: Dice,
     ) {
-        val turnsInJail = player.state.turnsInJail
+        tryToLeaveJail(player, gameState, dice)
+        recordTurnEnded(player, gameState)
+        gameState.nextPlayer()
+    }
 
-        // 3ターン経過 → 強制脱出
-        if (turnsInJail >= MAX_TURNS_IN_JAIL) {
-            player.forceEscapeJail()
-            gameState.events.add(
-                GameEvent.JailEscaped(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                    method = JailEscapeMethod.FORCED,
-                ),
-            )
-            gameState.events.add(
-                GameEvent.TurnEnded(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-            gameState.nextPlayer()
-            return
+    private fun tryToLeaveJail(
+        player: Player,
+        gameState: GameState,
+        dice: Dice,
+    ) {
+        when {
+            player.state.turnsInJail >= MAX_TURNS_IN_JAIL -> {
+                player.forceEscapeJail()
+                recordJailEscaped(player, gameState, JailEscapeMethod.FORCED)
+            }
+            player.strategy.shouldPayToEscapeJail(player.money) -> {
+                player.escapeJailByPayment()
+                recordJailEscaped(player, gameState, JailEscapeMethod.PAYMENT)
+            }
+            else -> rollToLeaveJail(player, gameState, dice)
         }
+    }
 
-        // $50支払いで脱出を試みる
-        if (player.strategy.shouldPayToEscapeJail(player.money)) {
-            player.escapeJailByPayment()
-            gameState.events.add(
-                GameEvent.JailEscaped(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                    method = JailEscapeMethod.PAYMENT,
-                ),
-            )
-            gameState.events.add(
-                GameEvent.TurnEnded(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-            gameState.nextPlayer()
-            return
-        }
-
-        // ゾロ目で脱出を試みる
+    private fun rollToLeaveJail(
+        player: Player,
+        gameState: GameState,
+        dice: Dice,
+    ) {
         val diceRoll = dice.roll()
         gameState.events.add(
             GameEvent.DiceRolled(
@@ -736,28 +717,11 @@ class GameService(
         )
 
         if (diceRoll.isDoubles) {
-            // ゾロ目で脱出成功
-            player.escapeJailByDoubles()
-            gameState.events.add(
-                GameEvent.JailEscaped(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                    method = JailEscapeMethod.DOUBLES,
-                ),
-            )
             // Note: Standard Monopoly rules say "you do not take another turn" when escaping via doubles
             // So we don't give an extra turn here
-            gameState.events.add(
-                GameEvent.TurnEnded(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-            gameState.nextPlayer()
+            player.escapeJailByDoubles()
+            recordJailEscaped(player, gameState, JailEscapeMethod.DOUBLES)
         } else {
-            // 脱出失敗 → ターン数を増やして終了
             player.incrementJailTurn()
             gameState.events.add(
                 GameEvent.JailTurnFailed(
@@ -766,15 +730,22 @@ class GameService(
                     playerName = player.name,
                 ),
             )
-            gameState.events.add(
-                GameEvent.TurnEnded(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-            gameState.nextPlayer()
         }
+    }
+
+    private fun recordJailEscaped(
+        player: Player,
+        gameState: GameState,
+        method: JailEscapeMethod,
+    ) {
+        gameState.events.add(
+            GameEvent.JailEscaped(
+                turnNumber = gameState.turnNumber,
+                timestamp = System.currentTimeMillis(),
+                playerName = player.name,
+                method = method,
+            ),
+        )
     }
 
     /**
