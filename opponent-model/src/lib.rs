@@ -5,4 +5,4 @@
 
 mod decision_event;
 
-pub use decision_event::{Choice, DecisionEvent};
+pub use decision_event::{Choice, DecisionEvent, ParseError};

@@ -16,11 +16,26 @@ pub enum Choice {
 
 impl DecisionEvent {
     /// JSON の1行を判断イベントに変える。
-    pub fn parse(line: &str) -> Result<Self, serde_json::Error> {
-        serde_json::from_str(line)
+    pub fn parse(line: &str) -> Result<Self, ParseError> {
+        serde_json::from_str(line).map_err(ParseError)
     }
 
     pub fn chosen(&self) -> Choice {
         self.chosen
     }
 }
+
+/// 判断イベントを読むのに失敗したこと。
+///
+/// Why not: serde_json::Error をそのまま返さないのは、
+/// JSON を読むライブラリを替えても、呼ぶ側を直さずに済むようにするため。
+#[derive(Debug)]
+pub struct ParseError(serde_json::Error);
+
+impl std::fmt::Display for ParseError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "判断イベントを読めませんでした: {}", self.0)
+    }
+}
+
+impl std::error::Error for ParseError {}
