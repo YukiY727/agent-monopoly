@@ -4,6 +4,7 @@ import com.monopoly.domain.model.game.Board
 import com.monopoly.domain.model.game.GameState
 import com.monopoly.domain.model.game.impl.StandardDice
 import com.monopoly.domain.model.player.Player
+import com.monopoly.domain.service.AuctionService
 import com.monopoly.domain.service.BuildingService
 import com.monopoly.domain.service.GameService
 import com.monopoly.domain.service.JailService
@@ -37,6 +38,7 @@ fun main() {
         GameService(
             buildingService = BuildingService(MonopolyCheckerService()),
             jailService = JailService(),
+            auctionService = AuctionService(),
         )
 
     println("Starting game...")
