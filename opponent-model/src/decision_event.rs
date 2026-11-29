@@ -60,6 +60,16 @@ impl Choices {
 #[derive(Debug)]
 pub struct ParseError(ParseErrorKind);
 
+impl ParseError {
+    pub fn is_invalid_json(&self) -> bool {
+        matches!(self.0, ParseErrorKind::InvalidJson(_))
+    }
+
+    pub fn is_chosen_not_among_choices(&self) -> bool {
+        matches!(self.0, ParseErrorKind::ChosenNotAmongChoices(_))
+    }
+}
+
 #[derive(Debug)]
 enum ParseErrorKind {
     InvalidJson(serde_json::Error),

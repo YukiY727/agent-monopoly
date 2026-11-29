@@ -33,8 +33,8 @@ fn decision_event_whose_chosen_is_not_among_choices_is_rejected() {
     // When: JSON の1行を読む
     let result = DecisionEvent::parse(line);
 
-    // Then: ありえない判断イベントなので、読む時点で拒否される
-    assert!(result.is_err());
+    // Then: 選んだ選択肢が一覧にない、という理由で拒否される
+    assert!(result.unwrap_err().is_chosen_not_among_choices());
 }
 
 #[test]
@@ -45,8 +45,8 @@ fn decision_event_with_unknown_choice_is_rejected() {
     // When: JSON の1行を読む
     let result = DecisionEvent::parse(line);
 
-    // Then: 知らない選択肢なので、読む時点で拒否される
-    assert!(result.is_err());
+    // Then: JSON の中身が決めた形に合わない、という理由で拒否される
+    assert!(result.unwrap_err().is_invalid_json());
 }
 
 #[test]
@@ -57,6 +57,6 @@ fn line_that_is_not_json_is_rejected() {
     // When: JSON の1行を読む
     let result = DecisionEvent::parse(line);
 
-    // Then: 読む時点で拒否される
-    assert!(result.is_err());
+    // Then: JSON として読めない、という理由で拒否される
+    assert!(result.unwrap_err().is_invalid_json());
 }
