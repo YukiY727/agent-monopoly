@@ -11,7 +11,6 @@ import com.monopoly.domain.model.game.DiceRoll
 import com.monopoly.domain.model.game.GameState
 import com.monopoly.domain.model.game.Space
 import com.monopoly.domain.model.game.SpaceType
-import com.monopoly.domain.model.jail.JailEscapeMethod
 import com.monopoly.domain.model.jail.JailReason
 import com.monopoly.domain.model.jail.JailStatus
 import com.monopoly.domain.model.player.Player
@@ -22,6 +21,10 @@ import com.monopoly.domain.model.property.StreetProperty
 @Suppress("TooManyFunctions") // Phase 1の範囲内では許容
 class GameService(
     private val buildingService: BuildingService,
+    // Why not 初期値なし: テストで GameService を作る多くの場所を変えずに済ませるため。
+    // 本番（cli/Main.kt）でははっきり渡す。渡すサービスがほかの部品を受け取るようになったら、
+    // 初期値の中でそれを作ることになるので、初期値を消して全部の呼び出し側で渡す。
+    private val jailService: JailService = JailService(),
 ) {
     fun checkGameEnd(gameState: GameState): Boolean {
         val activePlayerCount: Int = gameState.getActivePlayerCount()
@@ -676,76 +679,9 @@ class GameService(
         gameState: GameState,
         dice: Dice,
     ) {
-        tryToLeaveJail(player, gameState, dice)
+        jailService.tryToLeaveJail(player, gameState, dice)
         recordTurnEnded(player, gameState)
         gameState.nextPlayer()
-    }
-
-    private fun tryToLeaveJail(
-        player: Player,
-        gameState: GameState,
-        dice: Dice,
-    ) {
-        when {
-            player.state.turnsInJail >= MAX_TURNS_IN_JAIL -> {
-                player.forceEscapeJail()
-                recordJailEscaped(player, gameState, JailEscapeMethod.FORCED)
-            }
-            player.strategy.shouldPayToEscapeJail(player.money) -> {
-                player.escapeJailByPayment()
-                recordJailEscaped(player, gameState, JailEscapeMethod.PAYMENT)
-            }
-            else -> rollToLeaveJail(player, gameState, dice)
-        }
-    }
-
-    private fun rollToLeaveJail(
-        player: Player,
-        gameState: GameState,
-        dice: Dice,
-    ) {
-        val diceRoll = dice.roll()
-        gameState.events.add(
-            GameEvent.DiceRolled(
-                turnNumber = gameState.turnNumber,
-                timestamp = System.currentTimeMillis(),
-                playerName = player.name,
-                die1 = diceRoll.die1,
-                die2 = diceRoll.die2,
-                total = diceRoll.total,
-            ),
-        )
-
-        if (diceRoll.isDoubles) {
-            // Note: Standard Monopoly rules say "you do not take another turn" when escaping via doubles
-            // So we don't give an extra turn here
-            player.escapeJailByDoubles()
-            recordJailEscaped(player, gameState, JailEscapeMethod.DOUBLES)
-        } else {
-            player.incrementJailTurn()
-            gameState.events.add(
-                GameEvent.JailTurnFailed(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-        }
-    }
-
-    private fun recordJailEscaped(
-        player: Player,
-        gameState: GameState,
-        method: JailEscapeMethod,
-    ) {
-        gameState.events.add(
-            GameEvent.JailEscaped(
-                turnNumber = gameState.turnNumber,
-                timestamp = System.currentTimeMillis(),
-                playerName = player.name,
-                method = method,
-            ),
-        )
     }
 
     /**
@@ -872,9 +808,6 @@ class GameService(
     companion object {
         /** 続けて出すと刑務所に送られるゾロ目の回数 */
         private const val CONSECUTIVE_DOUBLES_TO_JAIL = 3
-
-        /** 刑務所にいられる最大のターン数。過ぎると罰金を払って強制的に出る */
-        private const val MAX_TURNS_IN_JAIL = 3
 
         /** 所得税のマスに止まったときに払う金額 */
         private const val INCOME_TAX = 200
