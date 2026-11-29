@@ -20,7 +20,8 @@ fn decision_event_keeps_choices_that_were_not_chosen() {
     // When: JSON の1行を読む
     let event = DecisionEvent::parse(line).unwrap();
 
-    // Then: 選ばなかった「見送る」も、選べた選択肢として残っている
+    // Then: 選んだ「買う」も、選ばなかった「見送る」も、選べた選択肢として残っている
+    assert!(event.choices().has(Choice::Buy));
     assert!(event.choices().has(Choice::Pass));
 }
 
