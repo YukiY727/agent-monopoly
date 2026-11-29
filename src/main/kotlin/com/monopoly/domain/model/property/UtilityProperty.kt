@@ -56,12 +56,16 @@ data class UtilityProperty(
         utilityCount: Int,
         diceRoll: Int,
     ): Int {
-        val multiplier =
-            when (utilityCount) {
-                1 -> 4
-                2 -> 10
-                else -> 0
-            }
+        val multiplier: Int = DICE_MULTIPLIER_BY_UTILITY_COUNT[utilityCount] ?: 0
         return diceRoll * multiplier
+    }
+
+    companion object {
+        /** 同じプレイヤーが持つ公共事業の数ごとの、サイコロの目に掛ける倍率 */
+        private val DICE_MULTIPLIER_BY_UTILITY_COUNT: Map<Int, Int> =
+            mapOf(
+                1 to 4,
+                2 to 10,
+            )
     }
 }
