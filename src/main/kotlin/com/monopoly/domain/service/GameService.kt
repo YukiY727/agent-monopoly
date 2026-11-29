@@ -780,7 +780,7 @@ class GameService(
 
         // オークション進行中の間、プレイヤーを順番に回す
         while (auction is com.monopoly.domain.model.game.Auction.InProgress) {
-            var inProgress: com.monopoly.domain.model.game.Auction.InProgress = auction
+            val inProgress: com.monopoly.domain.model.game.Auction.InProgress = auction
 
             // パスしていないプレイヤーを順番に処理
             val activePlayers: List<Player> =
@@ -791,74 +791,81 @@ class GameService(
             }
 
             for (player in activePlayers) {
-                // 最新のオークション状態を取得
-                if (auction is com.monopoly.domain.model.game.Auction.InProgress) {
-                    inProgress = auction
-                }
-
-                val currentBidAmount: Int? = inProgress.currentBid?.amount
-                val bidAmount: Int? =
-                    player.strategy.decideAuctionBid(
-                        property = property,
-                        currentBid = currentBidAmount,
-                        currentMoney = player.money,
-                    )
-
-                auction =
-                    if (bidAmount != null) {
-                        // 入札
-                        gameState.events.add(
-                            GameEvent.PlayerBidInAuction(
-                                turnNumber = gameState.turnNumber,
-                                timestamp = System.currentTimeMillis(),
-                                playerName = player.name,
-                                propertyName = property.name,
-                                bidAmount = bidAmount,
-                            ),
-                        )
-                        auction.placeBid(player, bidAmount)
-                    } else {
-                        // パス
-                        gameState.events.add(
-                            GameEvent.PlayerPassedInAuction(
-                                turnNumber = gameState.turnNumber,
-                                timestamp = System.currentTimeMillis(),
-                                playerName = player.name,
-                                propertyName = property.name,
-                            ),
-                        )
-                        auction.pass(player)
-                    }
-
-                // オークションが完了したらループ終了
-                if (auction is com.monopoly.domain.model.game.Auction.Completed) {
+                // オークションが完了したら、残りのプレイヤーには回さない
+                val current: com.monopoly.domain.model.game.Auction = auction
+                if (current !is com.monopoly.domain.model.game.Auction.InProgress) {
                     break
                 }
+                auction = bidOrPassInAuction(player, current, property, gameState)
             }
         }
 
-        // オークション完了処理
         if (auction is com.monopoly.domain.model.game.Auction.Completed) {
-            val completed: com.monopoly.domain.model.game.Auction.Completed = auction
+            settleAuction(auction, property, gameState)
+        }
+    }
 
-            gameState.events.add(
-                GameEvent.AuctionCompleted(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    propertyName = property.name,
-                    winnerName = completed.winner?.name,
-                    winningBid = completed.winningBid,
-                ),
+    private fun bidOrPassInAuction(
+        player: Player,
+        auction: com.monopoly.domain.model.game.Auction.InProgress,
+        property: Property,
+        gameState: GameState,
+    ): com.monopoly.domain.model.game.Auction {
+        val bidAmount: Int? =
+            player.strategy.decideAuctionBid(
+                property = property,
+                currentBid = auction.currentBid?.amount,
+                currentMoney = player.money,
             )
 
-            // 落札者がいる場合、プロパティを譲渡
-            if (completed.winner != null) {
-                val winner: Player = completed.winner
-                winner.pay(Money(completed.winningBid))
-                val ownedProperty: Property = property.withOwner(winner)
-                winner.acquireProperty(ownedProperty)
-                gameState.updateProperty(ownedProperty)
-            }
+        return if (bidAmount != null) {
+            // 入札
+            gameState.events.add(
+                GameEvent.PlayerBidInAuction(
+                    turnNumber = gameState.turnNumber,
+                    timestamp = System.currentTimeMillis(),
+                    playerName = player.name,
+                    propertyName = property.name,
+                    bidAmount = bidAmount,
+                ),
+            )
+            auction.placeBid(player, bidAmount)
+        } else {
+            // パス
+            gameState.events.add(
+                GameEvent.PlayerPassedInAuction(
+                    turnNumber = gameState.turnNumber,
+                    timestamp = System.currentTimeMillis(),
+                    playerName = player.name,
+                    propertyName = property.name,
+                ),
+            )
+            auction.pass(player)
+        }
+    }
+
+    private fun settleAuction(
+        completed: com.monopoly.domain.model.game.Auction.Completed,
+        property: Property,
+        gameState: GameState,
+    ) {
+        gameState.events.add(
+            GameEvent.AuctionCompleted(
+                turnNumber = gameState.turnNumber,
+                timestamp = System.currentTimeMillis(),
+                propertyName = property.name,
+                winnerName = completed.winner?.name,
+                winningBid = completed.winningBid,
+            ),
+        )
+
+        // 落札者がいる場合、プロパティを譲渡
+        if (completed.winner != null) {
+            val winner: Player = completed.winner
+            winner.pay(Money(completed.winningBid))
+            val ownedProperty: Property = property.withOwner(winner)
+            winner.acquireProperty(ownedProperty)
+            gameState.updateProperty(ownedProperty)
         }
     }
 
