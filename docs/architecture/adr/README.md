@@ -25,7 +25,7 @@ Architecture Decision Records (ADR) は、アーキテクチャ上の重要な�
 
 ### 提案中
 
-なし
+- [ADR-0006: 世界モデルの学び方](0006-world-model-learning-direction.md) - 2026-11-29
 
 ### 廃止
 
