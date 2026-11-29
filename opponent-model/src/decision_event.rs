@@ -7,24 +7,6 @@ pub struct DecisionEvent {
     chosen: Choice,
 }
 
-/// 選択肢。そのとき選べた行動の1つ。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Choice {
-    Buy,
-    Pass,
-}
-
-/// そのとき選べた選択肢の一覧。選ばなかったものも含む。
-#[derive(Debug)]
-pub struct Choices(Vec<Choice>);
-
-impl Choices {
-    pub fn has(&self, choice: Choice) -> bool {
-        self.0.contains(&choice)
-    }
-}
-
 impl DecisionEvent {
     /// JSON の1行を判断イベントに変える。
     pub fn parse(line: &str) -> Result<Self, ParseError> {
@@ -57,6 +39,24 @@ impl DecisionEvent {
 struct RawDecisionEvent {
     choices: Vec<Choice>,
     chosen: Choice,
+}
+
+/// 選択肢。そのとき選べた行動の1つ。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Choice {
+    Buy,
+    Pass,
+}
+
+/// そのとき選べた選択肢の一覧。選ばなかったものも含む。
+#[derive(Debug)]
+pub struct Choices(Vec<Choice>);
+
+impl Choices {
+    pub fn has(&self, choice: Choice) -> bool {
+        self.0.contains(&choice)
+    }
 }
 
 /// 判断イベントを読むのに失敗したこと。
