@@ -23,3 +23,15 @@ fn decision_event_keeps_choices_that_were_not_chosen() {
     // Then: 選ばなかった「見送る」も、選べた選択肢として残っている
     assert!(event.choices().has(Choice::Pass));
 }
+
+#[test]
+fn decision_event_whose_chosen_is_not_among_choices_is_rejected() {
+    // Given: 選べたのは「見送る」だけなのに、「買う」を選んだことになっている1行
+    let line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["pass"],"chosen":"buy"}"#;
+
+    // When: JSON の1行を読む
+    let result = DecisionEvent::parse(line);
+
+    // Then: ありえない判断イベントなので、読む時点で拒否される
+    assert!(result.is_err());
+}

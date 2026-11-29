@@ -29,7 +29,12 @@ impl Choices {
 impl DecisionEvent {
     /// JSON の1行を判断イベントに変える。
     pub fn parse(line: &str) -> Result<Self, ParseError> {
-        serde_json::from_str(line).map_err(ParseError)
+        let event: Self = serde_json::from_str(line)
+            .map_err(|error| ParseError(ParseErrorKind::InvalidJson(error)))?;
+        if !event.choices.has(event.chosen) {
+            return Err(ParseError(ParseErrorKind::ChosenNotAmongChoices(event.chosen)));
+        }
+        Ok(event)
     }
 
     pub fn choices(&self) -> &Choices {
@@ -46,11 +51,24 @@ impl DecisionEvent {
 /// Why not: serde_json::Error をそのまま返さないのは、
 /// JSON を読むライブラリを替えても、呼ぶ側を直さずに済むようにするため。
 #[derive(Debug)]
-pub struct ParseError(serde_json::Error);
+pub struct ParseError(ParseErrorKind);
+
+#[derive(Debug)]
+enum ParseErrorKind {
+    InvalidJson(serde_json::Error),
+    ChosenNotAmongChoices(Choice),
+}
 
 impl std::fmt::Display for ParseError {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(formatter, "判断イベントを読めませんでした: {}", self.0)
+        match &self.0 {
+            ParseErrorKind::InvalidJson(error) => {
+                write!(formatter, "判断イベントを読めませんでした: {error}")
+            }
+            ParseErrorKind::ChosenNotAmongChoices(chosen) => {
+                write!(formatter, "選んだ選択肢 {chosen:?} が、選べた選択肢の一覧にありません")
+            }
+        }
     }
 }
 
