@@ -169,11 +169,11 @@ sealed class Auction {
             player: Player,
             amount: Int,
         ): Auction {
-            throw IllegalStateException("Auction has already completed")
+            error("Auction has already completed")
         }
 
         override fun pass(player: Player): Auction {
-            throw IllegalStateException("Auction has already completed")
+            error("Auction has already completed")
         }
     }
 
