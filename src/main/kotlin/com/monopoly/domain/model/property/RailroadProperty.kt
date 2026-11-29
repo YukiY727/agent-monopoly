@@ -21,7 +21,7 @@ data class RailroadProperty(
         get() = Money(price)
 
     override val rentValue: Money
-        get() = Money(calculateRent())
+        get() = Money(calculateRentWithCount(1))
 
     override fun withOwner(newOwner: Player): RailroadProperty =
         copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
@@ -61,9 +61,4 @@ data class RailroadProperty(
             4 -> 200
             else -> 0
         }
-
-    /**
-     * デフォルトの家賃計算（所有者情報が必要なため、実際には使用されない）
-     */
-    private fun calculateRent(): Int = 25 // Default to 1 railroad
 }

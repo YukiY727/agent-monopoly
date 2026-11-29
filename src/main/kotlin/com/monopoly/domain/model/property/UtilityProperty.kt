@@ -19,7 +19,7 @@ data class UtilityProperty(
         get() = Money(price)
 
     override val rentValue: Money
-        get() = Money(calculateRent())
+        get() = Money.ZERO
 
     override fun withOwner(newOwner: Player): UtilityProperty =
         copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
@@ -64,9 +64,4 @@ data class UtilityProperty(
             }
         return diceRoll * multiplier
     }
-
-    /**
-     * デフォルトの家賃計算（サイコロ情報が必要なため、実際には使用されない）
-     */
-    private fun calculateRent(): Int = 0 // Cannot calculate without dice roll
 }
