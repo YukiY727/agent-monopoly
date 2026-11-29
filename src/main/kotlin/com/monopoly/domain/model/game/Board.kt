@@ -34,5 +34,8 @@ class Board(
 
     companion object {
         const val BOARD_SIZE: Int = 40
+
+        /** 刑務所のマスの位置 */
+        const val JAIL_POSITION: Int = 10
     }
 }
