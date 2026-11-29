@@ -34,13 +34,25 @@ class GameService(
     ) {
         val player: Player = gameState.currentPlayer
 
-        // 破産したプレイヤーはスキップ
         if (player.isBankrupt) {
             gameState.nextPlayer()
             return
         }
 
-        // TurnStartedイベントを記録
+        startTurn(player, gameState)
+
+        if (player.state.jailStatus == JailStatus.Jailed) {
+            handleJailTurn(player, gameState, dice)
+            return
+        }
+
+        playRolledTurn(player, gameState, dice)
+    }
+
+    private fun startTurn(
+        player: Player,
+        gameState: GameState,
+    ) {
         gameState.incrementTurnNumber()
         gameState.events.add(
             GameEvent.TurnStarted(
@@ -49,19 +61,58 @@ class GameService(
                 playerName = player.name,
             ),
         )
+    }
 
-        // Phase 3: 刑務所チェック
+    private fun playRolledTurn(
+        player: Player,
+        gameState: GameState,
+        dice: Dice,
+    ) {
+        val diceRoll: DiceRoll = rollDice(player, gameState, dice)
+
+        if (diceRoll.isDoubles) {
+            val consecutiveDoubles: Int = recordDoubles(player, gameState)
+            if (consecutiveDoubles >= CONSECUTIVE_DOUBLES_TO_JAIL) {
+                sendToJailForConsecutiveDoubles(player, gameState)
+                // 刑務所行きのため移動せず、追加ターンもない
+                recordTurnEnded(player, gameState)
+                gameState.nextPlayer()
+                return
+            }
+        } else {
+            player.state = player.state.resetConsecutiveDoubles()
+        }
+
+        movePlayer(player, diceRoll.total, gameState)
+        processSpace(player, gameState)
+
+        // Phase 3: 刑務所に送られた場合はターン終了（建設などは行わない）
         if (player.state.jailStatus == JailStatus.Jailed) {
-            handleJailTurn(player, gameState, dice)
+            recordTurnEnded(player, gameState)
+            gameState.nextPlayer()
             return
         }
 
+        // 建物建設フェーズ（Phase 2）
+        tryBuildBuildings(player, gameState)
+        recordTurnEnded(player, gameState)
+
+        // ゾロ目の場合は同じプレイヤーが続けてプレイ（nextPlayerを呼ばない）
+        if (!diceRoll.isDoubles) {
+            gameState.nextPlayer()
+        }
+    }
+
+    private fun rollDice(
+        player: Player,
+        gameState: GameState,
+        dice: Dice,
+    ): DiceRoll {
         val diceRoll: DiceRoll = dice.roll()
 
         // Store dice roll for utility rent calculation
         gameState.lastDiceRoll = diceRoll.total
 
-        // DiceRolledイベントを記録
         gameState.events.add(
             GameEvent.DiceRolled(
                 turnNumber = gameState.turnNumber,
@@ -72,85 +123,56 @@ class GameService(
                 total = diceRoll.total,
             ),
         )
+        return diceRoll
+    }
 
-        // ゾロ目の処理
-        if (diceRoll.isDoubles) {
-            val newConsecutiveDoubles = player.state.consecutiveDoubles + 1
-            player.state = player.state.withConsecutiveDoubles(newConsecutiveDoubles)
+    private fun recordDoubles(
+        player: Player,
+        gameState: GameState,
+    ): Int {
+        val newConsecutiveDoubles = player.state.consecutiveDoubles + 1
+        player.state = player.state.withConsecutiveDoubles(newConsecutiveDoubles)
 
-            // DoublesRolledイベントを記録
-            gameState.events.add(
-                GameEvent.DoublesRolled(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                    doublesCount = newConsecutiveDoubles,
-                ),
-            )
+        gameState.events.add(
+            GameEvent.DoublesRolled(
+                turnNumber = gameState.turnNumber,
+                timestamp = System.currentTimeMillis(),
+                playerName = player.name,
+                doublesCount = newConsecutiveDoubles,
+            ),
+        )
+        return newConsecutiveDoubles
+    }
 
-            // 3回連続ゾロ目の場合
-            if (newConsecutiveDoubles >= CONSECUTIVE_DOUBLES_TO_JAIL) {
-                // ThreeConsecutiveDoublesイベントを記録
-                gameState.events.add(
-                    GameEvent.ThreeConsecutiveDoubles(
-                        turnNumber = gameState.turnNumber,
-                        timestamp = System.currentTimeMillis(),
-                        playerName = player.name,
-                    ),
-                )
+    private fun sendToJailForConsecutiveDoubles(
+        player: Player,
+        gameState: GameState,
+    ) {
+        gameState.events.add(
+            GameEvent.ThreeConsecutiveDoubles(
+                turnNumber = gameState.turnNumber,
+                timestamp = System.currentTimeMillis(),
+                playerName = player.name,
+            ),
+        )
 
-                // Phase 3: 刑務所に送る
-                player.sendToJail()
-                gameState.events.add(
-                    GameEvent.PlayerSentToJail(
-                        turnNumber = gameState.turnNumber,
-                        timestamp = System.currentTimeMillis(),
-                        playerName = player.name,
-                        reason = JailReason.THREE_CONSECUTIVE_DOUBLES,
-                    ),
-                )
+        player.sendToJail()
+        gameState.events.add(
+            GameEvent.PlayerSentToJail(
+                turnNumber = gameState.turnNumber,
+                timestamp = System.currentTimeMillis(),
+                playerName = player.name,
+                reason = JailReason.THREE_CONSECUTIVE_DOUBLES,
+            ),
+        )
 
-                // 連続ゾロ目カウントをリセット
-                player.state = player.state.resetConsecutiveDoubles()
+        player.state = player.state.resetConsecutiveDoubles()
+    }
 
-                // TurnEndedイベントを記録（刑務所行きのため移動なし）
-                gameState.events.add(
-                    GameEvent.TurnEnded(
-                        turnNumber = gameState.turnNumber,
-                        timestamp = System.currentTimeMillis(),
-                        playerName = player.name,
-                    ),
-                )
-
-                // 次のプレイヤーへ（追加ターンなし）
-                gameState.nextPlayer()
-                return
-            }
-        } else {
-            // ゾロ目でない場合は連続ゾロ目カウントをリセット
-            player.state = player.state.resetConsecutiveDoubles()
-        }
-
-        movePlayer(player, diceRoll.total, gameState)
-        processSpace(player, gameState)
-
-        // Phase 3: 刑務所に送られた場合はターン終了（建設などは行わない）
-        if (player.state.jailStatus == JailStatus.Jailed) {
-            gameState.events.add(
-                GameEvent.TurnEnded(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-            gameState.nextPlayer()
-            return
-        }
-
-        // 建物建設フェーズ（Phase 2）
-        tryBuildBuildings(player, gameState)
-
-        // TurnEndedイベントを記録
+    private fun recordTurnEnded(
+        player: Player,
+        gameState: GameState,
+    ) {
         gameState.events.add(
             GameEvent.TurnEnded(
                 turnNumber = gameState.turnNumber,
@@ -158,12 +180,6 @@ class GameService(
                 playerName = player.name,
             ),
         )
-
-        // ゾロ目の場合は追加ターンを与える（3回連続でない場合のみ）
-        if (!diceRoll.isDoubles) {
-            gameState.nextPlayer()
-        }
-        // ゾロ目の場合は同じプレイヤーが続けてプレイ（nextPlayerを呼ばない）
     }
 
     fun runGame(
