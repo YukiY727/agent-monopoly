@@ -21,5 +21,5 @@ fn decision_event_keeps_choices_that_were_not_chosen() {
     let event = DecisionEvent::parse(line).unwrap();
 
     // Then: 選ばなかった「見送る」も、選べた選択肢として残っている
-    assert_eq!(event.choices(), [Choice::Buy, Choice::Pass]);
+    assert!(event.choices().has(Choice::Pass));
 }

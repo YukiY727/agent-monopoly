@@ -3,7 +3,7 @@ use serde::Deserialize;
 /// 判断イベント。プレイヤーが何かを選んだ瞬間の記録1件。
 #[derive(Debug, Deserialize)]
 pub struct DecisionEvent {
-    choices: Vec<Choice>,
+    choices: Choices,
     chosen: Choice,
 }
 
@@ -15,13 +15,24 @@ pub enum Choice {
     Pass,
 }
 
+/// そのとき選べた選択肢の一覧。選ばなかったものも含む。
+#[derive(Debug, Deserialize)]
+#[serde(transparent)]
+pub struct Choices(Vec<Choice>);
+
+impl Choices {
+    pub fn has(&self, choice: Choice) -> bool {
+        self.0.contains(&choice)
+    }
+}
+
 impl DecisionEvent {
     /// JSON の1行を判断イベントに変える。
     pub fn parse(line: &str) -> Result<Self, ParseError> {
         serde_json::from_str(line).map_err(ParseError)
     }
 
-    pub fn choices(&self) -> &[Choice] {
+    pub fn choices(&self) -> &Choices {
         &self.choices
     }
 
