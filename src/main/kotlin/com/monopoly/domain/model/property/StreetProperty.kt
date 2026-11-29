@@ -25,7 +25,8 @@ data class StreetProperty(
     override val rentValue: Money
         get() = Money(calculateRent())
 
-    override fun withOwner(newOwner: Player): StreetProperty = copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
+    override fun withOwner(newOwner: Player): StreetProperty =
+        copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
 
     override fun withoutOwner(): StreetProperty = copy(ownership = PropertyOwnership.Unowned)
 

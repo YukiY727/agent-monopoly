@@ -139,4 +139,16 @@ class UtilityPropertyTest : StringSpec({
 
         utility.priceValue shouldBe Money(150)
     }
+
+    // TC-UTILITY-010: Utility rent value
+    "Utility rent value should be $0 because rent needs a dice roll" {
+        val utility =
+            UtilityProperty(
+                name = "Electric Company",
+                position = 12,
+                price = 150,
+            )
+
+        utility.rentValue shouldBe Money.ZERO
+    }
 })

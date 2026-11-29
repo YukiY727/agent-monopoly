@@ -19,9 +19,10 @@ data class UtilityProperty(
         get() = Money(price)
 
     override val rentValue: Money
-        get() = Money(calculateRent())
+        get() = Money.ZERO
 
-    override fun withOwner(newOwner: Player): UtilityProperty = copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
+    override fun withOwner(newOwner: Player): UtilityProperty =
+        copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
 
     override fun withoutOwner(): UtilityProperty = copy(ownership = PropertyOwnership.Unowned)
 
@@ -55,17 +56,16 @@ data class UtilityProperty(
         utilityCount: Int,
         diceRoll: Int,
     ): Int {
-        val multiplier =
-            when (utilityCount) {
-                1 -> 4
-                2 -> 10
-                else -> 0
-            }
+        val multiplier: Int = DICE_MULTIPLIER_BY_UTILITY_COUNT[utilityCount] ?: 0
         return diceRoll * multiplier
     }
 
-    /**
-     * デフォルトの家賃計算（サイコロ情報が必要なため、実際には使用されない）
-     */
-    private fun calculateRent(): Int = 0 // Cannot calculate without dice roll
+    companion object {
+        /** 同じプレイヤーが持つ公共事業の数ごとの、サイコロの目に掛ける倍率 */
+        private val DICE_MULTIPLIER_BY_UTILITY_COUNT: Map<Int, Int> =
+            mapOf(
+                1 to 4,
+                2 to 10,
+            )
+    }
 }

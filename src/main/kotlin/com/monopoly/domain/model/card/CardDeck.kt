@@ -19,9 +19,7 @@ class CardDeck(
     }
 
     fun draw(): Card {
-        if (cards.isEmpty()) {
-            throw IllegalStateException("Deck is empty")
-        }
+        check(cards.isNotEmpty()) { "Deck is empty" }
         return cards.removeFirst()
     }
 

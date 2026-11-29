@@ -21,9 +21,10 @@ data class RailroadProperty(
         get() = Money(price)
 
     override val rentValue: Money
-        get() = Money(calculateRent())
+        get() = Money(calculateRentWithCount(1))
 
-    override fun withOwner(newOwner: Player): RailroadProperty = copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
+    override fun withOwner(newOwner: Player): RailroadProperty =
+        copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
 
     override fun withoutOwner(): RailroadProperty = copy(ownership = PropertyOwnership.Unowned)
 
@@ -52,17 +53,16 @@ data class RailroadProperty(
      * @param railroadCount 同じプレイヤーが所有する鉄道の総数
      * @return 適用される家賃額
      */
-    fun calculateRentWithCount(railroadCount: Int): Int =
-        when (railroadCount) {
-            1 -> 25
-            2 -> 50
-            3 -> 100
-            4 -> 200
-            else -> 0
-        }
+    fun calculateRentWithCount(railroadCount: Int): Int = RENT_BY_RAILROAD_COUNT[railroadCount] ?: 0
 
-    /**
-     * デフォルトの家賃計算（所有者情報が必要なため、実際には使用されない）
-     */
-    private fun calculateRent(): Int = 25 // Default to 1 railroad
+    companion object {
+        /** 同じプレイヤーが持つ鉄道の数ごとの家賃 */
+        private val RENT_BY_RAILROAD_COUNT: Map<Int, Int> =
+            mapOf(
+                1 to 25,
+                2 to 50,
+                3 to 100,
+                4 to 200,
+            )
+    }
 }

@@ -142,7 +142,7 @@ class Player(
     }
 
     fun escapeJailByPayment() {
-        pay(Money(50))
+        pay(Money(JAIL_FINE))
         state =
             state.copy(
                 jailStatus = JailStatus.Free,
@@ -166,7 +166,7 @@ class Player(
     }
 
     fun forceEscapeJail() {
-        pay(Money(50))
+        pay(Money(JAIL_FINE))
         state =
             state.copy(
                 jailStatus = JailStatus.Free,
@@ -192,5 +192,10 @@ class Player(
             removeCard(card)
         }
         return card
+    }
+
+    companion object {
+        /** 刑務所から出るために払う罰金 */
+        const val JAIL_FINE: Int = 50
     }
 }
