@@ -1,6 +1,7 @@
+//! 言葉の意味は docs/glossary.md を正本とする。
+
 use serde::Deserialize;
 
-/// 判断イベント。プレイヤーが何かを選んだ瞬間の記録1件。
 #[derive(Debug)]
 pub struct DecisionEvent {
     choices: Choices,
@@ -8,7 +9,6 @@ pub struct DecisionEvent {
 }
 
 impl DecisionEvent {
-    /// JSON の1行を判断イベントに変える。
     pub fn parse(line: &str) -> Result<Self, ParseError> {
         let raw: RawDecisionEvent = serde_json::from_str(line)
             .map_err(|error| ParseError(ParseErrorKind::InvalidJson(error)))?;
@@ -31,8 +31,6 @@ impl DecisionEvent {
     }
 }
 
-/// JSON の1行を、確かめる前のまま受け取る形。
-///
 /// Why not: DecisionEvent に直接 Deserialize を付けないのは、
 /// serde_json で直接読むと parse の確かめを通らずに DecisionEvent を作れてしまうため。
 #[derive(Deserialize)]
@@ -41,7 +39,6 @@ struct RawDecisionEvent {
     chosen: Choice,
 }
 
-/// 選択肢。そのとき選べた行動の1つ。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Choice {
@@ -49,7 +46,6 @@ pub enum Choice {
     Pass,
 }
 
-/// そのとき選べた選択肢の一覧。選ばなかったものも含む。
 #[derive(Debug)]
 pub struct Choices(Vec<Choice>);
 
@@ -59,8 +55,6 @@ impl Choices {
     }
 }
 
-/// 判断イベントを読むのに失敗したこと。
-///
 /// Why not: serde_json::Error をそのまま返さないのは、
 /// JSON を読むライブラリを替えても、呼ぶ側を直さずに済むようにするため。
 #[derive(Debug)]
