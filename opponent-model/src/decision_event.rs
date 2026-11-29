@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 /// 判断イベント。プレイヤーが何かを選んだ瞬間の記録1件。
-#[derive(Debug, Deserialize)]
+#[derive(Debug)]
 pub struct DecisionEvent {
     choices: Choices,
     chosen: Choice,
@@ -16,8 +16,7 @@ pub enum Choice {
 }
 
 /// そのとき選べた選択肢の一覧。選ばなかったものも含む。
-#[derive(Debug, Deserialize)]
-#[serde(transparent)]
+#[derive(Debug)]
 pub struct Choices(Vec<Choice>);
 
 impl Choices {
@@ -29,12 +28,16 @@ impl Choices {
 impl DecisionEvent {
     /// JSON の1行を判断イベントに変える。
     pub fn parse(line: &str) -> Result<Self, ParseError> {
-        let event: Self = serde_json::from_str(line)
+        let raw: RawDecisionEvent = serde_json::from_str(line)
             .map_err(|error| ParseError(ParseErrorKind::InvalidJson(error)))?;
-        if !event.choices.has(event.chosen) {
-            return Err(ParseError(ParseErrorKind::ChosenNotAmongChoices(event.chosen)));
+        let choices = Choices(raw.choices);
+        if !choices.has(raw.chosen) {
+            return Err(ParseError(ParseErrorKind::ChosenNotAmongChoices(raw.chosen)));
         }
-        Ok(event)
+        Ok(Self {
+            choices,
+            chosen: raw.chosen,
+        })
     }
 
     pub fn choices(&self) -> &Choices {
@@ -44,6 +47,16 @@ impl DecisionEvent {
     pub fn chosen(&self) -> Choice {
         self.chosen
     }
+}
+
+/// JSON の1行を、確かめる前のまま受け取る形。
+///
+/// Why not: DecisionEvent に直接 Deserialize を付けないのは、
+/// serde_json で直接読むと parse の確かめを通らずに DecisionEvent を作れてしまうため。
+#[derive(Deserialize)]
+struct RawDecisionEvent {
+    choices: Vec<Choice>,
+    chosen: Choice,
 }
 
 /// 判断イベントを読むのに失敗したこと。
