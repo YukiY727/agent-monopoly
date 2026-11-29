@@ -220,7 +220,13 @@ tasks.register("coverageSummary") {
                 println("\n" + "=".repeat(60))
                 println("📊 Test Coverage Summary")
                 println("=".repeat(60))
-                println("Instruction Coverage: %.2f%% (%d/%d)".format(instructionCoverage, instructionCovered, instructionTotal))
+                println(
+                    "Instruction Coverage: %.2f%% (%d/%d)".format(
+                        instructionCoverage,
+                        instructionCovered,
+                        instructionTotal,
+                    ),
+                )
                 println("Branch Coverage:      %.2f%% (%d/%d)".format(branchCoverage, branchCovered, branchTotal))
                 println("Line Coverage:        %.2f%% (%d/%d)".format(lineCoverage, lineCovered, lineTotal))
                 println("=".repeat(60))

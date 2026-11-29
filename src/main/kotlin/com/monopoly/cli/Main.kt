@@ -1,12 +1,13 @@
 package com.monopoly.cli
 
 import com.monopoly.domain.model.game.Board
-import com.monopoly.domain.model.game.Dice
-import com.monopoly.domain.model.game.impl.StandardDice
 import com.monopoly.domain.model.game.GameState
+import com.monopoly.domain.model.game.impl.StandardDice
 import com.monopoly.domain.model.player.Player
+import com.monopoly.domain.service.AuctionService
 import com.monopoly.domain.service.BuildingService
 import com.monopoly.domain.service.GameService
+import com.monopoly.domain.service.JailService
 import com.monopoly.domain.service.MonopolyCheckerService
 import com.monopoly.domain.strategy.AlwaysPlayerStrategy
 
@@ -33,7 +34,12 @@ fun main() {
             board = board,
         )
     val dice = StandardDice()
-    val gameService = GameService(BuildingService(MonopolyCheckerService()))
+    val gameService =
+        GameService(
+            buildingService = BuildingService(MonopolyCheckerService()),
+            jailService = JailService(),
+            auctionService = AuctionService(),
+        )
 
     println("Starting game...")
     println()

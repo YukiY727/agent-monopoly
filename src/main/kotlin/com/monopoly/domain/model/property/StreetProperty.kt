@@ -25,7 +25,8 @@ data class StreetProperty(
     override val rentValue: Money
         get() = Money(calculateRent())
 
-    override fun withOwner(newOwner: Player): StreetProperty = copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
+    override fun withOwner(newOwner: Player): StreetProperty =
+        copy(ownership = PropertyOwnership.OwnedByPlayer(newOwner))
 
     override fun withoutOwner(): StreetProperty = copy(ownership = PropertyOwnership.Unowned)
 
@@ -48,8 +49,7 @@ data class StreetProperty(
         return copy(ownership = PropertyOwnership.OwnedByPlayer(ownerPlayer.player, isMortgaged = false))
     }
 
-    override fun isMortgaged(): Boolean =
-        ownership is PropertyOwnership.OwnedByPlayer && ownership.isMortgaged
+    override fun isMortgaged(): Boolean = ownership is PropertyOwnership.OwnedByPlayer && ownership.isMortgaged
 
     /**
      * 現在の建物状態に基づいて家賃を計算

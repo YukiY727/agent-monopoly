@@ -1,28 +1,31 @@
 package com.monopoly.domain.service
 
 import com.monopoly.domain.event.GameEvent
-import com.monopoly.domain.model.game.Board
-import com.monopoly.domain.model.game.GameState
 import com.monopoly.domain.model.card.Card
 import com.monopoly.domain.model.card.CardDeck
-import com.monopoly.domain.model.card.CardType
-import com.monopoly.domain.model.jail.JailEscapeMethod
+import com.monopoly.domain.model.core.BoardPosition
+import com.monopoly.domain.model.core.Money
+import com.monopoly.domain.model.game.Board
+import com.monopoly.domain.model.game.Dice
+import com.monopoly.domain.model.game.DiceRoll
+import com.monopoly.domain.model.game.GameState
+import com.monopoly.domain.model.game.Space
+import com.monopoly.domain.model.game.SpaceType
 import com.monopoly.domain.model.jail.JailReason
 import com.monopoly.domain.model.jail.JailStatus
-import com.monopoly.domain.model.core.Money
-import com.monopoly.domain.model.game.SpaceType
 import com.monopoly.domain.model.player.Player
 import com.monopoly.domain.model.property.Property
 import com.monopoly.domain.model.property.PropertyOwnership
 import com.monopoly.domain.model.property.StreetProperty
-import com.monopoly.domain.model.game.Space
-import com.monopoly.domain.model.game.Dice
-import com.monopoly.domain.model.game.DiceRoll
-import com.monopoly.domain.model.core.BoardPosition
 
 @Suppress("TooManyFunctions") // Phase 1の範囲内では許容
 class GameService(
     private val buildingService: BuildingService,
+    // Why not 初期値なし: テストで GameService を作る多くの場所を変えずに済ませるため。
+    // 本番（cli/Main.kt）でははっきり渡す。渡すサービスがほかの部品を受け取るようになったら、
+    // 初期値の中でそれを作ることになるので、初期値を消して全部の呼び出し側で渡す。
+    private val jailService: JailService = JailService(),
+    private val auctionService: AuctionService = AuctionService(),
 ) {
     fun checkGameEnd(gameState: GameState): Boolean {
         val activePlayerCount: Int = gameState.getActivePlayerCount()
@@ -35,13 +38,25 @@ class GameService(
     ) {
         val player: Player = gameState.currentPlayer
 
-        // 破産したプレイヤーはスキップ
         if (player.isBankrupt) {
             gameState.nextPlayer()
             return
         }
 
-        // TurnStartedイベントを記録
+        startTurn(player, gameState)
+
+        if (player.state.jailStatus == JailStatus.Jailed) {
+            handleJailTurn(player, gameState, dice)
+            return
+        }
+
+        playRolledTurn(player, gameState, dice)
+    }
+
+    private fun startTurn(
+        player: Player,
+        gameState: GameState,
+    ) {
         gameState.incrementTurnNumber()
         gameState.events.add(
             GameEvent.TurnStarted(
@@ -50,19 +65,58 @@ class GameService(
                 playerName = player.name,
             ),
         )
+    }
 
-        // Phase 3: 刑務所チェック
+    private fun playRolledTurn(
+        player: Player,
+        gameState: GameState,
+        dice: Dice,
+    ) {
+        val diceRoll: DiceRoll = rollDice(player, gameState, dice)
+
+        if (diceRoll.isDoubles) {
+            val consecutiveDoubles: Int = recordDoubles(player, gameState)
+            if (consecutiveDoubles >= CONSECUTIVE_DOUBLES_TO_JAIL) {
+                sendToJailForConsecutiveDoubles(player, gameState)
+                // 刑務所行きのため移動せず、追加ターンもない
+                recordTurnEnded(player, gameState)
+                gameState.nextPlayer()
+                return
+            }
+        } else {
+            player.state = player.state.resetConsecutiveDoubles()
+        }
+
+        movePlayer(player, diceRoll.total, gameState)
+        processSpace(player, gameState)
+
+        // Phase 3: 刑務所に送られた場合はターン終了（建設などは行わない）
         if (player.state.jailStatus == JailStatus.Jailed) {
-            handleJailTurn(player, gameState, dice)
+            recordTurnEnded(player, gameState)
+            gameState.nextPlayer()
             return
         }
 
+        // 建物建設フェーズ（Phase 2）
+        tryBuildBuildings(player, gameState)
+        recordTurnEnded(player, gameState)
+
+        // ゾロ目の場合は同じプレイヤーが続けてプレイ（nextPlayerを呼ばない）
+        if (!diceRoll.isDoubles) {
+            gameState.nextPlayer()
+        }
+    }
+
+    private fun rollDice(
+        player: Player,
+        gameState: GameState,
+        dice: Dice,
+    ): DiceRoll {
         val diceRoll: DiceRoll = dice.roll()
 
         // Store dice roll for utility rent calculation
         gameState.lastDiceRoll = diceRoll.total
 
-        // DiceRolledイベントを記録
         gameState.events.add(
             GameEvent.DiceRolled(
                 turnNumber = gameState.turnNumber,
@@ -73,87 +127,56 @@ class GameService(
                 total = diceRoll.total,
             ),
         )
+        return diceRoll
+    }
 
-        // ゾロ目の処理
-        if (diceRoll.isDoubles) {
-            val newConsecutiveDoubles = player.state.consecutiveDoubles + 1
-            player.state = player.state.withConsecutiveDoubles(newConsecutiveDoubles)
+    private fun recordDoubles(
+        player: Player,
+        gameState: GameState,
+    ): Int {
+        val newConsecutiveDoubles = player.state.consecutiveDoubles + 1
+        player.state = player.state.withConsecutiveDoubles(newConsecutiveDoubles)
 
-            // DoublesRolledイベントを記録
-            gameState.events.add(
-                GameEvent.DoublesRolled(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                    doublesCount = newConsecutiveDoubles,
-                ),
-            )
+        gameState.events.add(
+            GameEvent.DoublesRolled(
+                turnNumber = gameState.turnNumber,
+                timestamp = System.currentTimeMillis(),
+                playerName = player.name,
+                doublesCount = newConsecutiveDoubles,
+            ),
+        )
+        return newConsecutiveDoubles
+    }
 
-            // 3回連続ゾロ目の場合
-            if (newConsecutiveDoubles >= 3) {
-                // ThreeConsecutiveDoublesイベントを記録
-                gameState.events.add(
-                    GameEvent.ThreeConsecutiveDoubles(
-                        turnNumber = gameState.turnNumber,
-                        timestamp = System.currentTimeMillis(),
-                        playerName = player.name,
-                    ),
-                )
+    private fun sendToJailForConsecutiveDoubles(
+        player: Player,
+        gameState: GameState,
+    ) {
+        gameState.events.add(
+            GameEvent.ThreeConsecutiveDoubles(
+                turnNumber = gameState.turnNumber,
+                timestamp = System.currentTimeMillis(),
+                playerName = player.name,
+            ),
+        )
 
-                // Phase 3: 刑務所に送る
-                player.sendToJail()
-                gameState.events.add(
-                    GameEvent.PlayerSentToJail(
-                        turnNumber = gameState.turnNumber,
-                        timestamp = System.currentTimeMillis(),
-                        playerName = player.name,
-                        reason = JailReason.THREE_CONSECUTIVE_DOUBLES,
-                    ),
-                )
+        player.sendToJail()
+        gameState.events.add(
+            GameEvent.PlayerSentToJail(
+                turnNumber = gameState.turnNumber,
+                timestamp = System.currentTimeMillis(),
+                playerName = player.name,
+                reason = JailReason.THREE_CONSECUTIVE_DOUBLES,
+            ),
+        )
 
+        player.state = player.state.resetConsecutiveDoubles()
+    }
 
-                
-                // 連続ゾロ目カウントをリセット
-                player.state = player.state.resetConsecutiveDoubles()
-
-                // TurnEndedイベントを記録（刑務所行きのため移動なし）
-                gameState.events.add(
-                    GameEvent.TurnEnded(
-                        turnNumber = gameState.turnNumber,
-                        timestamp = System.currentTimeMillis(),
-                        playerName = player.name,
-                    ),
-                )
-
-                // 次のプレイヤーへ（追加ターンなし）
-                gameState.nextPlayer()
-                return
-            }
-        } else {
-            // ゾロ目でない場合は連続ゾロ目カウントをリセット
-            player.state = player.state.resetConsecutiveDoubles()
-        }
-
-        movePlayer(player, diceRoll.total, gameState)
-        processSpace(player, gameState)
-
-        // Phase 3: 刑務所に送られた場合はターン終了（建設などは行わない）
-        if (player.state.jailStatus == JailStatus.Jailed) {
-            gameState.events.add(
-                GameEvent.TurnEnded(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-            gameState.nextPlayer()
-            return
-        }
-
-        // 建物建設フェーズ（Phase 2）
-        tryBuildBuildings(player, gameState)
-
-        // TurnEndedイベントを記録
+    private fun recordTurnEnded(
+        player: Player,
+        gameState: GameState,
+    ) {
         gameState.events.add(
             GameEvent.TurnEnded(
                 turnNumber = gameState.turnNumber,
@@ -161,12 +184,6 @@ class GameService(
                 playerName = player.name,
             ),
         )
-
-        // ゾロ目の場合は追加ターンを与える（3回連続でない場合のみ）
-        if (!diceRoll.isDoubles) {
-            gameState.nextPlayer()
-        }
-        // ゾロ目の場合は同じプレイヤーが続けてプレイ（nextPlayerを呼ばない）
     }
 
     fun runGame(
@@ -367,13 +384,12 @@ class GameService(
         gameState: GameState,
         position: Int,
     ) {
-        // Determine tax amount based on position
-        // Standard Monopoly: Income Tax at position 4 ($200), Luxury Tax at position 38 ($100)
-        val (taxAmount, taxName) = when (position) {
-            4 -> Pair(200, "Income Tax")
-            38 -> Pair(100, "Luxury Tax")
-            else -> return // Not a tax space
-        }
+        val (taxAmount, taxName) =
+            when (position) {
+                Board.INCOME_TAX_POSITION -> Pair(INCOME_TAX, "Income Tax")
+                Board.LUXURY_TAX_POSITION -> Pair(LUXURY_TAX, "Luxury Tax")
+                else -> return // Not a tax space
+            }
 
         // Pay tax
         player.pay(Money(taxAmount))
@@ -404,7 +420,7 @@ class GameService(
         if (deck.size == 0) return
 
         val card = deck.draw()
-        
+
         gameState.events.add(
             GameEvent.CardDrawn(
                 turnNumber = gameState.turnNumber,
@@ -414,14 +430,13 @@ class GameService(
                 cardType = card.type,
             ),
         )
-        
+
         applyCardEffect(player, gameState, card)
-        
+
         if (card !is Card.GetOutOfJailFree) {
             deck.returnCard(card)
         }
     }
-
 
     private fun applyCardEffect(
         player: Player,
@@ -429,41 +444,7 @@ class GameService(
         card: Card,
     ) {
         when (card) {
-            is Card.MoveTo -> {
-                val currentPosition: Int = player.position
-                val targetPosition: Int = card.targetPosition ?: run {
-                    // Handle targetSpaceType (e.g., nearest railroad/utility)
-                    // For now, we'll implement basic targetPosition logic
-                    // TODO: Implement nearest railroad/utility logic
-                    return
-                }
-                
-                // Check if passing GO
-                val passedGo: Boolean = targetPosition < currentPosition
-                
-                // Move player
-                player.moveTo(BoardPosition(targetPosition))
-                
-                // Collect GO bonus if applicable
-                if (passedGo && card.collectGoMoney) {
-                    player.receiveMoney(Money.GO_BONUS)
-                }
-                
-                // Record movement event
-                gameState.events.add(
-                    GameEvent.PlayerMoved(
-                        turnNumber = gameState.turnNumber,
-                        timestamp = System.currentTimeMillis(),
-                        playerName = player.name,
-                        fromPosition = currentPosition,
-                        toPosition = targetPosition,
-                        passedGo = passedGo && card.collectGoMoney,
-                    ),
-                )
-                
-                // Process the space player landed on
-                processSpace(player, gameState)
-            }
+            is Card.MoveTo -> applyMoveToCard(player, gameState, card)
             is Card.PayMoney -> {
                 player.pay(Money(card.amount))
                 gameState.events.add(
@@ -505,14 +486,52 @@ class GameService(
         }
     }
 
+    private fun applyMoveToCard(
+        player: Player,
+        gameState: GameState,
+        card: Card.MoveTo,
+    ) {
+        val currentPosition: Int = player.position
+        val targetPosition: Int =
+            card.targetPosition ?: run {
+                // Why not 最寄りの鉄道・公共事業へ進む（targetSpaceType）: そのカードはまだ山札に
+                // 使われていないため扱わない（YAGNI）。使うようになったら、ここで行き先を決める。
+                return
+            }
+
+        // Check if passing GO
+        val passedGo: Boolean = targetPosition < currentPosition
+
+        // Move player
+        player.moveTo(BoardPosition(targetPosition))
+
+        // Collect GO bonus if applicable
+        if (passedGo && card.collectGoMoney) {
+            player.receiveMoney(Money.GO_BONUS)
+        }
+
+        // Record movement event
+        gameState.events.add(
+            GameEvent.PlayerMoved(
+                turnNumber = gameState.turnNumber,
+                timestamp = System.currentTimeMillis(),
+                playerName = player.name,
+                fromPosition = currentPosition,
+                toPosition = targetPosition,
+                passedGo = passedGo && card.collectGoMoney,
+            ),
+        )
+
+        // Process the space player landed on
+        processSpace(player, gameState)
+    }
 
     private fun processGoToJail(
         player: Player,
         gameState: GameState,
         reason: JailReason = JailReason.GO_TO_JAIL_SPACE,
     ) {
-        // Move player to jail position (10)
-        player.moveTo(BoardPosition(10))
+        player.moveTo(BoardPosition(Board.JAIL_POSITION))
         player.sendToJail()
         gameState.events.add(
             GameEvent.PlayerSentToJail(
@@ -548,7 +567,7 @@ class GameService(
             gameState.updateProperty(ownedProperty)
         } else {
             // Phase 7: プレイヤーが購入しない場合、オークションを開始
-            runAuction(property, gameState)
+            auctionService.runAuction(property, gameState)
         }
     }
 
@@ -595,7 +614,7 @@ class GameService(
 
     /**
      * プレイヤーの所有プロパティに建物を建設する（Phase 2）
-     * 
+     *
      * 各プロパティに対して:
      * 1. ホテル建設を試みる（家が4つある場合）
      * 2. ホテルが建たなければ家の建設を試みる
@@ -650,7 +669,7 @@ class GameService(
 
     /**
      * 刑務所にいるプレイヤーのターン処理（Phase 3）
-     * 
+     *
      * 1. $50支払いで脱出を試みる（戦略が許可する場合）
      * 2. ゾロ目で脱出を試みる
      * 3. 3ターン経過後は強制脱出
@@ -660,222 +679,19 @@ class GameService(
         gameState: GameState,
         dice: Dice,
     ) {
-        val turnsInJail = player.state.turnsInJail
-
-        // 3ターン経過 → 強制脱出
-        if (turnsInJail >= 3) {
-            player.forceEscapeJail()
-            gameState.events.add(
-                GameEvent.JailEscaped(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                    method = JailEscapeMethod.FORCED,
-                ),
-            )
-            gameState.events.add(
-                GameEvent.TurnEnded(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-            gameState.nextPlayer()
-            return
-        }
-
-        // $50支払いで脱出を試みる
-        if (player.strategy.shouldPayToEscapeJail(player.money)) {
-            player.escapeJailByPayment()
-            gameState.events.add(
-                GameEvent.JailEscaped(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                    method = JailEscapeMethod.PAYMENT,
-                ),
-            )
-            gameState.events.add(
-                GameEvent.TurnEnded(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-            gameState.nextPlayer()
-            return
-        }
-
-        // ゾロ目で脱出を試みる
-        val diceRoll = dice.roll()
-        gameState.events.add(
-            GameEvent.DiceRolled(
-                turnNumber = gameState.turnNumber,
-                timestamp = System.currentTimeMillis(),
-                playerName = player.name,
-                die1 = diceRoll.die1,
-                die2 = diceRoll.die2,
-                total = diceRoll.total,
-            ),
-        )
-
-        if (diceRoll.isDoubles) {
-            // ゾロ目で脱出成功
-            player.escapeJailByDoubles()
-            gameState.events.add(
-                GameEvent.JailEscaped(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                    method = JailEscapeMethod.DOUBLES,
-                ),
-            )
-            // Note: Standard Monopoly rules say "you do not take another turn" when escaping via doubles
-            // So we don't give an extra turn here
-            gameState.events.add(
-                GameEvent.TurnEnded(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-            gameState.nextPlayer()
-        } else {
-            // 脱出失敗 → ターン数を増やして終了
-            player.incrementJailTurn()
-            gameState.events.add(
-                GameEvent.JailTurnFailed(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-            gameState.events.add(
-                GameEvent.TurnEnded(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    playerName = player.name,
-                ),
-            )
-            gameState.nextPlayer()
-        }
+        jailService.tryToLeaveJail(player, gameState, dice)
+        recordTurnEnded(player, gameState)
+        gameState.nextPlayer()
     }
 
-    /**
-     * オークションを実行する（Phase 7）
-     *
-     * @param property オークション対象のプロパティ
-     * @param gameState ゲーム状態
-     */
-    private fun runAuction(
-        property: Property,
-        gameState: GameState,
-    ) {
-        val players: List<Player> = gameState.players.filter { !it.isBankrupt }
+    companion object {
+        /** 続けて出すと刑務所に送られるゾロ目の回数 */
+        private const val CONSECUTIVE_DOUBLES_TO_JAIL = 3
 
-        // オークションには最低2人のプレイヤーが必要
-        if (players.size < 2) {
-            return
-        }
+        /** 所得税のマスに止まったときに払う金額 */
+        private const val INCOME_TAX = 200
 
-        // オークション開始イベント
-        gameState.events.add(
-            GameEvent.AuctionStarted(
-                turnNumber = gameState.turnNumber,
-                timestamp = System.currentTimeMillis(),
-                propertyName = property.name,
-                eligiblePlayers = players.map { it.name },
-            ),
-        )
-
-        var auction: com.monopoly.domain.model.game.Auction =
-            com.monopoly.domain.model.game.Auction.start(property, players)
-
-        // オークション進行中の間、プレイヤーを順番に回す
-        while (auction is com.monopoly.domain.model.game.Auction.InProgress) {
-            var inProgress: com.monopoly.domain.model.game.Auction.InProgress = auction
-
-            // パスしていないプレイヤーを順番に処理
-            val activePlayers: List<Player> =
-                inProgress.eligiblePlayers.filter { it !in inProgress.passedPlayers }
-
-            if (activePlayers.isEmpty()) {
-                break
-            }
-
-            var auctionContinues: Boolean = true
-            for (player in activePlayers) {
-                // 最新のオークション状態を取得
-                if (auction is com.monopoly.domain.model.game.Auction.InProgress) {
-                    inProgress = auction
-                }
-
-                val currentBidAmount: Int? = inProgress.currentBid?.amount
-                val bidAmount: Int? = player.strategy.decideAuctionBid(
-                    property = property,
-                    currentBid = currentBidAmount,
-                    currentMoney = player.money,
-                )
-
-                auction = if (bidAmount != null) {
-                    // 入札
-                    gameState.events.add(
-                        GameEvent.PlayerBidInAuction(
-                            turnNumber = gameState.turnNumber,
-                            timestamp = System.currentTimeMillis(),
-                            playerName = player.name,
-                            propertyName = property.name,
-                            bidAmount = bidAmount,
-                        ),
-                    )
-                    auction.placeBid(player, bidAmount)
-                } else {
-                    // パス
-                    gameState.events.add(
-                        GameEvent.PlayerPassedInAuction(
-                            turnNumber = gameState.turnNumber,
-                            timestamp = System.currentTimeMillis(),
-                            playerName = player.name,
-                            propertyName = property.name,
-                        ),
-                    )
-                    auction.pass(player)
-                }
-
-                // オークションが完了したらループ終了
-                if (auction is com.monopoly.domain.model.game.Auction.Completed) {
-                    auctionContinues = false
-                    break
-                }
-            }
-
-            if (!auctionContinues) {
-                break
-            }
-        }
-
-        // オークション完了処理
-        if (auction is com.monopoly.domain.model.game.Auction.Completed) {
-            val completed: com.monopoly.domain.model.game.Auction.Completed = auction
-
-            gameState.events.add(
-                GameEvent.AuctionCompleted(
-                    turnNumber = gameState.turnNumber,
-                    timestamp = System.currentTimeMillis(),
-                    propertyName = property.name,
-                    winnerName = completed.winner?.name,
-                    winningBid = completed.winningBid,
-                ),
-            )
-
-            // 落札者がいる場合、プロパティを譲渡
-            if (completed.winner != null) {
-                val winner: Player = completed.winner
-                winner.pay(Money(completed.winningBid))
-                val ownedProperty: Property = property.withOwner(winner)
-                winner.acquireProperty(ownedProperty)
-                gameState.updateProperty(ownedProperty)
-            }
-        }
+        /** 物品税のマスに止まったときに払う金額 */
+        private const val LUXURY_TAX = 100
     }
 }

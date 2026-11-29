@@ -3,7 +3,7 @@ package com.monopoly.domain.model.card
 import java.util.Collections
 
 class CardDeck(
-    initialCards: List<Card>
+    initialCards: List<Card>,
 ) {
     private val cards: ArrayDeque<Card> = ArrayDeque(initialCards)
 
@@ -19,16 +19,14 @@ class CardDeck(
     }
 
     fun draw(): Card {
-        if (cards.isEmpty()) {
-            throw IllegalStateException("Deck is empty")
-        }
+        check(cards.isNotEmpty()) { "Deck is empty" }
         return cards.removeFirst()
     }
 
     fun returnCard(card: Card) {
         cards.addLast(card)
     }
-    
+
     val size: Int
         get() = cards.size
 }

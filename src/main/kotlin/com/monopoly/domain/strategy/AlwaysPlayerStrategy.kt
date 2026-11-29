@@ -1,5 +1,6 @@
 package com.monopoly.domain.strategy
 
+import com.monopoly.domain.model.player.Player
 import com.monopoly.domain.model.player.PlayerStrategy
 import com.monopoly.domain.model.property.Property
 import com.monopoly.domain.model.property.StreetProperty
@@ -40,7 +41,7 @@ class AlwaysPlayerStrategy(
     }
 
     override fun shouldPayToEscapeJail(currentMoney: Int): Boolean {
-        return currentMoney >= 50
+        return currentMoney >= Player.JAIL_FINE
     }
 
     override fun decideAuctionBid(
