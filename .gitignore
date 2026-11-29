@@ -95,4 +95,6 @@ config/detekt/baseline.xml
 *.sqlite3
 
 # Claude Code
-.claude/
+# 個人の設定は除外し、チームで使うエージェントの定義だけを残す
+.claude/*
+!.claude/agents/
