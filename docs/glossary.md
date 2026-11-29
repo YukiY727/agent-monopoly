@@ -37,6 +37,6 @@
 
 | 名前 | 何が揃っていないか |
 |---|---|
-| 選択肢を `Option` と呼ばない | Rust の標準の型 `Option` と紛らわしいので `Choice` にした。仕様書の `options` の項目も、コードでは `Choice` で表す |
+| 選択肢を `Option` と呼ばない | Rust の標準の型 `Option` と紛らわしいので `Choice` にした。JSON の項目名も `choices` / `chosen` にした（ADR-0005）。仕様書にはまだ `options` / `action` が残っていて、書き換えの提案を入れてある |
 | `MonopolyCheckerService` | 色グループを全部持つこと（独占）を調べるクラスだが、ゲーム名の Monopoly と区別しにくい。「独占」の言葉をまだ用語表に入れていない |
 | `shouldBuy` などの `should〜` | `claude.md` では真偽を返す関数は `is`/`has` で始めると決めたが、`PlayerStrategy` の関数は `should〜` になっている |
