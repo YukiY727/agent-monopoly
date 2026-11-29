@@ -12,7 +12,7 @@ impl DecisionEvent {
     pub fn parse(line: &str) -> Result<Self, ParseError> {
         let raw: RawDecisionEvent = serde_json::from_str(line)
             .map_err(|error| ParseError(ParseErrorKind::InvalidJson(error)))?;
-        let choices = Choices(raw.choices);
+        let choices = Choices::from_raw(raw.choices).map_err(ParseError)?;
         if !choices.has(raw.chosen) {
             return Err(ParseError(ParseErrorKind::ChosenNotAmongChoices(raw.chosen)));
         }
@@ -53,6 +53,23 @@ impl Choices {
     pub fn has(&self, choice: Choice) -> bool {
         self.0.contains(&choice)
     }
+
+    fn from_raw(choices: Vec<Choice>) -> Result<Self, ParseErrorKind> {
+        if choices.is_empty() {
+            return Err(ParseErrorKind::EmptyChoices);
+        }
+        if has_duplicates(&choices) {
+            return Err(ParseErrorKind::DuplicatedChoices);
+        }
+        Ok(Self(choices))
+    }
+}
+
+fn has_duplicates(choices: &[Choice]) -> bool {
+    choices
+        .iter()
+        .enumerate()
+        .any(|(index, choice)| choices[..index].contains(choice))
 }
 
 /// Why not: serde_json::Error をそのまま返さないのは、
@@ -68,12 +85,22 @@ impl ParseError {
     pub fn is_chosen_not_among_choices(&self) -> bool {
         matches!(self.0, ParseErrorKind::ChosenNotAmongChoices(_))
     }
+
+    pub fn is_duplicated_choices(&self) -> bool {
+        matches!(self.0, ParseErrorKind::DuplicatedChoices)
+    }
+
+    pub fn is_empty_choices(&self) -> bool {
+        matches!(self.0, ParseErrorKind::EmptyChoices)
+    }
 }
 
 #[derive(Debug)]
 enum ParseErrorKind {
     InvalidJson(serde_json::Error),
     ChosenNotAmongChoices(Choice),
+    DuplicatedChoices,
+    EmptyChoices,
 }
 
 impl std::fmt::Display for ParseError {
@@ -84,6 +111,12 @@ impl std::fmt::Display for ParseError {
             }
             ParseErrorKind::ChosenNotAmongChoices(chosen) => {
                 write!(formatter, "選んだ選択肢 {chosen:?} が、選べた選択肢の一覧にありません")
+            }
+            ParseErrorKind::DuplicatedChoices => {
+                write!(formatter, "選べた選択肢の一覧に、同じ選択肢が2回以上あります")
+            }
+            ParseErrorKind::EmptyChoices => {
+                write!(formatter, "選べた選択肢の一覧が空です")
             }
         }
     }

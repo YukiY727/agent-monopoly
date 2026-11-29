@@ -60,3 +60,27 @@ fn line_that_is_not_json_is_rejected() {
     // Then: JSON として読めない、という理由で拒否される
     assert!(result.unwrap_err().is_invalid_json());
 }
+
+#[test]
+fn decision_event_with_duplicated_choices_is_rejected() {
+    // Given: 選択肢の一覧に「買う」が2回ある1行
+    let line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["buy","buy"],"chosen":"buy"}"#;
+
+    // When: JSON の1行を読む
+    let result = DecisionEvent::parse(line);
+
+    // Then: 選択肢が重なっている、という理由で拒否される
+    assert!(result.unwrap_err().is_duplicated_choices());
+}
+
+#[test]
+fn decision_event_with_no_choices_is_rejected() {
+    // Given: 選択肢の一覧が空の1行
+    let line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":[],"chosen":"buy"}"#;
+
+    // When: JSON の1行を読む
+    let result = DecisionEvent::parse(line);
+
+    // Then: 選択肢の一覧が空、という理由で拒否される
+    assert!(result.unwrap_err().is_empty_choices());
+}
