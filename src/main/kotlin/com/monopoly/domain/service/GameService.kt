@@ -800,7 +800,6 @@ class GameService(
                 break
             }
 
-            var auctionContinues: Boolean = true
             for (player in activePlayers) {
                 // 最新のオークション状態を取得
                 if (auction is com.monopoly.domain.model.game.Auction.InProgress) {
@@ -843,13 +842,8 @@ class GameService(
 
                 // オークションが完了したらループ終了
                 if (auction is com.monopoly.domain.model.game.Auction.Completed) {
-                    auctionContinues = false
                     break
                 }
-            }
-
-            if (!auctionContinues) {
-                break
             }
         }
 
