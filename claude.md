@@ -148,7 +148,7 @@ CIで全テストを実行するため、ローカルでは最小限のテスト
 
 **Rust（`opponent-model/`）**
 - テスト: `cargo test`（`opponent-model/` で実行）
-- lint: `cargo clippy -- -D warnings`
+- lint: `cargo clippy --all-targets -- -D warnings`（テストのコードも lint にかける）
 
 全テストはCI任せ。CIが失敗したら修正する。
 
