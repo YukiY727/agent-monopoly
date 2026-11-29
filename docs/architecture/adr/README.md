@@ -22,6 +22,7 @@ Architecture Decision Records (ADR) は、アーキテクチャ上の重要な�
 - [ADR-0003: Kotlinをコア言語として採用](0003-kotlin-as-core-language.md) - 2025-11-12
 - [ADR-0004: レイヤードアーキテクチャの採用](0004-layered-architecture.md) - 2025-11-12
 - [ADR-0005: 判断イベントの JSONL の形](0005-decision-event-jsonl-format.md) - 2026-11-29
+- [ADR-0006: 世界モデルの学び方](0006-world-model-learning-direction.md) - 2026-11-29
 
 ### 提案中
 
