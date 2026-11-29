@@ -72,8 +72,7 @@ class BuildingServiceTest : StringSpec({
 
         result shouldBe true
         // 更新後のプロパティを取得してチェック
-        val updatedProperty: StreetProperty =
-            player.ownedProperties.first { it.name == "Mediterranean Avenue" } as StreetProperty
+        val updatedProperty = player.ownedProperties.first { it.name == "Mediterranean Avenue" } as StreetProperty
         updatedProperty.buildings.houseCount shouldBe 1
         player.money shouldBe 1450 // 1500 - 50
     }
@@ -199,12 +198,10 @@ class BuildingServiceTest : StringSpec({
 
         result shouldBe true
         // 更新後のプロパティを取得してチェック
-        val updatedProperty1: StreetProperty =
-            player.ownedProperties.first { it.name == "Mediterranean Avenue" } as StreetProperty
+        val updatedProperty1 = player.ownedProperties.first { it.name == "Mediterranean Avenue" } as StreetProperty
         updatedProperty1.buildings.houseCount shouldBe 2
         // property2は変更されていないので直接チェック可能
-        val updatedProperty2: StreetProperty =
-            player.ownedProperties.first { it.name == "Baltic Avenue" } as StreetProperty
+        val updatedProperty2 = player.ownedProperties.first { it.name == "Baltic Avenue" } as StreetProperty
         updatedProperty2.buildings.houseCount shouldBe 1
         player.money shouldBe 1450
     }
@@ -250,8 +247,7 @@ class BuildingServiceTest : StringSpec({
 
         result shouldBe true
         // 更新後のプロパティを取得してチェック
-        val updatedProperty: StreetProperty =
-            player.ownedProperties.first { it.name == "Mediterranean Avenue" } as StreetProperty
+        val updatedProperty = player.ownedProperties.first { it.name == "Mediterranean Avenue" } as StreetProperty
         updatedProperty.buildings.hasHotel shouldBe true
         updatedProperty.buildings.houseCount shouldBe 0
         player.money shouldBe 1450
