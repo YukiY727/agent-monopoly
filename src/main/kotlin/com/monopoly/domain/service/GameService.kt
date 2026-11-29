@@ -494,9 +494,8 @@ class GameService(
         val currentPosition: Int = player.position
         val targetPosition: Int =
             card.targetPosition ?: run {
-                // Handle targetSpaceType (e.g., nearest railroad/utility)
-                // For now, we'll implement basic targetPosition logic
-                // TODO: Implement nearest railroad/utility logic
+                // Why not 最寄りの鉄道・公共事業へ進む（targetSpaceType）: そのカードはまだ山札に
+                // 使われていないため扱わない（YAGNI）。使うようになったら、ここで行き先を決める。
                 return
             }
 
