@@ -440,42 +440,7 @@ class GameService(
         card: Card,
     ) {
         when (card) {
-            is Card.MoveTo -> {
-                val currentPosition: Int = player.position
-                val targetPosition: Int =
-                    card.targetPosition ?: run {
-                        // Handle targetSpaceType (e.g., nearest railroad/utility)
-                        // For now, we'll implement basic targetPosition logic
-                        // TODO: Implement nearest railroad/utility logic
-                        return
-                    }
-
-                // Check if passing GO
-                val passedGo: Boolean = targetPosition < currentPosition
-
-                // Move player
-                player.moveTo(BoardPosition(targetPosition))
-
-                // Collect GO bonus if applicable
-                if (passedGo && card.collectGoMoney) {
-                    player.receiveMoney(Money.GO_BONUS)
-                }
-
-                // Record movement event
-                gameState.events.add(
-                    GameEvent.PlayerMoved(
-                        turnNumber = gameState.turnNumber,
-                        timestamp = System.currentTimeMillis(),
-                        playerName = player.name,
-                        fromPosition = currentPosition,
-                        toPosition = targetPosition,
-                        passedGo = passedGo && card.collectGoMoney,
-                    ),
-                )
-
-                // Process the space player landed on
-                processSpace(player, gameState)
-            }
+            is Card.MoveTo -> applyMoveToCard(player, gameState, card)
             is Card.PayMoney -> {
                 player.pay(Money(card.amount))
                 gameState.events.add(
@@ -515,6 +480,47 @@ class GameService(
                 )
             }
         }
+    }
+
+    private fun applyMoveToCard(
+        player: Player,
+        gameState: GameState,
+        card: Card.MoveTo,
+    ) {
+        val currentPosition: Int = player.position
+        val targetPosition: Int =
+            card.targetPosition ?: run {
+                // Handle targetSpaceType (e.g., nearest railroad/utility)
+                // For now, we'll implement basic targetPosition logic
+                // TODO: Implement nearest railroad/utility logic
+                return
+            }
+
+        // Check if passing GO
+        val passedGo: Boolean = targetPosition < currentPosition
+
+        // Move player
+        player.moveTo(BoardPosition(targetPosition))
+
+        // Collect GO bonus if applicable
+        if (passedGo && card.collectGoMoney) {
+            player.receiveMoney(Money.GO_BONUS)
+        }
+
+        // Record movement event
+        gameState.events.add(
+            GameEvent.PlayerMoved(
+                turnNumber = gameState.turnNumber,
+                timestamp = System.currentTimeMillis(),
+                playerName = player.name,
+                fromPosition = currentPosition,
+                toPosition = targetPosition,
+                passedGo = passedGo && card.collectGoMoney,
+            ),
+        )
+
+        // Process the space player landed on
+        processSpace(player, gameState)
     }
 
     private fun processGoToJail(
