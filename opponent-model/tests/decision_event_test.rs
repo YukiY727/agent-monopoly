@@ -36,3 +36,27 @@ fn decision_event_whose_chosen_is_not_among_choices_is_rejected() {
     // Then: ありえない判断イベントなので、読む時点で拒否される
     assert!(result.is_err());
 }
+
+#[test]
+fn decision_event_with_unknown_choice_is_rejected() {
+    // Given: 知らない選択肢「抵当に入れる」を選んだことになっている1行
+    let line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["buy","pass"],"chosen":"mortgage"}"#;
+
+    // When: JSON の1行を読む
+    let result = DecisionEvent::parse(line);
+
+    // Then: 知らない選択肢なので、読む時点で拒否される
+    assert!(result.is_err());
+}
+
+#[test]
+fn line_that_is_not_json_is_rejected() {
+    // Given: 途中で切れていて、JSON として読めない1行
+    let line = r#"{"game_id":"g1","turn":3,"#;
+
+    // When: JSON の1行を読む
+    let result = DecisionEvent::parse(line);
+
+    // Then: 読む時点で拒否される
+    assert!(result.is_err());
+}
