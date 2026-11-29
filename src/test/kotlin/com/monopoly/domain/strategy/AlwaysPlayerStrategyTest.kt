@@ -99,7 +99,8 @@ class AlwaysPlayerStrategyTest : StringSpec({
             PropertyTestFixtures.createTestProperty(
                 name = "Mediterranean Avenue",
                 position = 1,
-                price = 500, // High price property
+                // High price property
+                price = 500,
                 baseRent = 2,
                 colorGroup = ColorGroup.BROWN,
             )

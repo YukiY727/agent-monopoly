@@ -25,7 +25,8 @@ sealed class Card(
         override val type: CardType,
         val targetPosition: Int? = null,
         val targetSpaceType: SpaceType? = null,
-        val collectGoMoney: Boolean = true, // GOを通ったら$200もらえるか
+        // GOを通ったら$200もらえるか
+        val collectGoMoney: Boolean = true,
     ) : Card(id, text, type)
 
     /**
