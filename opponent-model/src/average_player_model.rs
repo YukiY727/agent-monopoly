@@ -2,22 +2,31 @@ use crate::choice_probability::ChoiceProbability;
 use crate::decision_event::{Choice, DecisionEvent};
 
 pub struct AveragePlayerModel {
-    buy_probability: ChoiceProbability,
+    buy_count: usize,
+    pass_count: usize,
 }
 
 impl AveragePlayerModel {
     pub fn learn(events: &[DecisionEvent]) -> Self {
-        let buy_count = events
-            .iter()
-            .filter(|event| event.chosen() == Choice::Buy)
-            .count();
-        let share = buy_count as f64 / events.len() as f64;
         Self {
-            buy_probability: ChoiceProbability::new(share),
+            buy_count: count_chosen(events, Choice::Buy),
+            pass_count: count_chosen(events, Choice::Pass),
         }
     }
 
-    pub fn predict_probability(&self, _choice: Choice) -> ChoiceProbability {
-        self.buy_probability
+    pub fn predict_probability(&self, choice: Choice) -> ChoiceProbability {
+        let chosen_count = match choice {
+            Choice::Buy => self.buy_count,
+            Choice::Pass => self.pass_count,
+        };
+        let total_count = self.buy_count + self.pass_count;
+        ChoiceProbability::new(chosen_count as f64 / total_count as f64)
     }
+}
+
+fn count_chosen(events: &[DecisionEvent], choice: Choice) -> usize {
+    events
+        .iter()
+        .filter(|event| event.chosen() == choice)
+        .count()
 }

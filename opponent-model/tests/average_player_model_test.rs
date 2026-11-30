@@ -24,3 +24,23 @@ fn average_player_model_predicts_buy_probability_as_share_of_buy_decisions() {
     // 3/4 = 0.75 は2進数の小数で誤差なく表せるので、誤差を許さずに比べる
     assert_eq!(model.predict_probability(Choice::Buy).value(), 0.75);
 }
+
+#[test]
+fn average_player_model_predicts_probabilities_of_buy_and_pass_that_sum_to_one() {
+    // Given: 4件のうち3件で「買う」、1件で「見送る」を選んだ判断イベント
+    let events = vec![
+        buy_decision_event("buy"),
+        buy_decision_event("buy"),
+        buy_decision_event("pass"),
+        buy_decision_event("buy"),
+    ];
+
+    // When: 平均の人のモデルが、判断イベントから学ぶ
+    let model = AveragePlayerModel::learn(&events);
+
+    // Then: 「買う」と「見送る」を選ぶ確率を足すと 1
+    // 3/4 と 1/4 は2進数の小数で誤差なく表せるので、誤差を許さずに比べる
+    let buy = model.predict_probability(Choice::Buy).value();
+    let pass = model.predict_probability(Choice::Pass).value();
+    assert_eq!(buy + pass, 1.0);
+}
