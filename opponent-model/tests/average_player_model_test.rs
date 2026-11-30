@@ -44,3 +44,37 @@ fn average_player_model_predicts_probabilities_of_buy_and_pass_that_sum_to_one()
     let pass = model.predict_probability(Choice::Pass).value();
     assert_eq!(buy + pass, 1.0);
 }
+
+#[test]
+fn average_player_model_predicts_buy_probability_of_one_when_every_decision_was_buy() {
+    // Given: 3件とも「買う」を選んだ判断イベント
+    let events = vec![
+        buy_decision_event("buy"),
+        buy_decision_event("buy"),
+        buy_decision_event("buy"),
+    ];
+
+    // When: 平均の人のモデルが、判断イベントから学ぶ
+    let model = AveragePlayerModel::learn(&events);
+
+    // Then: 「買う」を選ぶ確率は 1
+    // 3/3 は割り切れて誤差が出ないので、誤差を許さずに比べる
+    assert_eq!(model.predict_probability(Choice::Buy).value(), 1.0);
+}
+
+#[test]
+fn average_player_model_predicts_buy_probability_of_zero_when_every_decision_was_pass() {
+    // Given: 3件とも「見送る」を選んだ判断イベント
+    let events = vec![
+        buy_decision_event("pass"),
+        buy_decision_event("pass"),
+        buy_decision_event("pass"),
+    ];
+
+    // When: 平均の人のモデルが、判断イベントから学ぶ
+    let model = AveragePlayerModel::learn(&events);
+
+    // Then: 「買う」を選ぶ確率は 0
+    // 0/3 は割り切れて誤差が出ないので、誤差を許さずに比べる
+    assert_eq!(model.predict_probability(Choice::Buy).value(), 0.0);
+}
