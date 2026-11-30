@@ -1,0 +1,26 @@
+use opponent_model::{AveragePlayerModel, Choice, DecisionEvent};
+
+fn buy_decision_event(chosen: &str) -> DecisionEvent {
+    let line = format!(
+        r#"{{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["buy","pass"],"chosen":"{chosen}"}}"#
+    );
+    DecisionEvent::parse(&line).unwrap()
+}
+
+#[test]
+fn average_player_model_predicts_buy_probability_as_share_of_buy_decisions() {
+    // Given: 4件のうち3件で「買う」を選んだ判断イベント
+    let events = vec![
+        buy_decision_event("buy"),
+        buy_decision_event("buy"),
+        buy_decision_event("pass"),
+        buy_decision_event("buy"),
+    ];
+
+    // When: 平均の人のモデルが、判断イベントから学ぶ
+    let model = AveragePlayerModel::learn(&events);
+
+    // Then: 「買う」を選ぶ確率は 3/4
+    // 3/4 = 0.75 は2進数の小数で誤差なく表せるので、誤差を許さずに比べる
+    assert_eq!(model.predict_probability(Choice::Buy).value(), 0.75);
+}
