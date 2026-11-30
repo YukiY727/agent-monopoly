@@ -1,17 +1,22 @@
 use crate::choice_probability::ChoiceProbability;
 use crate::decision_event::{Choice, DecisionEvent};
+use crate::learn_error::LearnError;
 
+#[derive(Debug)]
 pub struct AveragePlayerModel {
     buy_count: usize,
     pass_count: usize,
 }
 
 impl AveragePlayerModel {
-    pub fn learn(events: &[DecisionEvent]) -> Self {
-        Self {
+    pub fn learn(events: &[DecisionEvent]) -> Result<Self, LearnError> {
+        if events.is_empty() {
+            return Err(LearnError::no_decision_events());
+        }
+        Ok(Self {
             buy_count: count_chosen(events, Choice::Buy),
             pass_count: count_chosen(events, Choice::Pass),
-        }
+        })
     }
 
     pub fn predict_probability(&self, choice: Choice) -> ChoiceProbability {

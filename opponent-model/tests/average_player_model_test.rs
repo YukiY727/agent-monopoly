@@ -18,7 +18,7 @@ fn average_player_model_predicts_buy_probability_as_share_of_buy_decisions() {
     ];
 
     // When: 平均の人のモデルが、判断イベントから学ぶ
-    let model = AveragePlayerModel::learn(&events);
+    let model = AveragePlayerModel::learn(&events).unwrap();
 
     // Then: 「買う」を選ぶ確率は 3/4
     // 3/4 = 0.75 は2進数の小数で誤差なく表せるので、誤差を許さずに比べる
@@ -36,7 +36,7 @@ fn average_player_model_predicts_probabilities_of_buy_and_pass_that_sum_to_one()
     ];
 
     // When: 平均の人のモデルが、判断イベントから学ぶ
-    let model = AveragePlayerModel::learn(&events);
+    let model = AveragePlayerModel::learn(&events).unwrap();
 
     // Then: 「買う」と「見送る」を選ぶ確率を足すと 1
     // 3/4 と 1/4 は2進数の小数で誤差なく表せるので、誤差を許さずに比べる
@@ -55,7 +55,7 @@ fn average_player_model_predicts_buy_probability_of_one_when_every_decision_was_
     ];
 
     // When: 平均の人のモデルが、判断イベントから学ぶ
-    let model = AveragePlayerModel::learn(&events);
+    let model = AveragePlayerModel::learn(&events).unwrap();
 
     // Then: 「買う」を選ぶ確率は 1
     // 3/3 は割り切れて誤差が出ないので、誤差を許さずに比べる
@@ -72,9 +72,21 @@ fn average_player_model_predicts_buy_probability_of_zero_when_every_decision_was
     ];
 
     // When: 平均の人のモデルが、判断イベントから学ぶ
-    let model = AveragePlayerModel::learn(&events);
+    let model = AveragePlayerModel::learn(&events).unwrap();
 
     // Then: 「買う」を選ぶ確率は 0
     // 0/3 は割り切れて誤差が出ないので、誤差を許さずに比べる
     assert_eq!(model.predict_probability(Choice::Buy).value(), 0.0);
+}
+
+#[test]
+fn average_player_model_refuses_to_learn_from_no_decision_events() {
+    // Given: 判断イベントが1件も無い
+    let events: Vec<DecisionEvent> = vec![];
+
+    // When: 平均の人のモデルが、判断イベントから学ぶ
+    let result = AveragePlayerModel::learn(&events);
+
+    // Then: 判断イベントが無い、という理由で学ぶのを断る
+    assert!(result.unwrap_err().is_no_decision_events());
 }
