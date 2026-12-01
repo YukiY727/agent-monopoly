@@ -1,6 +1,10 @@
 use opponent_model::{AveragePlayerModel, Choice, DecisionEvent};
 
-fn buy_decision_event(chosen: &str) -> DecisionEvent {
+fn buy_decision_event(chosen: Choice) -> DecisionEvent {
+    let chosen = match chosen {
+        Choice::Buy => "buy",
+        Choice::Pass => "pass",
+    };
     let line = format!(
         r#"{{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["buy","pass"],"chosen":"{chosen}"}}"#
     );
@@ -11,10 +15,10 @@ fn buy_decision_event(chosen: &str) -> DecisionEvent {
 fn average_player_model_predicts_buy_probability_as_share_of_buy_decisions() {
     // Given: 4件のうち3件で「買う」を選んだ判断イベント
     let events = vec![
-        buy_decision_event("buy"),
-        buy_decision_event("buy"),
-        buy_decision_event("pass"),
-        buy_decision_event("buy"),
+        buy_decision_event(Choice::Buy),
+        buy_decision_event(Choice::Buy),
+        buy_decision_event(Choice::Pass),
+        buy_decision_event(Choice::Buy),
     ];
 
     // When: 平均の人のモデルが、判断イベントから学ぶ
@@ -29,10 +33,10 @@ fn average_player_model_predicts_buy_probability_as_share_of_buy_decisions() {
 fn average_player_model_predicts_probabilities_of_buy_and_pass_that_sum_to_one() {
     // Given: 4件のうち3件で「買う」、1件で「見送る」を選んだ判断イベント
     let events = vec![
-        buy_decision_event("buy"),
-        buy_decision_event("buy"),
-        buy_decision_event("pass"),
-        buy_decision_event("buy"),
+        buy_decision_event(Choice::Buy),
+        buy_decision_event(Choice::Buy),
+        buy_decision_event(Choice::Pass),
+        buy_decision_event(Choice::Buy),
     ];
 
     // When: 平均の人のモデルが、判断イベントから学ぶ
@@ -49,9 +53,9 @@ fn average_player_model_predicts_probabilities_of_buy_and_pass_that_sum_to_one()
 fn average_player_model_predicts_buy_probability_of_one_when_every_decision_was_buy() {
     // Given: 3件とも「買う」を選んだ判断イベント
     let events = vec![
-        buy_decision_event("buy"),
-        buy_decision_event("buy"),
-        buy_decision_event("buy"),
+        buy_decision_event(Choice::Buy),
+        buy_decision_event(Choice::Buy),
+        buy_decision_event(Choice::Buy),
     ];
 
     // When: 平均の人のモデルが、判断イベントから学ぶ
@@ -66,9 +70,9 @@ fn average_player_model_predicts_buy_probability_of_one_when_every_decision_was_
 fn average_player_model_predicts_buy_probability_of_zero_when_every_decision_was_pass() {
     // Given: 3件とも「見送る」を選んだ判断イベント
     let events = vec![
-        buy_decision_event("pass"),
-        buy_decision_event("pass"),
-        buy_decision_event("pass"),
+        buy_decision_event(Choice::Pass),
+        buy_decision_event(Choice::Pass),
+        buy_decision_event(Choice::Pass),
     ];
 
     // When: 平均の人のモデルが、判断イベントから学ぶ
