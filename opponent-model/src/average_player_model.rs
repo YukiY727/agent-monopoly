@@ -10,12 +10,16 @@ pub struct AveragePlayerModel {
 
 impl AveragePlayerModel {
     pub fn learn(events: &[DecisionEvent]) -> Result<Self, LearnError> {
-        if events.is_empty() {
+        let events_with_real_choice: Vec<&DecisionEvent> = events
+            .iter()
+            .filter(|event| has_both_buy_and_pass(event))
+            .collect();
+        if events_with_real_choice.is_empty() {
             return Err(LearnError::no_decision_events());
         }
         Ok(Self {
-            buy_count: count_chosen(events, Choice::Buy),
-            pass_count: count_chosen(events, Choice::Pass),
+            buy_count: count_chosen(&events_with_real_choice, Choice::Buy),
+            pass_count: count_chosen(&events_with_real_choice, Choice::Pass),
         })
     }
 
@@ -29,7 +33,14 @@ impl AveragePlayerModel {
     }
 }
 
-fn count_chosen(events: &[DecisionEvent], choice: Choice) -> usize {
+/// Why not: 選択肢が1つしかなかった判断を数えないのは、
+/// 選ぶ余地がなかった判断はプレイヤーの好みの証拠にならないから。
+fn has_both_buy_and_pass(event: &DecisionEvent) -> bool {
+    let choices = event.choices();
+    choices.has(Choice::Buy) && choices.has(Choice::Pass)
+}
+
+fn count_chosen(events: &[&DecisionEvent], choice: Choice) -> usize {
     events
         .iter()
         .filter(|event| event.chosen() == choice)

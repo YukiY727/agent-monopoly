@@ -94,3 +94,22 @@ fn average_player_model_refuses_to_learn_from_no_decision_events() {
     // Then: 判断イベントが無い、という理由で学ぶのを断る
     assert!(result.unwrap_err().is_no_decision_events());
 }
+
+#[test]
+fn average_player_model_ignores_decision_events_where_pass_was_the_only_choice() {
+    // Given: 「買う」と「見送る」の両方を選べて「買う」を選んだ判断イベント2件と、
+    //        お金が足りないなどで「見送る」しか選べなかった判断イベント1件
+    let pass_only_line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["pass"],"chosen":"pass"}"#;
+    let events = vec![
+        buy_decision_event(Choice::Buy),
+        buy_decision_event(Choice::Buy),
+        DecisionEvent::parse(pass_only_line).unwrap(),
+    ];
+
+    // When: 平均の人のモデルが、判断イベントから学ぶ
+    let model = AveragePlayerModel::learn(&events).unwrap();
+
+    // Then: 選ぶ余地のなかった判断は数えず、「買う」を選ぶ確率は 2/2
+    // 2/2 は割り切れて誤差が出ないので、誤差を許さずに比べる
+    assert_eq!(model.predict_probability(Choice::Buy).value(), 1.0);
+}
