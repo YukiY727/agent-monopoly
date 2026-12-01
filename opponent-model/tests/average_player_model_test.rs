@@ -40,9 +40,9 @@ fn average_player_model_predicts_probabilities_of_buy_and_pass_that_sum_to_one()
 
     // Then: 「買う」と「見送る」を選ぶ確率を足すと 1
     // 3/4 と 1/4 は2進数の小数で誤差なく表せるので、誤差を許さずに比べる
-    let buy = model.predict_probability(Choice::Buy).value();
-    let pass = model.predict_probability(Choice::Pass).value();
-    assert_eq!(buy + pass, 1.0);
+    let buy_probability = model.predict_probability(Choice::Buy).value();
+    let pass_probability = model.predict_probability(Choice::Pass).value();
+    assert_eq!(buy_probability + pass_probability, 1.0);
 }
 
 #[test]
