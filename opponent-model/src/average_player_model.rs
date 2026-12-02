@@ -1,0 +1,48 @@
+use crate::choice_probability::ChoiceProbability;
+use crate::decision_event::{Choice, DecisionEvent};
+use crate::learn_error::LearnError;
+
+#[derive(Debug)]
+pub struct AveragePlayerModel {
+    buy_count: usize,
+    pass_count: usize,
+}
+
+impl AveragePlayerModel {
+    pub fn learn(events: &[DecisionEvent]) -> Result<Self, LearnError> {
+        let events_with_real_choice: Vec<&DecisionEvent> = events
+            .iter()
+            .filter(|event| has_both_buy_and_pass(event))
+            .collect();
+        if events_with_real_choice.is_empty() {
+            return Err(LearnError::no_decision_events());
+        }
+        Ok(Self {
+            buy_count: count_chosen(&events_with_real_choice, Choice::Buy),
+            pass_count: count_chosen(&events_with_real_choice, Choice::Pass),
+        })
+    }
+
+    pub fn predict_probability(&self, choice: Choice) -> ChoiceProbability {
+        let chosen_count = match choice {
+            Choice::Buy => self.buy_count,
+            Choice::Pass => self.pass_count,
+        };
+        let total_count = self.buy_count + self.pass_count;
+        ChoiceProbability::new(chosen_count as f64 / total_count as f64)
+    }
+}
+
+/// Why not: 選択肢が1つしかなかった判断を数えないのは、
+/// 選ぶ余地がなかった判断はプレイヤーの好みの証拠にならないから。
+fn has_both_buy_and_pass(event: &DecisionEvent) -> bool {
+    let choices = event.choices();
+    choices.has(Choice::Buy) && choices.has(Choice::Pass)
+}
+
+fn count_chosen(events: &[&DecisionEvent], choice: Choice) -> usize {
+    events
+        .iter()
+        .filter(|event| event.chosen() == choice)
+        .count()
+}
