@@ -126,3 +126,23 @@ fn 選ぶ余地のある判断イベントが無いと平均の人のモデル�
     // Then: 数えられる判断イベントが無い、という理由で学ぶのを断る
     assert!(result.unwrap_err().is_no_decision_events());
 }
+
+#[test]
+fn average_player_model_measures_mean_negative_log_likelihood_murphy_2022_eq_4_6() {
+    // Given: 4件のうち3件で「買う」を選んだ判断イベントと、そこから学んだ平均の人のモデル
+    let events = vec![
+        buy_property_decision_event(Choice::Buy),
+        buy_property_decision_event(Choice::Buy),
+        buy_property_decision_event(Choice::Pass),
+        buy_property_decision_event(Choice::Buy),
+    ];
+    let model = AveragePlayerModel::learn(&events).unwrap();
+
+    // When: 同じ判断イベントで、負の対数尤度を測る
+    let negative_log_likelihood = model.measure_negative_log_likelihood(&events);
+
+    // Then: −(3 × ln 0.75 + ln 0.25) ÷ 4
+    // ln は2進数の小数で誤差なく表せないので、f64 の計算の誤差（1e-15 程度）より十分大きい 1e-12 まで許す
+    let expected = -(3.0 * 0.75_f64.ln() + 0.25_f64.ln()) / 4.0;
+    assert!((negative_log_likelihood.value() - expected).abs() < 1e-12);
+}

@@ -1,6 +1,7 @@
 use crate::choice_probability::ChoiceProbability;
 use crate::decision_event::{Choice, DecisionEvent};
 use crate::learn_error::LearnError;
+use crate::negative_log_likelihood::NegativeLogLikelihood;
 
 #[derive(Debug)]
 pub struct AveragePlayerModel {
@@ -30,6 +31,17 @@ impl AveragePlayerModel {
         };
         let total_count = self.buy_count + self.pass_count;
         ChoiceProbability::new(chosen_count as f64 / total_count as f64)
+    }
+
+    pub fn measure_negative_log_likelihood(
+        &self,
+        events: &[DecisionEvent],
+    ) -> NegativeLogLikelihood {
+        let sum_of_minus_log_probability: f64 = events
+            .iter()
+            .map(|event| -self.predict_probability(event.chosen()).value().ln())
+            .sum();
+        NegativeLogLikelihood::new(sum_of_minus_log_probability / events.len() as f64)
     }
 }
 
