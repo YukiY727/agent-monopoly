@@ -23,7 +23,7 @@ mod tests {
 
     #[test]
     #[should_panic]
-    fn choice_probability_above_one_cannot_be_made() {
+    fn 選択肢を選ぶ確率は1より大きいと作れない() {
         // Given / When: 1 より大きい確率を作ろうとする
         // Then: 作れずに止まる
         ChoiceProbability::new(1.5);
@@ -31,7 +31,7 @@ mod tests {
 
     #[test]
     #[should_panic]
-    fn choice_probability_that_is_not_a_number_cannot_be_made() {
+    fn 選択肢を選ぶ確率は数字でないと作れない() {
         // Given / When: 0÷0 の NaN で確率を作ろうとする
         // Then: 作れずに止まる
         ChoiceProbability::new(f64::NAN);
