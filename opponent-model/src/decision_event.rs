@@ -14,7 +14,9 @@ impl DecisionEvent {
             .map_err(|error| ParseError(ParseErrorKind::InvalidJson(error)))?;
         let choices = Choices::from_raw(raw.choices).map_err(ParseError)?;
         if !choices.has(raw.chosen) {
-            return Err(ParseError(ParseErrorKind::ChosenNotAmongChoices(raw.chosen)));
+            return Err(ParseError(ParseErrorKind::ChosenNotAmongChoices(
+                raw.chosen,
+            )));
         }
         Ok(Self {
             choices,
@@ -110,10 +112,16 @@ impl std::fmt::Display for ParseError {
                 write!(formatter, "判断イベントを読めませんでした: {error}")
             }
             ParseErrorKind::ChosenNotAmongChoices(chosen) => {
-                write!(formatter, "選んだ選択肢 {chosen:?} が、選べた選択肢の一覧にありません")
+                write!(
+                    formatter,
+                    "選んだ選択肢 {chosen:?} が、選べた選択肢の一覧にありません"
+                )
             }
             ParseErrorKind::DuplicatedChoices => {
-                write!(formatter, "選べた選択肢の一覧に、同じ選択肢が2回以上あります")
+                write!(
+                    formatter,
+                    "選べた選択肢の一覧に、同じ選択肢が2回以上あります"
+                )
             }
             ParseErrorKind::EmptyChoices => {
                 write!(formatter, "選べた選択肢の一覧が空です")
