@@ -146,7 +146,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-015: positionValueアクセサー
-    "土地の位置をBoardPositionの型で返す" {
+    "土地は作ったときの位置にある" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",
@@ -162,7 +162,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-016: priceValueアクセサー
-    "土地の価格をMoneyの型で返す" {
+    "土地の価格は作ったときの価格" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",
@@ -178,7 +178,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-017: rentValueアクセサー（建物なしの基本家賃）
-    "建物の無い土地の家賃をMoneyの型で返す" {
+    "建物の無い土地の家賃は基本の家賃" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",

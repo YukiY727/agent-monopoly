@@ -137,21 +137,21 @@ class PlayerTest : StringSpec({
     }
 
     // TC-008: Value objectアクセサー - moneyValue
-    "所持金をMoneyの型で返す" {
+    "新しいプレイヤーの所持金はINITIAL_AMOUNT" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.moneyValue shouldBe Money.INITIAL_AMOUNT
     }
 
     // TC-009: Value objectアクセサー - positionValue
-    "位置をBoardPositionの型で返す" {
+    "新しいプレイヤーの位置はGO" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.positionValue shouldBe BoardPosition.GO
     }
 
     // TC-010: receiveMoney
-    "Moneyの型でお金を受け取れる" {
+    "お金を受け取ると所持金がその額だけ増える" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.receiveMoney(Money(300))
@@ -160,7 +160,7 @@ class PlayerTest : StringSpec({
     }
 
     // TC-011: pay
-    "Moneyの型でお金を払える" {
+    "お金を払うと所持金がその額だけ減る" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.pay(Money(500))
@@ -169,7 +169,7 @@ class PlayerTest : StringSpec({
     }
 
     // TC-012: moveTo
-    "BoardPositionの型で決まった位置に移れる" {
+    "プレイヤーを決まった位置に移せる" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.moveTo(BoardPosition(10))
@@ -252,7 +252,7 @@ class PlayerTest : StringSpec({
     }
 
     // TC-018: calculateTotalAssets
-    "総資産をMoneyの型で返す" {
+    "物件を1つ持っていると総資産は所持金にその価格を足した額" {
         val player: Player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =
             StreetProperty(

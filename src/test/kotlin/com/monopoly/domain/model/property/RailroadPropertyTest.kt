@@ -115,7 +115,7 @@ class RailroadPropertyTest : StringSpec({
     }
 
     // TC-RAILROAD-008: Railroad price value
-    "鉄道の価格はMoneyの型でも同じ額になる" {
+    "鉄道の価格は作ったときの価格" {
         val railroad =
             RailroadProperty(
                 name = "Reading Railroad",

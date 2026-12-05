@@ -75,7 +75,7 @@ class PropertyCollectionTest : StringSpec({
         empty.size shouldBe 0
     }
 
-    "物件の集まりをリストにできる" {
+    "物件の集まりから足した順に物件を取り出せる" {
         val collection = PropertyCollection()
         val property1: Property =
             PropertyTestFixtures.createTestProperty(

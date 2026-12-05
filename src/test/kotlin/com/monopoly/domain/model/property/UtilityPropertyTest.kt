@@ -129,7 +129,7 @@ class UtilityPropertyTest : StringSpec({
     }
 
     // TC-UTILITY-009: Utility price value
-    "公共事業の価格はMoneyの型でも同じ額になる" {
+    "公共事業の価格は作ったときの価格" {
         val utility =
             UtilityProperty(
                 name = "Electric Company",
