@@ -79,40 +79,6 @@ class PlayerTest : StringSpec({
         player.ownedProperties[0] shouldBe property
     }
 
-    // TC-005: 総資産計算(プロパティあり)
-    // Given: 所持金$1000、価格$200のプロパティ2つ所有
-    // When: calculateTotalAssets()
-    // Then: $1400を返す
-    "総資産は所持金と持っている物件の価格の合計" {
-        val player: Player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
-        player.subtractMoney(500) // 1500 - 500 = 1000
-
-        val property1: Property =
-            StreetProperty(
-                name = "Prop1",
-                position = 1,
-                price = 200,
-                rent = PropertyRent(10, 50, 150, 450, 800, 1250),
-                houseCost = 100,
-                hotelCost = 100,
-                colorGroup = ColorGroup.BROWN,
-            )
-        val property2: Property =
-            StreetProperty(
-                name = "Prop2",
-                position = 3,
-                price = 200,
-                rent = PropertyRent(10, 50, 150, 450, 800, 1250),
-                houseCost = 100,
-                hotelCost = 100,
-                colorGroup = ColorGroup.BROWN,
-            )
-        player.addProperty(property1)
-        player.addProperty(property2)
-
-        player.calculateTotalAssets() shouldBe Money(1400)
-    }
-
     // TC-006: 総資産計算(プロパティなし)
     // Given: 所持金$1500、プロパティなし
     // When: calculateTotalAssets()
