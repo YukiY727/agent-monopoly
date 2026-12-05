@@ -14,7 +14,7 @@ class BuildingServiceTest : StringSpec({
     // Given: BROWNグループのうち1つだけを所有するPlayer
     // When: buildHouse()
     // Then: falseを返し、建物は建たない
-    "色グループを全部持っていないと家を建てられない" {
+    "色グループを独占していないと家を建てられない" {
         val player = Player("Alice", AlwaysPlayerStrategy())
         val property: StreetProperty =
             PropertyTestFixtures
@@ -39,7 +39,7 @@ class BuildingServiceTest : StringSpec({
     // Given: BROWNグループ全て所有、houseCost=$50、所持金=$1500
     // When: buildHouse()
     // Then: trueを返し、家が1つ建ち、所持金が$1450
-    "色グループを全部持っていてお金が足りれば家を建てられる" {
+    "色グループを独占していてお金が足りれば家を建てられる" {
         val player = Player("Bob", AlwaysPlayerStrategy())
 
         val property1: StreetProperty =

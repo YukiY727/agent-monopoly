@@ -12,7 +12,7 @@ class MonopolyCheckerServiceTest : StringSpec({
     // Given: BROWNグループ2つ全てを所有するPlayer
     // When: hasMonopoly(player, ColorGroup.BROWN)
     // Then: trueを返す
-    "BROWNの土地を全部持っていればBROWNを全部持っていると分かる" {
+    "BROWNの土地を全部持っていればBROWNを独占している" {
         val player = Player("Alice", AlwaysPlayerStrategy())
         val property1 =
             PropertyTestFixtures
@@ -45,7 +45,7 @@ class MonopolyCheckerServiceTest : StringSpec({
     // Given: BROWNグループのうち1つだけを所有するPlayer
     // When: hasMonopoly(player, ColorGroup.BROWN)
     // Then: falseを返す
-    "BROWNの土地を1つしか持っていなければBROWNを全部持っていない" {
+    "BROWNの土地を1つしか持っていなければBROWNを独占していない" {
         val player = Player("Bob", AlwaysPlayerStrategy())
         val property1 =
             PropertyTestFixtures
@@ -68,7 +68,7 @@ class MonopolyCheckerServiceTest : StringSpec({
     // Given: プロパティを持たないPlayer
     // When: hasMonopoly(player, ColorGroup.BROWN)
     // Then: falseを返す
-    "物件を1つも持っていなければ色グループを全部持っていない" {
+    "物件を1つも持っていなければ色グループを独占していない" {
         val player = Player("Carol", AlwaysPlayerStrategy())
 
         val checker = MonopolyCheckerService()
@@ -80,7 +80,7 @@ class MonopolyCheckerServiceTest : StringSpec({
     // Given: LIGHT_BLUEグループ3つ全てを所有するPlayer
     // When: hasMonopoly(player, ColorGroup.LIGHT_BLUE)
     // Then: trueを返す
-    "LIGHT_BLUEの土地を3つとも持っていればLIGHT_BLUEを全部持っていると分かる" {
+    "LIGHT_BLUEの土地を3つとも持っていればLIGHT_BLUEを独占している" {
         val player = Player("Dave", AlwaysPlayerStrategy())
         val property1 =
             PropertyTestFixtures
@@ -123,7 +123,7 @@ class MonopolyCheckerServiceTest : StringSpec({
     // Given: LIGHT_BLUEグループのうち2つだけを所有するPlayer
     // When: hasMonopoly(player, ColorGroup.LIGHT_BLUE)
     // Then: falseを返す
-    "LIGHT_BLUEの土地を3つのうち2つしか持っていなければLIGHT_BLUEを全部持っていない" {
+    "LIGHT_BLUEの土地を3つのうち2つしか持っていなければLIGHT_BLUEを独占していない" {
         val player = Player("Eve", AlwaysPlayerStrategy())
         val property1 =
             PropertyTestFixtures
@@ -156,7 +156,7 @@ class MonopolyCheckerServiceTest : StringSpec({
     // Given: BROWNグループ全て + LIGHT_BLUEグループ1つを所有するPlayer
     // When: hasMonopoly(player, ColorGroup.LIGHT_BLUE)
     // Then: falseを返す
-    "BROWNだけを全部持っていてもLIGHT_BLUEを全部持っていることにはならない" {
+    "BROWNだけを独占していてもLIGHT_BLUEを独占していることにはならない" {
         val player = Player("Frank", AlwaysPlayerStrategy())
         val brownProperty1 =
             PropertyTestFixtures
