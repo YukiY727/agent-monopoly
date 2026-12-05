@@ -19,7 +19,7 @@ class GameServiceTurnTest : StringSpec({
     // Given: GameState
     // When: executeTurn(gameState)
     // Then: サイコロが振られ、プレイヤーが移動し、マス目処理が実行され、ターン番号が増加
-    "should execute one turn with dice roll, movement, space processing, and turn increment" {
+    "1ターンでサイコロを振って進みマスの処理をしてターン番号が1増える" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
         val gameState =
@@ -44,7 +44,7 @@ class GameServiceTurnTest : StringSpec({
     // Given: GameStateでcurrentPlayerIndex=0、2人プレイヤー
     // When: executeTurn(gameState)
     // Then: currentPlayerIndexが1
-    "should switch to next player after turn execution" {
+    "ターンが終わると次のプレイヤーの番になる" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
         val gameState =
@@ -66,7 +66,7 @@ class GameServiceTurnTest : StringSpec({
     // Given: GameState
     // When: executeTurn(gameState, dice)
     // Then: gameState.eventsにTurnStarted, TurnEndedイベントが追加されている
-    "should record TurnStarted and TurnEnded events when executing turn" {
+    "ターンを進めるとTurnStartedとTurnEndedが記録される" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
         val gameState =
@@ -104,7 +104,7 @@ class GameServiceTurnTest : StringSpec({
     // Given: シード固定のDice、GameState
     // When: executeTurn(gameState, dice)
     // Then: DiceRolledイベントのdie1, die2, totalが正しい値
-    "should record DiceRolled event with correct dice values" {
+    "DiceRolledには出たサイコロの目が記録される" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
         val gameState =
@@ -136,7 +136,7 @@ class GameServiceTurnTest : StringSpec({
     // Given: GameState
     // When: runGame(gameState, dice, maxTurns)
     // Then: gameState.eventsの最初がGameStarted、最後がGameEnded
-    "should record GameStarted and GameEnded events when running game" {
+    "ゲームを進めると最初にGameStartedが最後にGameEndedが記録される" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
         val gameState =
@@ -164,7 +164,7 @@ class GameServiceTurnTest : StringSpec({
     // Given: GameState
     // When: runGame(gameState, dice, maxTurns)
     // Then: GameEndedイベントのwinnerが破産していないプレイヤー、totalTurnsが正しい
-    "should record correct winner and total turns in GameEnded event" {
+    "GameEndedには勝者と総ターン数が記録される" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
         val gameState =

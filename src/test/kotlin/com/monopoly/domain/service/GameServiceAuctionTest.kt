@@ -84,7 +84,7 @@ class GameServiceAuctionTest : StringSpec({
     }
 
     // TC-AUCTION-INTEG-001: プレイヤーが購入を拒否した場合、オークションが開始される
-    "when player declines to buy property, auction should start" {
+    "プレイヤーが物件を買わないとオークションが始まる" {
         val alice: Player = Player("Alice", AuctionPassStrategy())
         val bob: Player = Player("Bob", AuctionPassStrategy())
         val players: List<Player> = listOf(alice, bob)
@@ -126,7 +126,7 @@ class GameServiceAuctionTest : StringSpec({
     }
 
     // TC-AUCTION-INTEG-002: オークションで1人が入札し、他全員がパスした場合、その人が落札
-    "when one player bids and others pass, that player wins the auction" {
+    "1人が入札してほかの全員が降りるとその人がオークションの勝者になる" {
         val alice: Player = Player("Alice", AuctionBidderStrategy(bidAmount = 50))
         val bob: Player = Player("Bob", AuctionPassStrategy())
         val charlie: Player = Player("Charlie", AuctionPassStrategy())
@@ -179,7 +179,7 @@ class GameServiceAuctionTest : StringSpec({
     }
 
     // TC-AUCTION-INTEG-003: 全員がパスした場合、オークション不成立
-    "when all players pass, auction fails with no winner" {
+    "全員が降りるとオークションは勝者無しで終わる" {
         val alice: Player = Player("Alice", AuctionPassStrategy())
         val bob: Player = Player("Bob", AuctionPassStrategy())
         val players: List<Player> = listOf(alice, bob)
@@ -226,7 +226,7 @@ class GameServiceAuctionTest : StringSpec({
     }
 
     // TC-AUCTION-INTEG-004: 複数人が入札し合い、最後の1人が落札
-    "when multiple players bid, highest bidder wins" {
+    "何人かが入札するといちばん高く入札した人がオークションの勝者になる" {
         // Alice: 50で入札
         // Bob: 60で入札
         // Charlie: 70で入札
@@ -318,7 +318,7 @@ class GameServiceAuctionTest : StringSpec({
     }
 
     // TC-AUCTION-INTEG-005: 入札イベントとパスイベントが正しく記録される
-    "auction events should be recorded correctly" {
+    "入札と降りたことがゲームイベントとして記録される" {
         val alice: Player = Player("Alice", AuctionBidderStrategy(bidAmount = 30))
         val bob: Player = Player("Bob", AuctionPassStrategy())
         val players: List<Player> = listOf(alice, bob)

@@ -17,7 +17,7 @@ class GameServiceProcessSpaceTest : StringSpec({
     // Given: 所持金$1500のPlayer、価格$200の未所有Property、AlwaysPlayerStrategy
     // When: processSpace(player, gameState)（playerが該当Propertyの位置）
     // Then: プロパティが購入される
-    "should buy unowned property when landing on it" {
+    "所有者のいない物件に止まるとその物件を買う" {
         val gameService = GameService(BuildingService(MonopolyCheckerService()))
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =
@@ -44,7 +44,7 @@ class GameServiceProcessSpaceTest : StringSpec({
     // Given: Player A（所持金$1500）、Player Bが所有するProperty（レント$50）、Player Aがその位置
     // When: processSpace(playerA, gameState)
     // Then: Player Aの所持金が$1450、Player Bの所持金が増加
-    "should pay rent when landing on other player's property" {
+    "ほかのプレイヤーの物件に止まると家賃を払う" {
         val gameService = GameService(BuildingService(MonopolyCheckerService()))
         val playerA = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val playerB = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
@@ -77,7 +77,7 @@ class GameServiceProcessSpaceTest : StringSpec({
     // Given: Player A、Player Aが所有するProperty、Player Aがその位置
     // When: processSpace(playerA, gameState)
     // Then: 何も変化しない
-    "should do nothing when landing on own property" {
+    "自分の物件に止まっても何も起きない" {
         val gameService = GameService(BuildingService(MonopolyCheckerService()))
         val playerA = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =
@@ -111,7 +111,7 @@ class GameServiceProcessSpaceTest : StringSpec({
     // Given: Player A（所持金$100）が1つのプロパティを所有、Player Bのプロパティ（レント$150）
     // When: Player Aが Player Bのプロパティに止まる
     // Then: Player Aが破産し、Player Aが所有していたプロパティがボード上で解放される
-    "should release player properties on board when player goes bankrupt after paying rent" {
+    "家賃を払って破産すると持っていた盤面の物件は所有者のいない状態に戻る" {
         val gameService = GameService(BuildingService(MonopolyCheckerService()))
         val playerA = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val playerB = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
@@ -179,7 +179,7 @@ class GameServiceProcessSpaceTest : StringSpec({
     // Given: Player（所持金$100、プロパティ1つ所有）
     // When: Player.pay($150)を呼び出す
     // Then: Playerが破産し、ownedPropertiesが空になる
-    "player loses all properties when going bankrupt via pay method" {
+    "払って破産すると持っている物件を全部失う" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =
             PropertyTestFixtures.createTestProperty(

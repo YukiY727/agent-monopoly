@@ -12,7 +12,7 @@ import kotlin.random.Random
 
 class GameServiceDoublesTest : StringSpec({
     // TC-300: ゾロ目を出したときにDoublesRolledイベントが記録される
-    "should record DoublesRolled event when doubles are rolled" {
+    "ゾロ目を出すとDoublesRolledが記録される" {
         // Arrange: ゾロ目(3,3)を出すDice
         val doublesRandom =
             object : Random() {
@@ -41,7 +41,7 @@ class GameServiceDoublesTest : StringSpec({
     }
 
     // TC-301: ゾロ目を出したときにプレイヤーの連続ゾロ目カウントが増える
-    "should increment consecutive doubles count when doubles are rolled" {
+    "ゾロ目を出すと連続ゾロ目の回数が1増える" {
         // Arrange
         val doublesRandom =
             object : Random() {
@@ -67,7 +67,7 @@ class GameServiceDoublesTest : StringSpec({
     }
 
     // TC-302: ゾロ目でないときに連続ゾロ目カウントがリセットされる
-    "should reset consecutive doubles count when non-doubles are rolled" {
+    "ゾロ目でない目を出すと連続ゾロ目の回数が0に戻る" {
         // Arrange: 非ゾロ目(3,5)を出すDice
         val nonDoublesRandom =
             object : Random() {
@@ -98,7 +98,7 @@ class GameServiceDoublesTest : StringSpec({
     }
 
     // TC-303: 3回連続ゾロ目でThreeConsecutiveDoublesイベントが記録される
-    "should record ThreeConsecutiveDoubles event on third consecutive doubles" {
+    "3回続けてゾロ目を出すとThreeConsecutiveDoublesが記録される" {
         // Arrange: 常にゾロ目を出すDice
         val doublesRandom =
             object : Random() {
@@ -127,7 +127,7 @@ class GameServiceDoublesTest : StringSpec({
     }
 
     // TC-304: 3回連続ゾロ目後に連続ゾロ目カウントがリセットされる
-    "should reset consecutive doubles count after three consecutive doubles" {
+    "3回続けてゾロ目を出すと連続ゾロ目の回数が0に戻る" {
         // Arrange
         val doublesRandom =
             object : Random() {
@@ -154,7 +154,7 @@ class GameServiceDoublesTest : StringSpec({
     }
 
     // TC-305: 2回連続ゾロ目の後、非ゾロ目でカウントリセット
-    "should reset count after two doubles followed by non-doubles" {
+    "2回続けてゾロ目のあとにゾロ目でない目を出すと連続ゾロ目の回数が0に戻る" {
         // Arrange: 最初2回はゾロ目、3回目は非ゾロ目
         var callCount = 0
         val mixedRandom =
