@@ -8,7 +8,7 @@ class GameEventTest : StringSpec({
     // Given: プレイヤー名リスト["Alice", "Bob"]
     // When: GameStartedイベントを作成
     // Then: playerNamesが正しく設定されている、turnNumberが0
-    "GameStarted should be initialized with player names" {
+    "GameStartedはプレイヤー名を持つ" {
         val event =
             GameEvent.GameStarted(
                 turnNumber = 0,
@@ -24,7 +24,7 @@ class GameEventTest : StringSpec({
     // Given: ターン番号1、プレイヤー名"Alice"、サイコロ3と4
     // When: DiceRolledイベントを作成
     // Then: die1が3、die2が4、totalが7、playerNameが"Alice"
-    "DiceRolled should be initialized with dice values" {
+    "DiceRolledはサイコロの目を持つ" {
         val event =
             GameEvent.DiceRolled(
                 turnNumber = 1,
@@ -45,7 +45,7 @@ class GameEventTest : StringSpec({
     // Given: ターン番号1、プレイヤー名"Alice"、位置0→7、GO通過なし
     // When: PlayerMovedイベントを作成
     // Then: fromPositionが0、toPositionが7、passedGoがfalse
-    "PlayerMoved should be initialized without passing GO" {
+    "PlayerMovedはGOを通過しなかったことを持てる" {
         val event =
             GameEvent.PlayerMoved(
                 turnNumber = 1,
@@ -65,7 +65,7 @@ class GameEventTest : StringSpec({
     // Given: ターン番号1、プレイヤー名"Alice"、位置38→3、GO通過あり
     // When: PlayerMovedイベントを作成
     // Then: fromPositionが38、toPositionが3、passedGoがtrue
-    "PlayerMoved should be initialized with passing GO" {
+    "PlayerMovedはGOを通過したことを持てる" {
         val event =
             GameEvent.PlayerMoved(
                 turnNumber = 1,
@@ -85,7 +85,7 @@ class GameEventTest : StringSpec({
     // Given: ターン番号2、プレイヤー名"Bob"、プロパティ"Park Place"、価格350
     // When: PropertyPurchasedイベントを作成
     // Then: playerNameが"Bob"、propertyNameが"Park Place"、priceが350
-    "PropertyPurchased should be initialized with property details" {
+    "PropertyPurchasedは買った物件と価格を持つ" {
         val event =
             GameEvent.PropertyPurchased(
                 turnNumber = 2,
@@ -104,7 +104,7 @@ class GameEventTest : StringSpec({
     // Given: ターン番号3、支払者"Alice"、受取者"Bob"、プロパティ"Boardwalk"、レント50
     // When: RentPaidイベントを作成
     // Then: payerNameが"Alice"、receiverNameが"Bob"、amountが50
-    "RentPaid should be initialized with rent details" {
+    "RentPaidは家賃を払った人と受け取った人と額を持つ" {
         val event =
             GameEvent.RentPaid(
                 turnNumber = 3,
@@ -124,7 +124,7 @@ class GameEventTest : StringSpec({
     // Given: ターン番号10、プレイヤー名"Alice"、最終所持金-50
     // When: PlayerBankruptedイベントを作成
     // Then: playerNameが"Alice"、finalMoneyが-50
-    "PlayerBankrupted should be initialized with final money" {
+    "PlayerBankruptedは破産したときの所持金を持つ" {
         val event =
             GameEvent.PlayerBankrupted(
                 turnNumber = 10,
@@ -141,7 +141,7 @@ class GameEventTest : StringSpec({
     // Given: ターン番号5、プレイヤー名"Bob"
     // When: TurnStartedイベントを作成
     // Then: turnNumberが5、playerNameが"Bob"
-    "TurnStarted should be initialized with turn number and player" {
+    "TurnStartedはターン番号とプレイヤーを持つ" {
         val event =
             GameEvent.TurnStarted(
                 turnNumber = 5,
@@ -157,7 +157,7 @@ class GameEventTest : StringSpec({
     // Given: ターン番号5、プレイヤー名"Bob"
     // When: TurnEndedイベントを作成
     // Then: turnNumberが5、playerNameが"Bob"
-    "TurnEnded should be initialized with turn number and player" {
+    "TurnEndedはターン番号とプレイヤーを持つ" {
         val event =
             GameEvent.TurnEnded(
                 turnNumber = 5,
@@ -173,7 +173,7 @@ class GameEventTest : StringSpec({
     // Given: ターン番号50、勝者"Alice"、総ターン数50
     // When: GameEndedイベントを作成
     // Then: winnerが"Alice"、totalTurnsが50
-    "GameEnded should be initialized with winner and total turns" {
+    "GameEndedは勝者と総ターン数を持つ" {
         val event =
             GameEvent.GameEnded(
                 turnNumber = 50,
@@ -190,7 +190,7 @@ class GameEventTest : StringSpec({
     // Given: 2つの同じデータを持つGameStartedイベント
     // When: equalsで比較
     // Then: trueを返す
-    "GameStarted events with same data should be equal" {
+    "中身が同じGameStartedは等しい" {
         val event1 =
             GameEvent.GameStarted(
                 turnNumber = 0,
@@ -212,7 +212,7 @@ class GameEventTest : StringSpec({
     // Given: 2つの異なるデータを持つGameStartedイベント
     // When: equalsで比較
     // Then: falseを返す
-    "GameStarted events with different data should not be equal" {
+    "中身が違うGameStartedは等しくない" {
         val event1 =
             GameEvent.GameStarted(
                 turnNumber = 0,
@@ -233,7 +233,7 @@ class GameEventTest : StringSpec({
     // Given: DiceRolledイベント
     // When: toStringを呼び出す
     // Then: プレイヤー名とサイコロの値が含まれる
-    "DiceRolled toString should contain player name and dice values" {
+    "DiceRolledの文字列にはプレイヤー名とサイコロの目が入る" {
         val event =
             GameEvent.DiceRolled(
                 turnNumber = 1,
@@ -254,7 +254,7 @@ class GameEventTest : StringSpec({
     // Given: PlayerMovedイベント
     // When: copyでpassedGoをtrueに変更
     // Then: 新しいインスタンスが作成され、passedGoがtrueになる
-    "PlayerMoved copy should create new instance with changed passedGo" {
+    "PlayerMovedをコピーするとGOの通過だけを変えた新しいイベントができる" {
         val original =
             GameEvent.PlayerMoved(
                 turnNumber = 1,
@@ -278,7 +278,7 @@ class GameEventTest : StringSpec({
     // Given: 2つの同じPropertyPurchasedイベント
     // When: equalsで比較
     // Then: trueを返す
-    "PropertyPurchased events with same data should be equal" {
+    "中身が同じPropertyPurchasedは等しい" {
         val event1 =
             GameEvent.PropertyPurchased(
                 turnNumber = 2,
@@ -304,7 +304,7 @@ class GameEventTest : StringSpec({
     // Given: RentPaidイベント
     // When: toStringを呼び出す
     // Then: 支払者、受取者、金額が含まれる
-    "RentPaid toString should contain payer, receiver, and amount" {
+    "RentPaidの文字列には払った人と受け取った人と額が入る" {
         val event =
             GameEvent.RentPaid(
                 turnNumber = 3,
@@ -325,7 +325,7 @@ class GameEventTest : StringSpec({
     // Given: PlayerBankruptedイベント
     // When: copyでfinalMoneyを変更
     // Then: 新しいインスタンスが作成され、finalMoneyが変更される
-    "PlayerBankrupted copy should create new instance with changed finalMoney" {
+    "PlayerBankruptedをコピーすると破産したときの所持金だけを変えた新しいイベントができる" {
         val original =
             GameEvent.PlayerBankrupted(
                 turnNumber = 10,
@@ -345,7 +345,7 @@ class GameEventTest : StringSpec({
     // Given: 2つの異なるTurnStartedイベント
     // When: equalsで比較
     // Then: falseを返す
-    "TurnStarted events with different player names should not be equal" {
+    "プレイヤー名が違うTurnStartedは等しくない" {
         val event1 =
             GameEvent.TurnStarted(
                 turnNumber = 5,
@@ -366,7 +366,7 @@ class GameEventTest : StringSpec({
     // Given: TurnEndedイベント
     // When: toStringを呼び出す
     // Then: プレイヤー名とターン番号が含まれる
-    "TurnEnded toString should contain player name and turn number" {
+    "TurnEndedの文字列にはプレイヤー名とターン番号が入る" {
         val event =
             GameEvent.TurnEnded(
                 turnNumber = 5,
@@ -383,7 +383,7 @@ class GameEventTest : StringSpec({
     // Given: GameEndedイベント
     // When: copyでwinnerを変更
     // Then: 新しいインスタンスが作成され、winnerが変更される
-    "GameEnded copy should create new instance with changed winner" {
+    "GameEndedをコピーすると勝者だけを変えた新しいイベントができる" {
         val original =
             GameEvent.GameEnded(
                 turnNumber = 50,
@@ -405,7 +405,7 @@ class GameEventTest : StringSpec({
     // Given: ターン番号5、プレイヤー名"Player 1"、連続ゾロ目回数2
     // When: DoublesRolledイベントを作成
     // Then: すべてのプロパティが正しく設定されている
-    "DoublesRolled event should have correct properties" {
+    "DoublesRolledはターン番号とプレイヤー名と連続ゾロ目の回数を持つ" {
         val event =
             GameEvent.DoublesRolled(
                 turnNumber = 5,
@@ -424,7 +424,7 @@ class GameEventTest : StringSpec({
     // Given: ターン番号10、プレイヤー名"Player 2"
     // When: ThreeConsecutiveDoublesイベントを作成
     // Then: すべてのプロパティが正しく設定されている
-    "ThreeConsecutiveDoubles event should have correct properties" {
+    "ThreeConsecutiveDoublesはターン番号とプレイヤー名を持つ" {
         val event =
             GameEvent.ThreeConsecutiveDoubles(
                 turnNumber = 10,
