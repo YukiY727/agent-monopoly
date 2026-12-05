@@ -11,7 +11,7 @@ class DiceTest : StringSpec({
     // Given: Dice
     // When: roll()を複数回実行
     // Then: すべての結果が2-12の範囲
-    "dice roll should return values between 2 and 12" {
+    "サイコロを振った合計は2から12に収まる" {
         val dice = StandardDice()
 
         // 100回ロールして全て範囲内であることを確認
@@ -22,7 +22,7 @@ class DiceTest : StringSpec({
     }
 
     // TC-041: カスタムRandomの使用
-    "should use provided random generator" {
+    "サイコロは渡した乱数で目を決める" {
         val fixedRandom = Random(42)
         val dice = StandardDice(fixedRandom)
 
@@ -32,7 +32,7 @@ class DiceTest : StringSpec({
     }
 
     // TC-042: 決定的な結果
-    "should produce deterministic results with seeded random" {
+    "同じシードの乱数なら同じ目が出る" {
         val dice1 = StandardDice(Random(123))
         val dice2 = StandardDice(Random(123))
 
@@ -43,7 +43,7 @@ class DiceTest : StringSpec({
     }
 
     // TC-043: 最小値のロール
-    "should roll minimum value of 2 when both dice show 1" {
+    "2つとも1なら合計はいちばん小さい2" {
         val minRandom =
             object : Random() {
                 override fun nextBits(bitCount: Int): Int = 0
@@ -63,7 +63,7 @@ class DiceTest : StringSpec({
     }
 
     // TC-044: 最大値のロール
-    "should roll maximum value of 12 when both dice show 6" {
+    "2つとも6なら合計はいちばん大きい12" {
         val maxRandom =
             object : Random() {
                 override fun nextBits(bitCount: Int): Int = Int.MAX_VALUE
@@ -88,7 +88,7 @@ class DiceTest : StringSpec({
     // Given: Dice with fixed random
     // When: roll()を実行
     // Then: DiceRoll.totalがdie1 + die2と等しい
-    "DiceRoll total should equal sum of dice" {
+    "サイコロの合計は2つの目を足したもの" {
         val fixedRandom =
             object : Random() {
                 private var callCount = 0
@@ -116,7 +116,7 @@ class DiceTest : StringSpec({
     // Given: Dice with fixed random returning doubles
     // When: roll()を実行
     // Then: DiceRoll.isDoublesがtrueである
-    "DiceRoll isDoubles should be true for doubles" {
+    "2つの目が同じならゾロ目" {
         val doublesRandom =
             object : Random() {
                 override fun nextBits(bitCount: Int): Int = 0
@@ -139,7 +139,7 @@ class DiceTest : StringSpec({
     // Given: Dice with fixed random returning non-doubles
     // When: roll()を実行
     // Then: DiceRoll.isDoublesがfalseである
-    "DiceRoll isDoubles should be false for non-doubles" {
+    "2つの目が違えばゾロ目ではない" {
         val nonDoublesRandom =
             object : Random() {
                 private var callCount = 0
