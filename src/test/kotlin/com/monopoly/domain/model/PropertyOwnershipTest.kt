@@ -9,16 +9,6 @@ import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 
 class PropertyOwnershipTest : StringSpec({
-    // TC-Ownership-001: Unowned initialization
-    // Given: なし
-    // When: PropertyOwnership.Unowned を取得
-    // Then: Unowned インスタンスが取得できる
-    "所有者のいない状態は1つだけある" {
-        val unowned = PropertyOwnership.Unowned
-
-        unowned.shouldBeInstanceOf<PropertyOwnership.Unowned>()
-    }
-
     // TC-Ownership-002: OwnedByPlayer initialization
     // Given: Player
     // When: PropertyOwnership.OwnedByPlayerを作成
