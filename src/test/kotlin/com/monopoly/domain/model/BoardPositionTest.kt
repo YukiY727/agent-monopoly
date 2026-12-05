@@ -6,29 +6,29 @@ import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 
 class BoardPositionTest : StringSpec({
-    "should create position with valid value" {
+    "0から39の位置は作れる" {
         val position = BoardPosition(5)
 
         position.value shouldBe 5
     }
 
-    "should throw exception for negative position" {
+    "負の位置は作れない" {
         shouldThrow<IllegalArgumentException> {
             BoardPosition(-1)
         }
     }
 
-    "should throw exception for position greater than 39" {
+    "39より大きい位置は作れない" {
         shouldThrow<IllegalArgumentException> {
             BoardPosition(40)
         }
     }
 
-    "should have GO constant at position 0" {
+    "GOの位置は0" {
         BoardPosition.GO.value shouldBe 0
     }
 
-    "should advance without passing GO" {
+    "GOを通過せずに進める" {
         val position = BoardPosition(5)
 
         val result = position.advance(10)
@@ -37,7 +37,7 @@ class BoardPositionTest : StringSpec({
         result.passedGo shouldBe false
     }
 
-    "should advance and pass GO" {
+    "GOを通過して進むと通過したことが分かる" {
         val position = BoardPosition(35)
 
         val result = position.advance(10)
@@ -46,7 +46,7 @@ class BoardPositionTest : StringSpec({
         result.passedGo shouldBe true
     }
 
-    "should advance exactly to GO" {
+    "ちょうどGOに止まるとGOを通過したことになる" {
         val position = BoardPosition(30)
 
         val result = position.advance(10)
@@ -55,7 +55,7 @@ class BoardPositionTest : StringSpec({
         result.passedGo shouldBe true
     }
 
-    "should advance from GO without passing GO" {
+    "GOから進むときはGOを通過したことにならない" {
         val position = BoardPosition(0)
 
         val result = position.advance(5)
@@ -64,7 +64,7 @@ class BoardPositionTest : StringSpec({
         result.passedGo shouldBe false
     }
 
-    "should handle large advancement" {
+    "盤面を何周も進んでも位置は0から39に収まる" {
         val position = BoardPosition(5)
 
         val result = position.advance(50)
@@ -73,7 +73,7 @@ class BoardPositionTest : StringSpec({
         result.passedGo shouldBe true
     }
 
-    "should advance zero steps" {
+    "0マス進むと位置は変わらない" {
         val position = BoardPosition(10)
 
         val result = position.advance(0)
@@ -82,13 +82,13 @@ class BoardPositionTest : StringSpec({
         result.passedGo shouldBe false
     }
 
-    "should create position at boundary 0" {
+    "端の位置0は作れる" {
         val position = BoardPosition(0)
 
         position.value shouldBe 0
     }
 
-    "should create position at boundary 39" {
+    "端の位置39は作れる" {
         val position = BoardPosition(39)
 
         position.value shouldBe 39

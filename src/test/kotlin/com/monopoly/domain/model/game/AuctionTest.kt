@@ -13,7 +13,7 @@ import io.kotest.matchers.types.shouldBeInstanceOf
 class AuctionTest : StringSpec({
 
     // TC-AUCTION-001: Start a new auction
-    "Start a new auction with property and players" {
+    "物件とプレイヤーを渡してオークションを始められる" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",
@@ -42,7 +42,7 @@ class AuctionTest : StringSpec({
     }
 
     // TC-AUCTION-002: Player makes a bid
-    "Player can make a bid" {
+    "プレイヤーはオークションで入札できる" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Baltic Avenue",
@@ -67,7 +67,7 @@ class AuctionTest : StringSpec({
     }
 
     // TC-AUCTION-003: Player passes
-    "Player can pass" {
+    "プレイヤーはオークションを降りられる" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Oriental Avenue",
@@ -93,7 +93,7 @@ class AuctionTest : StringSpec({
     }
 
     // TC-AUCTION-004: All players except one pass, that player wins
-    "When all players except one pass, that player wins the auction" {
+    "1人を残して全員が降りると残った1人がオークションの勝者になる" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Vermont Avenue",
@@ -122,7 +122,7 @@ class AuctionTest : StringSpec({
     }
 
     // TC-AUCTION-005: Minimum bid is $1
-    "Minimum bid must be at least $1" {
+    "入札は1ドル以上でないとできない" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Connecticut Avenue",
@@ -145,7 +145,7 @@ class AuctionTest : StringSpec({
     }
 
     // TC-AUCTION-006: Bid must be higher than current bid
-    "Bid must be higher than current bid" {
+    "今の入札より高くないと入札できない" {
         val property: StreetProperty =
             StreetProperty(
                 name = "St. Charles Place",
@@ -174,7 +174,7 @@ class AuctionTest : StringSpec({
     }
 
     // TC-AUCTION-007: Cannot bid more than player's money
-    "Cannot bid more than player's money" {
+    "持っているお金より多くは入札できない" {
         val property: StreetProperty =
             StreetProperty(
                 name = "States Avenue",
@@ -197,7 +197,7 @@ class AuctionTest : StringSpec({
     }
 
     // TC-AUCTION-008: Player who passed cannot bid
-    "Player who passed cannot bid again" {
+    "降りたプレイヤーはもう入札できない" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Virginia Avenue",
@@ -222,7 +222,7 @@ class AuctionTest : StringSpec({
     }
 
     // TC-AUCTION-009: No bids means auction fails
-    "When all players pass without bidding, auction fails" {
+    "誰も入札せずに全員が降りるとオークションは勝者無しで終わる" {
         val property: StreetProperty =
             StreetProperty(
                 name = "St. James Place",
@@ -249,7 +249,7 @@ class AuctionTest : StringSpec({
     }
 
     // TC-AUCTION-010: Cannot operate on completed auction
-    "Cannot place bid or pass on completed auction" {
+    "終わったオークションでは入札も降りることもできない" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Tennessee Avenue",

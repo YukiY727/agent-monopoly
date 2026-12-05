@@ -11,7 +11,7 @@ class GameServicePayRentTest : StringSpec({
     // Given: 支払者の所持金$1500、受取者の所持金$1000、レント$100
     // When: payRent(payer, receiver, 100)
     // Then: 支払者の所持金が$1400、受取者の所持金が$1100
-    "should pay rent normally when payer has enough money" {
+    "お金が足りていれば家賃を払える" {
         // Given
         val payer = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val receiver = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
@@ -30,7 +30,7 @@ class GameServicePayRentTest : StringSpec({
     // Given: 支払者の所持金$50、レント$100
     // When: payRent(payer, receiver, 100)
     // Then: 支払者の所持金が-$50、破産フラグがtrue
-    "should mark payer as bankrupt when rent exceeds available money" {
+    "家賃が所持金を超えると払った人は破産する" {
         // Given
         val payer = Player(name = "Carol", strategy = AlwaysPlayerStrategy())
         payer.subtractMoney(1450) // Set payer's money to $50
@@ -49,7 +49,7 @@ class GameServicePayRentTest : StringSpec({
     // Given: 受取者の所持金$1000、レント$50
     // When: payRent(payer, receiver, 50)
     // Then: 受取者の所持金が$1050
-    "should increase receiver's money by rent amount" {
+    "家賃を受け取った人の所持金は家賃の分だけ増える" {
         // Given
         val payer = Player(name = "Eve", strategy = AlwaysPlayerStrategy())
         val receiver = Player(name = "Frank", strategy = AlwaysPlayerStrategy())
@@ -67,7 +67,7 @@ class GameServicePayRentTest : StringSpec({
     // Given: 支払者と受取者
     // When: payRent(payer, receiver, 0)
     // Then: 両者の所持金が変わらず、破産しない
-    "should handle zero rent payment correctly" {
+    "家賃が0ドルならどちらの所持金も変わらない" {
         // Given
         val payer = Player(name = "George", strategy = AlwaysPlayerStrategy())
         val receiver = Player(name = "Helen", strategy = AlwaysPlayerStrategy())
@@ -86,7 +86,7 @@ class GameServicePayRentTest : StringSpec({
     // Given: 支払者の所持金$1500、レント$5000
     // When: payRent(payer, receiver, 5000)
     // Then: 支払者が破産し、所持金が-$3500
-    "should handle very high rent causing bankruptcy" {
+    "とても高い家賃を払うと破産する" {
         // Given
         val payer = Player(name = "Ian", strategy = AlwaysPlayerStrategy())
         val receiver = Player(name = "Jane", strategy = AlwaysPlayerStrategy())
@@ -105,7 +105,7 @@ class GameServicePayRentTest : StringSpec({
     // Given: 支払者の所持金$1500、レント$1500
     // When: payRent(payer, receiver, 1500)
     // Then: 支払者の所持金が$0、破産しない
-    "should not go bankrupt when rent equals available money" {
+    "家賃が所持金と同じなら払っても破産しない" {
         // Given
         val payer = Player(name = "Kevin", strategy = AlwaysPlayerStrategy())
         val receiver = Player(name = "Laura", strategy = AlwaysPlayerStrategy())
@@ -124,7 +124,7 @@ class GameServicePayRentTest : StringSpec({
     // Given: 支払者の所持金$1500、レント$1501
     // When: payRent(payer, receiver, 1501)
     // Then: 支払者が破産し、所持金が-$1
-    "should go bankrupt when rent is one more than available money" {
+    "家賃が所持金より1ドル多いと破産する" {
         // Given
         val payer = Player(name = "Mike", strategy = AlwaysPlayerStrategy())
         val receiver = Player(name = "Nancy", strategy = AlwaysPlayerStrategy())
@@ -143,7 +143,7 @@ class GameServicePayRentTest : StringSpec({
     // Given: 支払者の所持金$1500
     // When: 複数回レントを支払い、最終的に破産
     // Then: 最後の支払いで破産フラグがtrue
-    "should go bankrupt after multiple rent payments" {
+    "何度か家賃を払って所持金を超えると破産する" {
         // Given
         val payer = Player(name = "Oscar", strategy = AlwaysPlayerStrategy())
         val receiver1 = Player(name = "Patricia", strategy = AlwaysPlayerStrategy())
@@ -171,7 +171,7 @@ class GameServicePayRentTest : StringSpec({
     // Given: 支払者、受取者、Property、GameState
     // When: payRent(payer, receiver, rent, propertyName, gameState)
     // Then: gameState.eventsにRentPaidイベントが追加されている、amountが正しい
-    "should record RentPaid event when paying rent" {
+    "家賃を払うとRentPaidが記録される" {
         // Given
         val payer = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val receiver = Player(name = "Bob", strategy = AlwaysPlayerStrategy())

@@ -10,7 +10,7 @@ class ArchitectureTest : StringSpec({
     val classes = ArchUnitTestBase.classes
 
     // レイヤー依存関係ルール: Clean Architectureの依存方向
-    "domain layer should not depend on cli layer" {
+    "ドメイン層はCLI層に依存しない" {
         noClasses()
             .that()
             .resideInAPackage("..domain..")
@@ -21,7 +21,7 @@ class ArchitectureTest : StringSpec({
     }
 
     // ドメイン層は外部ライブラリに依存しない（Kotlinの標準ライブラリのみ）
-    "domain layer should only depend on domain and kotlin stdlib" {
+    "ドメイン層はドメイン層とKotlinの標準ライブラリにだけ依存する" {
         classes()
             .that()
             .resideInAPackage("..domain..")
@@ -39,7 +39,7 @@ class ArchitectureTest : StringSpec({
     }
 
     // レイヤードアーキテクチャの検証: ドメイン層はCLI層に依存しない
-    "domain layer should not access CLI layer" {
+    "ドメイン層のクラスはCLI層のクラスを使わない" {
         noClasses()
             .that()
             .resideInAPackage("..domain..")
@@ -50,7 +50,7 @@ class ArchitectureTest : StringSpec({
     }
 
     // モデル層はサービス層に依存しない
-    "domain model should not depend on domain service" {
+    "domain.modelはdomain.serviceに依存しない" {
         noClasses()
             .that()
             .resideInAPackage("..domain.model..")
@@ -61,7 +61,7 @@ class ArchitectureTest : StringSpec({
     }
 
     // サービス層はモデル層とストラテジー層に依存できる
-    "domain service may depend on model and strategy" {
+    "domain.serviceはdomain.modelとdomain.strategyに依存してよい" {
         classes()
             .that()
             .resideInAPackage("..domain.service..")
@@ -81,7 +81,7 @@ class ArchitectureTest : StringSpec({
     }
 
     // パッケージの循環依存を禁止
-    "packages should be free of cycles" {
+    "パッケージの依存は循環しない" {
         slices()
             .matching("com.monopoly.(*)..")
             .should()
@@ -90,7 +90,7 @@ class ArchitectureTest : StringSpec({
     }
 
     // ドメインモデルクラスは適切なパッケージに配置される
-    "domain model classes should be well organized" {
+    "ドメインモデルのクラスは決まったパッケージに置く" {
         classes()
             .that()
             .resideInAPackage("..domain.model..")
@@ -102,7 +102,7 @@ class ArchitectureTest : StringSpec({
 
     // Strategyインターフェースは戦略パターンに従う
     // Phase 2: PlayerStrategyをdomain.modelに移動（結合度削減のため）
-    "PlayerStrategy interface should reside in domain model package" {
+    "PlayerStrategyのインターフェースはdomain.modelに置く" {
         classes()
             .that()
             .haveSimpleName("PlayerStrategy")
@@ -112,7 +112,7 @@ class ArchitectureTest : StringSpec({
     }
 
     // Strategy実装クラスはstrategyパッケージに配置
-    "classes implementing PlayerStrategy should reside in strategy package" {
+    "PlayerStrategyを実装するクラスはdomain.strategyに置く" {
         classes()
             .that()
             .implement("com.monopoly.domain.model.player.PlayerStrategy")
@@ -124,7 +124,7 @@ class ArchitectureTest : StringSpec({
     }
 
     // Value Classesはドメインモデル層に配置される
-    "value classes should reside in domain model package" {
+    "値クラスはdomain.modelに置く" {
         classes()
             .that()
             .areAnnotatedWith("kotlin.jvm.JvmInline")
@@ -134,7 +134,7 @@ class ArchitectureTest : StringSpec({
     }
 
     // ドメインサービスはServiceで終わる
-    "domain services should have Service suffix" {
+    "ドメインサービスの名前はServiceで終わる" {
         classes()
             .that()
             .resideInAPackage("..domain.service..")
@@ -146,7 +146,7 @@ class ArchitectureTest : StringSpec({
     }
 
     // Strategyクラスは適切に命名される
-    "strategy implementations should have Strategy suffix" {
+    "戦略の実装の名前はStrategyで終わる" {
         classes()
             .that()
             .resideInAPackage("..domain.strategy..")

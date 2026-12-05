@@ -20,7 +20,7 @@ class GameServiceProcessSpaceEdgeCaseTest : StringSpec({
     // Given: PlayerがGOマスに止まっている
     // When: processSpace(player, gameState)
     // Then: 何も起こらない（GOボーナスはadvanceで処理済み）
-    "should do nothing when landing on GO space" {
+    "GOのマスに止まっても何も起きない" {
         val player = Player("Alice", AlwaysPlayerStrategy())
         player.moveTo(BoardPosition.GO)
         val gameState =
@@ -40,7 +40,7 @@ class GameServiceProcessSpaceEdgeCaseTest : StringSpec({
     // Given: PlayerがOtherマス（CHANCE）に止まっている
     // When: processSpace(player, gameState)
     // Then: 何も起こらない（Phase 1では未実装）
-    "should do nothing when landing on Other space like CHANCE" {
+    "CHANCEなどそのほかのマスに止まっても何も起きない" {
         val player = Player("Bob", AlwaysPlayerStrategy())
         // 位置2はCHANCEマス（BoardFixtures参照）
         player.moveTo(BoardPosition(2))
@@ -61,7 +61,7 @@ class GameServiceProcessSpaceEdgeCaseTest : StringSpec({
     // Given: 所持金が不足しているPlayer、未所有Property
     // When: processSpace(player, gameState)
     // Then: プロパティは購入されない
-    "should not buy property when player does not have enough money" {
+    "お金が足りなければ止まった物件を買わない" {
         // 所持金が不足する戦略
         val neverPlayerStrategy =
             object : PlayerStrategy {

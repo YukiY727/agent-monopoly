@@ -46,7 +46,7 @@ class SpecialPropertyRentTest : StringSpec({
     }
 
     // TC-RAILROAD-RENT-001: Pay rent with 1 railroad owned
-    "Player landing on railroad with 1 railroad owned should pay $25" {
+    "鉄道を1つ持つ人の鉄道に止まると25ドル払う" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
 
@@ -78,7 +78,7 @@ class SpecialPropertyRentTest : StringSpec({
     }
 
     // TC-RAILROAD-RENT-002: Pay rent with 2 railroads owned
-    "Player landing on railroad with 2 railroads owned should pay $50" {
+    "鉄道を2つ持つ人の鉄道に止まると50ドル払う" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
 
@@ -119,7 +119,7 @@ class SpecialPropertyRentTest : StringSpec({
     }
 
     // TC-RAILROAD-RENT-003: Pay rent with 4 railroads owned
-    "Player landing on railroad with 4 railroads owned should pay $200" {
+    "鉄道を4つ持つ人の鉄道に止まると200ドル払う" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
 
@@ -151,7 +151,7 @@ class SpecialPropertyRentTest : StringSpec({
     }
 
     // TC-UTILITY-RENT-001: Pay rent with 1 utility owned and dice roll 6
-    "Player landing on utility with 1 utility owned and dice roll 6 should pay $24" {
+    "公共事業を1つ持つ人の公共事業にサイコロの目6で止まると24ドル払う" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
 
@@ -185,7 +185,7 @@ class SpecialPropertyRentTest : StringSpec({
     }
 
     // TC-UTILITY-RENT-002: Pay rent with 2 utilities owned and dice roll 8
-    "Player landing on utility with 2 utilities owned and dice roll 8 should pay $80" {
+    "公共事業を2つ持つ人の公共事業にサイコロの目8で止まると80ドル払う" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
 
@@ -216,7 +216,7 @@ class SpecialPropertyRentTest : StringSpec({
     }
 
     // TC-RAILROAD-RENT-004: No rent paid if landing on own railroad
-    "Player landing on own railroad should not pay rent" {
+    "自分の鉄道に止まっても家賃は払わない" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
 
         val railroad =
@@ -244,7 +244,7 @@ class SpecialPropertyRentTest : StringSpec({
     }
 
     // TC-UTILITY-RENT-003: No rent paid if landing on own utility
-    "Player landing on own utility should not pay rent" {
+    "自分の公共事業に止まっても家賃は払わない" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
 
         val utility =

@@ -16,7 +16,7 @@ class PlayerTest : StringSpec({
     // Given: なし
     // When: 新しいPlayerを作成
     // Then: 初期所持金が$1500、位置が0、破産フラグがfalse
-    "player should be initialized with \$1500, position 0, and not bankrupt" {
+    "プレイヤーは所持金1500ドル・位置0・破産していない状態で始まる" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.money shouldBe 1500
@@ -28,7 +28,7 @@ class PlayerTest : StringSpec({
     // Given: 所持金$1500のPlayer
     // When: $200を追加
     // Then: 所持金が$1700
-    "should increase money when adding money" {
+    "お金を足すと所持金が増える" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.addMoney(200)
@@ -40,7 +40,7 @@ class PlayerTest : StringSpec({
     // Given: 所持金$1500のPlayer
     // When: $100を減らす
     // Then: 所持金が$1400
-    "should decrease money when subtracting money" {
+    "お金を引くと所持金が減る" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.subtractMoney(100)
@@ -52,7 +52,7 @@ class PlayerTest : StringSpec({
     // Given: プロパティを持たないPlayer
     // When: Propertyを追加
     // Then: 所有プロパティリストに含まれる
-    "should add property to owned properties" {
+    "物件を足すと持っている物件に入る" {
         val player: Player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =
             StreetProperty(
@@ -83,7 +83,7 @@ class PlayerTest : StringSpec({
     // Given: 所持金$1000、価格$200のプロパティ2つ所有
     // When: getTotalAssets()
     // Then: $1400を返す
-    "should calculate total assets with properties" {
+    "総資産は所持金と持っている物件の価格の合計" {
         val player: Player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         player.subtractMoney(500) // 1500 - 500 = 1000
 
@@ -117,7 +117,7 @@ class PlayerTest : StringSpec({
     // Given: 所持金$1500、プロパティなし
     // When: getTotalAssets()
     // Then: $1500を返す
-    "should calculate total assets without properties" {
+    "物件を持っていなければ総資産は所持金と同じ" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.getTotalAssets() shouldBe 1500
@@ -127,7 +127,7 @@ class PlayerTest : StringSpec({
     // Given: Player
     // When: 破産フラグを設定
     // Then: isBankrupt()がtrue
-    "should mark player as bankrupt when flag is set" {
+    "破産にするとプレイヤーは破産している" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         // 破産処理(GameServiceが呼ぶ想定)
@@ -137,21 +137,21 @@ class PlayerTest : StringSpec({
     }
 
     // TC-008: Value objectアクセサー - moneyValue
-    "should expose money as Money value object" {
+    "新しいプレイヤーの所持金はINITIAL_AMOUNT" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.moneyValue shouldBe Money.INITIAL_AMOUNT
     }
 
     // TC-009: Value objectアクセサー - positionValue
-    "should expose position as BoardPosition value object" {
+    "新しいプレイヤーの位置はGO" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.positionValue shouldBe BoardPosition.GO
     }
 
     // TC-010: receiveMoney
-    "should receive money using Money value object" {
+    "お金を受け取ると所持金がその額だけ増える" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.receiveMoney(Money(300))
@@ -160,7 +160,7 @@ class PlayerTest : StringSpec({
     }
 
     // TC-011: pay
-    "should pay money using Money value object" {
+    "お金を払うと所持金がその額だけ減る" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.pay(Money(500))
@@ -169,7 +169,7 @@ class PlayerTest : StringSpec({
     }
 
     // TC-012: moveTo
-    "should move to specific position using BoardPosition" {
+    "プレイヤーを決まった位置に移せる" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.moveTo(BoardPosition(10))
@@ -178,7 +178,7 @@ class PlayerTest : StringSpec({
     }
 
     // TC-013: advance
-    "should advance position and receive GO bonus when passing GO" {
+    "GOを通過して進むとGOボーナスを受け取る" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         player.setPosition(35)
 
@@ -190,7 +190,7 @@ class PlayerTest : StringSpec({
     }
 
     // TC-014: advance without passing GO
-    "should advance position without GO bonus when not passing GO" {
+    "GOを通過せずに進むとGOボーナスは受け取らない" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         val passedGo = player.advance(5)
@@ -201,7 +201,7 @@ class PlayerTest : StringSpec({
     }
 
     // TC-015: acquireProperty
-    "should acquire property using value object method" {
+    "物件を手に入れると持っている物件に入る" {
         val player: Player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =
             StreetProperty(
@@ -221,7 +221,7 @@ class PlayerTest : StringSpec({
     }
 
     // TC-016: goBankrupt
-    "should go bankrupt and clear properties" {
+    "破産すると持っている物件が無くなる" {
         val player: Player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =
             StreetProperty(
@@ -242,7 +242,7 @@ class PlayerTest : StringSpec({
     }
 
     // TC-017: pay causing bankruptcy
-    "should automatically go bankrupt when payment causes negative balance" {
+    "払って所持金が負になると破産する" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.pay(Money(2000))
@@ -252,7 +252,7 @@ class PlayerTest : StringSpec({
     }
 
     // TC-018: calculateTotalAssets
-    "should calculate total assets using Money value object" {
+    "物件を1つ持っていると総資産は所持金にその価格を足した額" {
         val player: Player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =
             StreetProperty(
@@ -275,7 +275,7 @@ class PlayerTest : StringSpec({
     // Given: 所持金$1500のPlayer
     // When: 複数回の支払いで資金が徐々に減り、最終的に破産
     // Then: 破産フラグがtrueになる
-    "should go bankrupt after multiple payments exceeding available money" {
+    "何度か払って所持金を超えると破産する" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.pay(Money(800)) // 1500 - 800 = 700
@@ -295,7 +295,7 @@ class PlayerTest : StringSpec({
     // Given: 複数のプロパティを所有するPlayer
     // When: calculateTotalAssets()
     // Then: 所持金とすべてのプロパティ価値の合計が返される
-    "should calculate total assets correctly with multiple properties" {
+    "物件をいくつ持っていても総資産は所持金と全部の物件の価格の合計" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         player.pay(Money(300)) // 1500 - 300 = 1200
 
@@ -345,7 +345,7 @@ class PlayerTest : StringSpec({
     // Given: 所持金$1500のPlayer
     // When: 複数回お金を受け取る
     // Then: 所持金が累積される
-    "should accumulate money when receiving multiple times" {
+    "何度かお金を受け取ると所持金が積み重なる" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         player.receiveMoney(Money(100))
@@ -362,7 +362,7 @@ class PlayerTest : StringSpec({
     // Given: 位置39のPlayer
     // When: 1マス前進
     // Then: 位置0（GO）に戻り、GOボーナスを受け取る
-    "should wrap position to 0 and receive GO bonus when advancing from position 39" {
+    "位置39から1マス進むと位置0に戻りGOボーナスを受け取る" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         player.setPosition(39)
 
@@ -377,7 +377,7 @@ class PlayerTest : StringSpec({
     // Given: 位置0のPlayer
     // When: 80マス前進（2周）
     // Then: 位置0に戻り、GOボーナスを受け取る
-    "should receive GO bonus when advancing multiple laps" {
+    "盤面を2周進むと位置0に戻りGOボーナスを受け取る" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
         val passedGo = player.advance(80) // 2 full laps
@@ -391,7 +391,7 @@ class PlayerTest : StringSpec({
     // Given: プロパティを持つPlayer
     // When: 破産する
     // Then: すべてのプロパティが失われる
-    "should lose all properties when going bankrupt" {
+    "破産すると全部の物件を失う" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property1: Property =
             PropertyTestFixtures.createTestProperty(

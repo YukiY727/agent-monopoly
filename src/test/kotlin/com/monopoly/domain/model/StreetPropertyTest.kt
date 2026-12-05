@@ -37,7 +37,7 @@ class StreetPropertyTest : StringSpec({
     // Given: なし
     // When: 新しいPropertyを作成（名前、位置、価格、レント指定）
     // Then: フィールドが正しく設定され、ownershipがUnowned
-    "property should be initialized with correct fields and unowned status" {
+    "土地は名前・位置・価格・家賃を持ち所有者のいない状態で始まる" {
         val rent: PropertyRent = createTestRent()
         val property: StreetProperty =
             StreetProperty(
@@ -65,7 +65,7 @@ class StreetPropertyTest : StringSpec({
     // Given: 未所有のProperty
     // When: 所有者をPlayerに設定
     // Then: ownershipがOwnedByPlayerになる
-    "should set owner correctly" {
+    "土地に所有者を決められる" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Park Place",
@@ -87,7 +87,7 @@ class StreetPropertyTest : StringSpec({
     // Given: ownershipがUnownedのProperty
     // When: isOwned()
     // Then: false
-    "should return false when property is not owned" {
+    "所有者のいない土地は所有されていない" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Boardwalk",
@@ -106,7 +106,7 @@ class StreetPropertyTest : StringSpec({
     // Given: ownershipがOwnedByPlayerのProperty
     // When: isOwned()
     // Then: true
-    "should return true when property is owned" {
+    "所有者のいる土地は所有されている" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Boardwalk",
@@ -125,7 +125,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-014: 所有者解除
-    "should remove owner correctly" {
+    "土地を所有者のいない状態に戻せる" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Park Place",
@@ -146,7 +146,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-015: positionValueアクセサー
-    "should expose position as BoardPosition value object" {
+    "土地は作ったときの位置にある" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",
@@ -162,7 +162,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-016: priceValueアクセサー
-    "should expose price as Money value object" {
+    "土地の価格は作ったときの価格" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",
@@ -178,7 +178,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-017: rentValueアクセサー（建物なしの基本家賃）
-    "should expose rent as Money value object" {
+    "建物の無い土地の家賃は基本の家賃" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",
@@ -194,7 +194,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-018: rentValue（家1つ）
-    "should calculate rent with 1 house" {
+    "家が1軒ある土地の家賃" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",
@@ -211,7 +211,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-019: rentValue（家2つ）
-    "should calculate rent with 2 houses" {
+    "家が2軒ある土地の家賃" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",
@@ -228,7 +228,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-020: rentValue（家3つ）
-    "should calculate rent with 3 houses" {
+    "家が3軒ある土地の家賃" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",
@@ -245,7 +245,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-021: rentValue（家4つ）
-    "should calculate rent with 4 houses" {
+    "家が4軒ある土地の家賃" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",
@@ -262,7 +262,7 @@ class StreetPropertyTest : StringSpec({
     }
 
     // TC-022: rentValue（ホテル）
-    "should calculate rent with hotel" {
+    "ホテルがある土地の家賃" {
         val property: StreetProperty =
             StreetProperty(
                 name = "Mediterranean Avenue",

@@ -5,7 +5,7 @@ import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 
 class MoneyTest : StringSpec({
-    "should add two money amounts" {
+    "お金どうしを足せる" {
         val money1 = Money(100)
         val money2 = Money(50)
 
@@ -14,7 +14,7 @@ class MoneyTest : StringSpec({
         result shouldBe Money(150)
     }
 
-    "should subtract two money amounts" {
+    "お金からお金を引ける" {
         val money1 = Money(100)
         val money2 = Money(30)
 
@@ -23,7 +23,7 @@ class MoneyTest : StringSpec({
         result shouldBe Money(70)
     }
 
-    "should check if amount is enough" {
+    "額が足りているかを調べられる" {
         val money = Money(100)
         val required = Money(80)
 
@@ -32,7 +32,7 @@ class MoneyTest : StringSpec({
         result shouldBe true
     }
 
-    "should return false when amount is not enough" {
+    "額が足りないと足りていないと分かる" {
         val money = Money(50)
         val required = Money(100)
 
@@ -41,7 +41,7 @@ class MoneyTest : StringSpec({
         result shouldBe false
     }
 
-    "should check if can afford" {
+    "払えるかを調べられる" {
         val money = Money(200)
         val required = Money(150)
 
@@ -50,7 +50,7 @@ class MoneyTest : StringSpec({
         result shouldBe true
     }
 
-    "should return false when cannot afford" {
+    "払えないときは払えないと分かる" {
         val money = Money(100)
         val required = Money(150)
 
@@ -59,25 +59,25 @@ class MoneyTest : StringSpec({
         result shouldBe false
     }
 
-    "should have ZERO constant" {
+    "ZEROは0ドル" {
         Money.ZERO shouldBe Money(0)
     }
 
-    "should have INITIAL_AMOUNT constant" {
+    "INITIAL_AMOUNTは最初の所持金の1500ドル" {
         Money.INITIAL_AMOUNT shouldBe Money(1500)
     }
 
-    "should have GO_BONUS constant" {
+    "GO_BONUSはGOを通過したときにもらう200ドル" {
         Money.GO_BONUS shouldBe Money(200)
     }
 
-    "should allow negative amounts for bankruptcy" {
+    "破産を表すために負の額も持てる" {
         val money = Money(-100)
 
         money.amount shouldBe -100
     }
 
-    "should handle subtraction resulting in negative amount" {
+    "引いた結果が負の額になってもよい" {
         val money = Money(50)
         val amount = Money(100)
 
@@ -86,7 +86,7 @@ class MoneyTest : StringSpec({
         result shouldBe Money(-50)
     }
 
-    "isEnough should return true when amounts are equal" {
+    "額が同じなら足りていると分かる" {
         val money = Money(100)
         val required = Money(100)
 
@@ -95,7 +95,7 @@ class MoneyTest : StringSpec({
         result shouldBe true
     }
 
-    "canAfford should return true when amounts are equal" {
+    "額が同じなら払えると分かる" {
         val money = Money(100)
         val required = Money(100)
 
@@ -108,7 +108,7 @@ class MoneyTest : StringSpec({
     // Given: 負の金額を持つMoney
     // When: 負の金額を加算
     // Then: より負の金額になる
-    "should handle adding negative amounts" {
+    "負の額どうしを足すともっと小さい負の額になる" {
         val money = Money(-50)
         val amount = Money(-30)
 
@@ -121,7 +121,7 @@ class MoneyTest : StringSpec({
     // Given: 正の金額を持つMoney
     // When: 負の金額を減算
     // Then: 金額が増加する
-    "should increase when subtracting negative amount" {
+    "負の額を引くと額が増える" {
         val money = Money(100)
         val amount = Money(-50)
 
@@ -134,7 +134,7 @@ class MoneyTest : StringSpec({
     // Given: 金額を持つMoney
     // When: ZEROを加算
     // Then: 金額が変わらない
-    "should remain same when adding ZERO" {
+    "ZEROを足しても額は変わらない" {
         val money = Money(100)
 
         val result = money + Money.ZERO
@@ -146,7 +146,7 @@ class MoneyTest : StringSpec({
     // Given: 金額を持つMoney
     // When: ZEROを減算
     // Then: 金額が変わらない
-    "should remain same when subtracting ZERO" {
+    "ZEROを引いても額は変わらない" {
         val money = Money(100)
 
         val result = money - Money.ZERO
@@ -158,7 +158,7 @@ class MoneyTest : StringSpec({
     // Given: 非常に大きな金額
     // When: 加算と減算を行う
     // Then: 正しく計算される
-    "should handle large amounts" {
+    "大きな額でも足し引きできる" {
         val money1 = Money(1_000_000)
         val money2 = Money(500_000)
 
@@ -173,7 +173,7 @@ class MoneyTest : StringSpec({
     // Given: 負の金額を持つMoney
     // When: isEnough()で正の金額をチェック
     // Then: falseが返される
-    "should return false for isEnough when balance is negative" {
+    "持っている額が負なら正の額には足りない" {
         val money = Money(-100)
         val required = Money(50)
 
@@ -186,7 +186,7 @@ class MoneyTest : StringSpec({
     // Given: 負の金額を持つMoney
     // When: canAfford()で正の金額をチェック
     // Then: falseが返される
-    "should return false for canAfford when balance is negative" {
+    "持っている額が負なら正の額を払えない" {
         val money = Money(-50)
         val required = Money(100)
 
@@ -199,7 +199,7 @@ class MoneyTest : StringSpec({
     // Given: ZERO
     // When: ZEROと加算・減算
     // Then: ZEROになる
-    "should handle ZERO operations correctly" {
+    "ZEROどうしを足しても引いてもZEROになる" {
         val zero = Money.ZERO
 
         val addZero = zero + Money.ZERO
@@ -213,7 +213,7 @@ class MoneyTest : StringSpec({
     // Given: ZERO
     // When: isEnough(ZERO)
     // Then: trueが返される
-    "should return true for isEnough when checking ZERO with ZERO" {
+    "ZEROはZEROに足りている" {
         val result = Money.ZERO.isEnough(Money.ZERO)
 
         result shouldBe true
@@ -223,7 +223,7 @@ class MoneyTest : StringSpec({
     // Given: 初期金額
     // When: 複数の加算・減算を連続で行う
     // Then: 正しく累積計算される
-    "should handle multiple consecutive operations" {
+    "足し引きを続けても正しく積み重なる" {
         var money = Money.INITIAL_AMOUNT
 
         money = money + Money.GO_BONUS // 1500 + 200 = 1700

@@ -18,7 +18,7 @@ class GameServiceBuyTest : StringSpec({
     // Given: 所持金$1500のPlayer、価格$200の未所有Property
     // When: buyProperty(player, property)
     // Then: プレイヤーの所持金が$1300、propertyのownerがplayer、プレイヤーの所有プロパティに追加
-    "should successfully buy property when player has enough money" {
+    "お金が足りていれば物件を買える" {
         // Given
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =
@@ -44,7 +44,7 @@ class GameServiceBuyTest : StringSpec({
     // Given: 未所有Property
     // When: buyProperty(player, property)
     // Then: property.ownership is OwnedByPlayer(player)
-    "should set owner correctly after purchase" {
+    "物件を買うと買った人が所有者になる" {
         // Given
         val player = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val property: Property =
@@ -68,7 +68,7 @@ class GameServiceBuyTest : StringSpec({
     // Given: プロパティ0個のPlayer
     // When: buyProperty(player, property)
     // Then: player.ownedProperties.size が1
-    "should add property to player's owned properties list" {
+    "物件を買うと持っている物件に入る" {
         // Given
         val player = Player(name = "Carol", strategy = AlwaysPlayerStrategy())
         val property: Property =
@@ -95,7 +95,7 @@ class GameServiceBuyTest : StringSpec({
     // Given: 所持金$1500のPlayer、価格$200のProperty、GameState
     // When: buyProperty(player, property, gameState)
     // Then: gameState.eventsにPropertyPurchasedイベントが追加されている、priceが200
-    "should record PropertyPurchased event when buying property" {
+    "物件を買うとPropertyPurchasedが記録される" {
         // Given
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =

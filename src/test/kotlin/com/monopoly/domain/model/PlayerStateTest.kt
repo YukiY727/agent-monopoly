@@ -10,7 +10,7 @@ import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 
 class PlayerStateTest : StringSpec({
-    "should create initial state" {
+    "プレイヤーの状態は最初の値で作れる" {
         val state = PlayerState.initial()
 
         state.money shouldBe Money.INITIAL_AMOUNT
@@ -19,7 +19,7 @@ class PlayerStateTest : StringSpec({
         state.ownedProperties.isEmpty shouldBe true
     }
 
-    "should create state with custom values" {
+    "プレイヤーの状態は好きな値で作れる" {
         val state =
             PlayerState(
                 money = Money(1000),
@@ -33,7 +33,7 @@ class PlayerStateTest : StringSpec({
         state.isBankrupt shouldBe false
     }
 
-    "should update money" {
+    "所持金を変えた状態を作れる" {
         val state = PlayerState.initial()
 
         val newState = state.withMoney(Money(2000))
@@ -43,7 +43,7 @@ class PlayerStateTest : StringSpec({
         newState.isBankrupt shouldBe state.isBankrupt
     }
 
-    "should update position" {
+    "位置を変えた状態を作れる" {
         val state = PlayerState.initial()
 
         val newState = state.withPosition(BoardPosition(10))
@@ -53,7 +53,7 @@ class PlayerStateTest : StringSpec({
         newState.isBankrupt shouldBe state.isBankrupt
     }
 
-    "should mark as bankrupt and clear properties" {
+    "破産にすると持っている物件が無くなる" {
         val property: Property =
             PropertyTestFixtures.createTestProperty(
                 name = "Mediterranean Avenue",
@@ -70,7 +70,7 @@ class PlayerStateTest : StringSpec({
         bankruptState.ownedProperties.isEmpty shouldBe true
     }
 
-    "should add property" {
+    "物件を足した状態を作れる" {
         val state = PlayerState.initial()
         val property: Property =
             PropertyTestFixtures.createTestProperty(
@@ -87,7 +87,7 @@ class PlayerStateTest : StringSpec({
         newState.ownedProperties.contains(property) shouldBe true
     }
 
-    "should calculate total assets" {
+    "総資産は所持金と持っている物件の価格の合計" {
         val property1: Property =
             PropertyTestFixtures.createTestProperty(
                 name = "Mediterranean Avenue",
@@ -115,7 +115,7 @@ class PlayerStateTest : StringSpec({
         totalAssets shouldBe Money(1500 + 60 + 60)
     }
 
-    "should calculate total assets with no properties" {
+    "物件を持っていなければ総資産は所持金と同じ" {
         val state = PlayerState.initial()
 
         val totalAssets = state.calculateTotalAssets()
@@ -125,13 +125,13 @@ class PlayerStateTest : StringSpec({
 
     // Phase 2: Consecutive doubles tracking tests
 
-    "should initialize with zero consecutive doubles" {
+    "連続ゾロ目の回数は0から始まる" {
         val state = PlayerState.initial()
 
         state.consecutiveDoubles shouldBe 0
     }
 
-    "should increment consecutive doubles" {
+    "連続ゾロ目の回数を1増やせる" {
         val state = PlayerState.initial()
 
         val newState = state.withConsecutiveDoubles(1)
@@ -141,7 +141,7 @@ class PlayerStateTest : StringSpec({
         newState.position shouldBe state.position
     }
 
-    "should track multiple consecutive doubles" {
+    "連続ゾロ目の回数を何度も増やせる" {
         val state = PlayerState.initial()
 
         val state1 = state.withConsecutiveDoubles(1)
@@ -151,7 +151,7 @@ class PlayerStateTest : StringSpec({
         state3.consecutiveDoubles shouldBe 3
     }
 
-    "should reset consecutive doubles to zero" {
+    "連続ゾロ目の回数を0に戻せる" {
         val state = PlayerState.initial().withConsecutiveDoubles(2)
 
         val newState = state.resetConsecutiveDoubles()
@@ -161,7 +161,7 @@ class PlayerStateTest : StringSpec({
         newState.position shouldBe state.position
     }
 
-    "should preserve consecutive doubles when updating other fields" {
+    "ほかの値を変えても連続ゾロ目の回数は変わらない" {
         val state = PlayerState.initial().withConsecutiveDoubles(2)
 
         val newState = state.withMoney(Money(2000))
@@ -170,7 +170,7 @@ class PlayerStateTest : StringSpec({
         newState.money shouldBe Money(2000)
     }
 
-    "should reset consecutive doubles when going bankrupt" {
+    "破産すると連続ゾロ目の回数は0に戻る" {
         val state = PlayerState.initial().withConsecutiveDoubles(2)
 
         val bankruptState = state.withBankruptcy()

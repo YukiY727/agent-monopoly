@@ -8,14 +8,14 @@ import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 
 class PropertyCollectionTest : StringSpec({
-    "should create empty collection" {
+    "空の物件の集まりを作れる" {
         val collection = PropertyCollection()
 
         collection.isEmpty shouldBe true
         collection.size shouldBe 0
     }
 
-    "should add property to collection" {
+    "物件の集まりに物件を足せる" {
         val collection = PropertyCollection()
         val property: Property =
             PropertyTestFixtures.createTestProperty(
@@ -33,7 +33,7 @@ class PropertyCollectionTest : StringSpec({
         newCollection.isEmpty shouldBe false
     }
 
-    "should calculate total value of properties" {
+    "物件の集まりの価格の合計を出せる" {
         val collection = PropertyCollection()
         val property1: Property =
             PropertyTestFixtures.createTestProperty(
@@ -57,7 +57,7 @@ class PropertyCollectionTest : StringSpec({
         newCollection.calculateTotalValue() shouldBe Money(120)
     }
 
-    "should remove all properties" {
+    "物件の集まりから全部の物件を外せる" {
         val collection = PropertyCollection()
         val property: Property =
             PropertyTestFixtures.createTestProperty(
@@ -75,7 +75,7 @@ class PropertyCollectionTest : StringSpec({
         empty.size shouldBe 0
     }
 
-    "should convert to list" {
+    "物件の集まりから足した順に物件を取り出せる" {
         val collection = PropertyCollection()
         val property1: Property =
             PropertyTestFixtures.createTestProperty(
@@ -102,14 +102,14 @@ class PropertyCollectionTest : StringSpec({
         list[1] shouldBe property2
     }
 
-    "should have EMPTY constant" {
+    "EMPTYは空の物件の集まり" {
         val empty = PropertyCollection.EMPTY
 
         empty.isEmpty shouldBe true
         empty.size shouldBe 0
     }
 
-    "should check contains returns false for non-existent property" {
+    "入っていない物件は物件の集まりに入っていないと分かる" {
         val collection = PropertyCollection()
         val property1: Property =
             PropertyTestFixtures.createTestProperty(
@@ -133,7 +133,7 @@ class PropertyCollectionTest : StringSpec({
         newCollection.contains(property2) shouldBe false
     }
 
-    "should calculate total value of empty collection as zero" {
+    "空の物件の集まりの価格の合計は0ドル" {
         val collection = PropertyCollection()
 
         collection.calculateTotalValue() shouldBe Money(0)

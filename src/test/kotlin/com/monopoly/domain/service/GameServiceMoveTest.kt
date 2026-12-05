@@ -15,7 +15,7 @@ class GameServiceMoveTest : StringSpec({
     // Given: 位置0のPlayer、GameState
     // When: movePlayer(player, 7, gameState)
     // Then: プレイヤーの位置が7
-    "should move player to new position normally" {
+    "プレイヤーを渡したマス数だけ進める" {
         // Given
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val gameService = GameService(BuildingService(MonopolyCheckerService()))
@@ -31,7 +31,7 @@ class GameServiceMoveTest : StringSpec({
     // Given: 位置38のPlayer、所持金$1500
     // When: movePlayer(player, 5, gameState)
     // Then: 位置が3、所持金が$1700
-    "should pass GO and receive $200" {
+    "GOを通過するとGOボーナスの200ドルを受け取る" {
         // Given
         val player = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         player.setPosition(38)
@@ -50,7 +50,7 @@ class GameServiceMoveTest : StringSpec({
     // Given: 位置39のPlayer
     // When: movePlayer(player, 1, gameState)
     // Then: 位置が0
-    "should wrap around board when reaching position 40" {
+    "位置39から1マス進むと位置0に戻る" {
         // Given
         val player = Player(name = "Carol", strategy = AlwaysPlayerStrategy())
         player.setPosition(39)
@@ -69,7 +69,7 @@ class GameServiceMoveTest : StringSpec({
     // Given: 位置0のPlayer、GameState
     // When: movePlayer(player, 7, gameState)
     // Then: gameState.eventsにPlayerMovedイベントが追加されている、fromPositionが0、toPositionが7
-    "should record PlayerMoved event when moving player" {
+    "プレイヤーが進むとPlayerMovedが記録される" {
         // Given
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -93,7 +93,7 @@ class GameServiceMoveTest : StringSpec({
     // Given: 位置38のPlayer、GameState
     // When: movePlayer(player, 5, gameState)
     // Then: PlayerMovedイベントのpassedGoがtrue
-    "should record PlayerMoved event with passedGo=true when passing GO" {
+    "GOを通過するとGOを通過したことがPlayerMovedに記録される" {
         // Given
         val player = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         player.setPosition(38)

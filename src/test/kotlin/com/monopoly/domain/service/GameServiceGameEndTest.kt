@@ -16,7 +16,7 @@ class GameServiceGameEndTest : StringSpec({
     // Given: GameStateで3人中2人が破産
     // When: checkGameEnd(gameState)
     // Then: true
-    "should end game when only one player remains" {
+    "破産していないプレイヤーが1人だけになるとゲームが終わる" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
         val player3 = Player("Charlie", AlwaysPlayerStrategy())
@@ -39,7 +39,7 @@ class GameServiceGameEndTest : StringSpec({
     // Given: GameStateで3人中1人が破産
     // When: checkGameEnd(gameState)
     // Then: false
-    "should continue game when multiple players are active" {
+    "破産していないプレイヤーが2人以上いればゲームは続く" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
         val player3 = Player("Charlie", AlwaysPlayerStrategy())
@@ -61,7 +61,7 @@ class GameServiceGameEndTest : StringSpec({
     // Given: 複数のアクティブプレイヤー、maxTurns=1
     // When: runGame(gameState, dice, maxTurns=1)
     // Then: 最も資産の多いプレイヤーが勝者として返される
-    "should determine winner by total assets when max turns reached" {
+    "ターン数の上限に着くと総資産がいちばん多いプレイヤーが勝者になる" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
 
@@ -85,7 +85,7 @@ class GameServiceGameEndTest : StringSpec({
     // Given: 1人のアクティブプレイヤー、他は破産
     // When: runGame(gameState, dice, maxTurns=10)
     // Then: アクティブなプレイヤーが勝者として返される
-    "should return the only active player as winner" {
+    "破産していないプレイヤーが1人だけならその人が勝者になる" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
         player2.markAsBankrupt()

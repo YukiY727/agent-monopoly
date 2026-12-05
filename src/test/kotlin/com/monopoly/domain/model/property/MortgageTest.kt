@@ -9,7 +9,7 @@ import io.kotest.matchers.shouldBe
 class MortgageTest : StringSpec({
 
     // TC-MORTGAGE-001: Mortgage a street property
-    "Mortgage a street property should set mortgage flag and return mortgage value" {
+    "土地を抵当に入れると抵当に入った状態になり抵当の額を受け取る" {
         val player = Player("Alice", AlwaysPlayerStrategy())
         val property =
             StreetProperty(
@@ -32,7 +32,7 @@ class MortgageTest : StringSpec({
     }
 
     // TC-MORTGAGE-002: Unmortgage a property
-    "Unmortgage a property should clear mortgage flag and require payment" {
+    "土地の抵当を外すと抵当に入っていない状態になり支払いが要る" {
         val player = Player("Bob", AlwaysPlayerStrategy())
         val property =
             StreetProperty(
@@ -55,7 +55,7 @@ class MortgageTest : StringSpec({
     }
 
     // TC-MORTGAGE-003: Cannot mortgage unowned property
-    "Cannot mortgage unowned property" {
+    "所有者のいない物件は抵当に入れられない" {
         val property =
             StreetProperty(
                 name = "Oriental Avenue",
@@ -75,7 +75,7 @@ class MortgageTest : StringSpec({
     }
 
     // TC-MORTGAGE-004: Cannot mortgage already mortgaged property
-    "Cannot mortgage already mortgaged property" {
+    "抵当に入っている物件はもう一度抵当に入れられない" {
         val player = Player("Charlie", AlwaysPlayerStrategy())
         val property =
             StreetProperty(
@@ -96,7 +96,7 @@ class MortgageTest : StringSpec({
     }
 
     // TC-MORTGAGE-005: Cannot mortgage property with buildings
-    "Cannot mortgage property with buildings" {
+    "建物のある物件は抵当に入れられない" {
         val player = Player("David", AlwaysPlayerStrategy())
         val property =
             StreetProperty(
@@ -119,7 +119,7 @@ class MortgageTest : StringSpec({
     }
 
     // TC-MORTGAGE-006: Cannot unmortgage unowned property
-    "Cannot unmortgage unowned property" {
+    "所有者のいない物件は抵当を外せない" {
         val property =
             StreetProperty(
                 name = "St. Charles Place",
@@ -137,7 +137,7 @@ class MortgageTest : StringSpec({
     }
 
     // TC-MORTGAGE-007: Cannot unmortgage non-mortgaged property
-    "Cannot unmortgage non-mortgaged property" {
+    "抵当に入っていない物件は抵当を外せない" {
         val player = Player("Eve", AlwaysPlayerStrategy())
         val property =
             StreetProperty(
@@ -158,7 +158,7 @@ class MortgageTest : StringSpec({
     }
 
     // TC-MORTGAGE-008: Mortgage a railroad property
-    "Mortgage a railroad property should work" {
+    "鉄道を抵当に入れられる" {
         val player = Player("Frank", AlwaysPlayerStrategy())
         val railroad =
             RailroadProperty(
@@ -178,7 +178,7 @@ class MortgageTest : StringSpec({
     }
 
     // TC-MORTGAGE-009: Mortgage a utility property
-    "Mortgage a utility property should work" {
+    "公共事業を抵当に入れられる" {
         val player = Player("Grace", AlwaysPlayerStrategy())
         val utility =
             UtilityProperty(
@@ -198,7 +198,7 @@ class MortgageTest : StringSpec({
     }
 
     // TC-MORTGAGE-010: Mortgaged property has no rent
-    "Mortgaged property should have no rent income" {
+    "抵当に入っている物件からは家賃が入らない" {
         val player = Player("Henry", AlwaysPlayerStrategy())
         val property =
             StreetProperty(

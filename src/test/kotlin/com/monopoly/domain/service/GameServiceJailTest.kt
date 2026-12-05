@@ -57,7 +57,7 @@ class GameServiceJailTest : StringSpec({
     }
 
     // TC-JAIL-INTEG-001: 刑務所にいて脱出に失敗（支払い拒否、ゾロ目なし）
-    "player in jail fails to escape (no pay, no doubles) -> stays in jail, turn increments" {
+    "刑務所にいて罰金を払わずゾロ目も出なければ刑務所に残り刑務所にいるターン数が1増える" {
         // Setup
         val player = Player("Jailbird", PayStrategy(shouldPay = false))
         player.sendToJail() // JailStatus.Jailed, turnsInJail = 0
@@ -89,7 +89,7 @@ class GameServiceJailTest : StringSpec({
     }
 
     // TC-JAIL-INTEG-002: 3回連続ゾロ目で刑務所送り
-    "player rolling 3 consecutive doubles goes to jail" {
+    "3回続けてゾロ目を出すと刑務所に送られる" {
         // Setup
         val player = Player("Unlucky", AlwaysPlayerStrategy())
 
@@ -140,7 +140,7 @@ class GameServiceJailTest : StringSpec({
         return gameState
     }
 
-    "player who has spent the maximum turns in jail is forced out by paying the fine without rolling" {
+    "刑務所にいるターン数が上限に着くとサイコロを振らずに罰金を払って出される" {
         // Given: 刑務所で3ターン過ごしたプレイヤー
         val player = Player("LongStay", PayStrategy(shouldPay = false))
         player.sendToJail()
@@ -160,7 +160,7 @@ class GameServiceJailTest : StringSpec({
         gameState.currentPlayer shouldNotBe player
     }
 
-    "player in jail who chooses to pay leaves jail without rolling" {
+    "刑務所で罰金を払うことを選ぶとサイコロを振らずに刑務所から出る" {
         // Given: 罰金を払うことを選ぶプレイヤー
         val player = Player("Payer", PayStrategy(shouldPay = true))
         player.sendToJail()
@@ -179,7 +179,7 @@ class GameServiceJailTest : StringSpec({
         gameState.currentPlayer shouldNotBe player
     }
 
-    "player in jail who rolls doubles leaves jail but does not move or take another turn" {
+    "刑務所でゾロ目を出すと刑務所から出るが進まずもう1ターンも無い" {
         // Given: 罰金を払わないプレイヤーが、ゾロ目を出す
         val player = Player("Lucky", PayStrategy(shouldPay = false))
         player.sendToJail()

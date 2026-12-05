@@ -38,7 +38,7 @@ class GameServiceExecuteTurnTest : StringSpec({
 
     fun gameService(): GameService = GameService(BuildingService(MonopolyCheckerService()))
 
-    "bankrupt current player is skipped without starting a turn" {
+    "今の番のプレイヤーが破産していればターンを始めずに飛ばす" {
         // Given: 手番のプレイヤーが破産している
         val bankruptPlayer = Player("Bankrupt", AlwaysPlayerStrategy())
         bankruptPlayer.goBankrupt()
@@ -54,7 +54,7 @@ class GameServiceExecuteTurnTest : StringSpec({
         gameState.currentPlayer shouldBe nextPlayer
     }
 
-    "after doubles that are not the third in a row, the same player takes another turn" {
+    "3回目でないゾロ目を出すと同じプレイヤーがもう1ターン進める" {
         // Given: ゾロ目を出すサイコロ
         val player = Player("Doubles", AlwaysPlayerStrategy())
         val other = Player("Other", AlwaysPlayerStrategy())
@@ -68,7 +68,7 @@ class GameServiceExecuteTurnTest : StringSpec({
         gameState.currentPlayer shouldBe player
     }
 
-    "third doubles in a row ends the turn without moving and passes to the next player" {
+    "3回続けてゾロ目を出すと進まずにターンが終わり次のプレイヤーの番になる" {
         // Given: すでに2回続けてゾロ目を出しているプレイヤー
         val player = Player("Unlucky", AlwaysPlayerStrategy())
         player.state = player.state.withConsecutiveDoubles(2)
@@ -85,7 +85,7 @@ class GameServiceExecuteTurnTest : StringSpec({
         gameState.currentPlayer shouldBe other
     }
 
-    "landing on go-to-jail space with doubles ends the turn and passes to the next player" {
+    "ゾロ目で刑務所へ行くマスに止まるとターンが終わり次のプレイヤーの番になる" {
         // Given: 4マス先に「刑務所へ行く」マスがあり、2・2 のゾロ目を出す
         val player = Player("Jailed", AlwaysPlayerStrategy())
         val other = Player("Other", AlwaysPlayerStrategy())

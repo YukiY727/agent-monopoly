@@ -11,7 +11,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: SpaceType.entries を取得
     // Then: 10種類のスペースタイプがすべて存在する
-    "should have all 10 space types defined" {
+    "マスの種類は10個ある" {
         val spaceTypes = SpaceType.entries
 
         spaceTypes shouldHaveSize 10
@@ -31,7 +31,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: SpaceType.GOを取得
     // Then: GO定数が存在する
-    "GO space type should exist" {
+    "マスの種類にGOがある" {
         val spaceType = SpaceType.GO
 
         spaceType.name shouldBe "GO"
@@ -41,7 +41,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: SpaceType.PROPERTYを取得
     // Then: PROPERTY定数が存在する
-    "PROPERTY space type should exist" {
+    "マスの種類にPROPERTYがある" {
         val spaceType = SpaceType.PROPERTY
 
         spaceType.name shouldBe "PROPERTY"
@@ -51,7 +51,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: SpaceType.CHANCEを取得
     // Then: CHANCE定数が存在する
-    "CHANCE space type should exist" {
+    "マスの種類にCHANCEがある" {
         val spaceType = SpaceType.CHANCE
 
         spaceType.name shouldBe "CHANCE"
@@ -61,7 +61,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: SpaceType.COMMUNITY_CHESTを取得
     // Then: COMMUNITY_CHEST定数が存在する
-    "COMMUNITY_CHEST space type should exist" {
+    "マスの種類にCOMMUNITY_CHESTがある" {
         val spaceType = SpaceType.COMMUNITY_CHEST
 
         spaceType.name shouldBe "COMMUNITY_CHEST"
@@ -71,7 +71,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: SpaceType.TAXを取得
     // Then: TAX定数が存在する
-    "TAX space type should exist" {
+    "マスの種類にTAXがある" {
         val spaceType = SpaceType.TAX
 
         spaceType.name shouldBe "TAX"
@@ -81,7 +81,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: SpaceType.RAILROADを取得
     // Then: RAILROAD定数が存在する
-    "RAILROAD space type should exist" {
+    "マスの種類にRAILROADがある" {
         val spaceType = SpaceType.RAILROAD
 
         spaceType.name shouldBe "RAILROAD"
@@ -91,7 +91,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: SpaceType.UTILITYを取得
     // Then: UTILITY定数が存在する
-    "UTILITY space type should exist" {
+    "マスの種類にUTILITYがある" {
         val spaceType = SpaceType.UTILITY
 
         spaceType.name shouldBe "UTILITY"
@@ -101,7 +101,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: SpaceType.FREE_PARKINGを取得
     // Then: FREE_PARKING定数が存在する
-    "FREE_PARKING space type should exist" {
+    "マスの種類にFREE_PARKINGがある" {
         val spaceType = SpaceType.FREE_PARKING
 
         spaceType.name shouldBe "FREE_PARKING"
@@ -111,7 +111,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: SpaceType.GO_TO_JAILを取得
     // Then: GO_TO_JAIL定数が存在する
-    "GO_TO_JAIL space type should exist" {
+    "マスの種類にGO_TO_JAILがある" {
         val spaceType = SpaceType.GO_TO_JAIL
 
         spaceType.name shouldBe "GO_TO_JAIL"
@@ -121,7 +121,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: SpaceType.JAILを取得
     // Then: JAIL定数が存在する
-    "JAIL space type should exist" {
+    "マスの種類にJAILがある" {
         val spaceType = SpaceType.JAIL
 
         spaceType.name shouldBe "JAIL"
@@ -131,7 +131,7 @@ class SpaceTypeTest : StringSpec({
     // Given: 文字列の名前
     // When: SpaceType.valueOfを使用
     // Then: 対応するSpaceTypeが返される
-    "valueOf should return correct space type" {
+    "名前の文字列からマスの種類を取れる" {
         SpaceType.valueOf("GO") shouldBe SpaceType.GO
         SpaceType.valueOf("PROPERTY") shouldBe SpaceType.PROPERTY
         SpaceType.valueOf("CHANCE") shouldBe SpaceType.CHANCE
@@ -142,7 +142,7 @@ class SpaceTypeTest : StringSpec({
     // Given: なし
     // When: ordinalを確認
     // Then: 定義順序通りの値が返される
-    "should have correct ordinal values based on definition order" {
+    "マスの種類の順番は書いた順になる" {
         SpaceType.GO.ordinal shouldBe 0
         SpaceType.PROPERTY.ordinal shouldBe 1
         SpaceType.CHANCE.ordinal shouldBe 2

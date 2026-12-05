@@ -23,6 +23,7 @@ Architecture Decision Records (ADR) は、アーキテクチャ上の重要な�
 - [ADR-0004: レイヤードアーキテクチャの採用](0004-layered-architecture.md) - 2025-11-12
 - [ADR-0005: 判断イベントの JSONL の形](0005-decision-event-jsonl-format.md) - 2026-11-29
 - [ADR-0006: 世界モデルの学び方](0006-world-model-learning-direction.md) - 2026-11-29
+- [ADR-0007: テスト名を日本語で書く](0007-test-names-in-japanese.md) - 2026-12-05
 
 ### 提案中
 

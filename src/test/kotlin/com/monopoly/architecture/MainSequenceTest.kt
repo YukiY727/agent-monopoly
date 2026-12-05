@@ -20,7 +20,7 @@ class MainSequenceTest : StringSpec({
     // 共通化されたクラスインポートを使用（初期化コスト削減）
     val classes: JavaClasses = ArchUnitTestBase.classes
 
-    "domain.model package should be close to main sequence" {
+    "domain.modelは主系列に近い" {
         val modelPackage = "com.monopoly.domain.model"
         val distance = calculateDistanceFromMainSequence(classes, modelPackage)
 
@@ -35,7 +35,7 @@ class MainSequenceTest : StringSpec({
         distance shouldBeLessThan 0.3
     }
 
-    "domain.service package should be close to main sequence" {
+    "domain.serviceは主系列に近い" {
         val servicePackage = "com.monopoly.domain.service"
         val distance = calculateDistanceFromMainSequence(classes, servicePackage)
 
@@ -43,7 +43,7 @@ class MainSequenceTest : StringSpec({
         distance shouldBeLessThan 0.3
     }
 
-    "domain.strategy package should be close to main sequence" {
+    "domain.strategyは主系列に近い" {
         val strategyPackage = "com.monopoly.domain.strategy"
         val distance = calculateDistanceFromMainSequence(classes, strategyPackage)
 
@@ -51,7 +51,7 @@ class MainSequenceTest : StringSpec({
         distance shouldBeLessThan 0.5
     }
 
-    "all packages should maintain good architecture metrics" {
+    "どのパッケージも設計の指標が基準の中にある" {
         val packages =
             listOf(
                 "com.monopoly.domain.model",

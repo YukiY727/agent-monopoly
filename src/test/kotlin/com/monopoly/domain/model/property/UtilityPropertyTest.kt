@@ -9,7 +9,7 @@ import io.kotest.matchers.shouldBe
 class UtilityPropertyTest : StringSpec({
 
     // TC-UTILITY-001: Calculate rent with 1 utility and dice roll 6
-    "Rent with 1 utility and dice roll 6 should be $24 (6 × 4)" {
+    "公共事業を1つ持っていてサイコロの目が6なら家賃は24ドル（6×4）" {
         val utility =
             UtilityProperty(
                 name = "Electric Company",
@@ -23,7 +23,7 @@ class UtilityPropertyTest : StringSpec({
     }
 
     // TC-UTILITY-002: Calculate rent with 2 utilities and dice roll 6
-    "Rent with 2 utilities and dice roll 6 should be $60 (6 × 10)" {
+    "公共事業を2つ持っていてサイコロの目が6なら家賃は60ドル（6×10）" {
         val utility =
             UtilityProperty(
                 name = "Water Works",
@@ -37,7 +37,7 @@ class UtilityPropertyTest : StringSpec({
     }
 
     // TC-UTILITY-003: Calculate rent with 1 utility and dice roll 12
-    "Rent with 1 utility and dice roll 12 should be $48 (12 × 4)" {
+    "公共事業を1つ持っていてサイコロの目が12なら家賃は48ドル（12×4）" {
         val utility =
             UtilityProperty(
                 name = "Electric Company",
@@ -51,7 +51,7 @@ class UtilityPropertyTest : StringSpec({
     }
 
     // TC-UTILITY-004: Calculate rent with 2 utilities and dice roll 12
-    "Rent with 2 utilities and dice roll 12 should be $120 (12 × 10)" {
+    "公共事業を2つ持っていてサイコロの目が12なら家賃は120ドル（12×10）" {
         val utility =
             UtilityProperty(
                 name = "Water Works",
@@ -65,7 +65,7 @@ class UtilityPropertyTest : StringSpec({
     }
 
     // TC-UTILITY-005: Calculate rent with 1 utility and dice roll 2 (minimum)
-    "Rent with 1 utility and dice roll 2 should be $8 (2 × 4)" {
+    "公共事業を1つ持っていてサイコロの目が2なら家賃は8ドル（2×4）" {
         val utility =
             UtilityProperty(
                 name = "Electric Company",
@@ -79,7 +79,7 @@ class UtilityPropertyTest : StringSpec({
     }
 
     // TC-UTILITY-006: Calculate rent with 0 utilities (edge case)
-    "Rent with 0 utilities should be $0" {
+    "公共事業を1つも持っていないと家賃は0ドル" {
         val utility =
             UtilityProperty(
                 name = "Electric Company",
@@ -93,7 +93,7 @@ class UtilityPropertyTest : StringSpec({
     }
 
     // TC-UTILITY-007: Utility ownership
-    "Utility can be owned by player" {
+    "公共事業はプレイヤーが所有できる" {
         val player = Player("Alice", AlwaysPlayerStrategy())
         val utility =
             UtilityProperty(
@@ -111,7 +111,7 @@ class UtilityPropertyTest : StringSpec({
     }
 
     // TC-UTILITY-008: Utility can be released
-    "Utility can be released from ownership" {
+    "公共事業は所有者のいない状態に戻せる" {
         val player = Player("Bob", AlwaysPlayerStrategy())
         val utility =
             UtilityProperty(
@@ -129,7 +129,7 @@ class UtilityPropertyTest : StringSpec({
     }
 
     // TC-UTILITY-009: Utility price value
-    "Utility price value should match price" {
+    "公共事業の価格は作ったときの価格" {
         val utility =
             UtilityProperty(
                 name = "Electric Company",
@@ -141,7 +141,7 @@ class UtilityPropertyTest : StringSpec({
     }
 
     // TC-UTILITY-010: Utility rent value
-    "Utility rent value should be $0 because rent needs a dice roll" {
+    "公共事業の家賃はサイコロの目が無いと決まらないので0ドル" {
         val utility =
             UtilityProperty(
                 name = "Electric Company",

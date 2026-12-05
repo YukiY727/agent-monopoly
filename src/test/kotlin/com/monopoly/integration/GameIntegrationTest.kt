@@ -21,7 +21,7 @@ class GameIntegrationTest : StringSpec({
     // Given: 2人のPlayer、Board、GameState
     // When: runGame(gameState)
     // Then: ゲームが最後まで実行され、勝者が決定される
-    "should run complete game with 2 players and determine winner" {
+    "2人のプレイヤーでゲームを最後まで進めると勝者が決まる" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -46,7 +46,7 @@ class GameIntegrationTest : StringSpec({
     // Given: GameState
     // When: runGame(gameState)
     // Then: 勝者は破産しておらず、アクティブプレイヤーの1人
-    "should return valid winner who is not bankrupt and is an active player" {
+    "ゲームの勝者は破産していないプレイヤーの1人になる" {
         val player1 = Player("Alice", AlwaysPlayerStrategy())
         val player2 = Player("Bob", AlwaysPlayerStrategy())
         val gameState =
@@ -70,7 +70,7 @@ class GameIntegrationTest : StringSpec({
     // Given: 同じ初期条件のGameState
     // When: runGame()を複数回実行（異なるシード）
     // Then: 勝者が異なる場合がある（ランダム性が機能）
-    "should produce different outcomes with different random seeds" {
+    "乱数のシードが違うとゲームの勝者が変わることがある" {
         val winners = mutableListOf<String>()
 
         // 異なるシードで複数回実行

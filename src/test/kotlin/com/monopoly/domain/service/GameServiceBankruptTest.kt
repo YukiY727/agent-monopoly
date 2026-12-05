@@ -15,7 +15,7 @@ class GameServiceBankruptTest : StringSpec({
     // Given: Player
     // When: bankruptPlayer(player)
     // Then: player.isBankrupt()がtrue
-    "should set bankrupt flag when player goes bankrupt" {
+    "プレイヤーを破産させると破産している状態になる" {
         val gameService = GameService(BuildingService(MonopolyCheckerService()))
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
@@ -28,7 +28,7 @@ class GameServiceBankruptTest : StringSpec({
     // Given: 2つのプロパティを所有するPlayer
     // When: bankruptPlayer(player)
     // Then: 各プロパティのownershipがUnowned、プレイヤーの所有プロパティリストが空
-    "should release all properties when player goes bankrupt" {
+    "プレイヤーが破産すると持っていた物件は全部所有者のいない状態に戻る" {
         val gameService = GameService(BuildingService(MonopolyCheckerService()))
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
@@ -72,7 +72,7 @@ class GameServiceBankruptTest : StringSpec({
     // Given: Player、GameState
     // When: bankruptPlayer(player, gameState)
     // Then: gameState.eventsにPlayerBankruptedイベントが追加されている、playerNameが正しい
-    "should record PlayerBankrupted event when player goes bankrupt" {
+    "プレイヤーが破産するとPlayerBankruptedが記録される" {
         // Given
         val gameService = GameService(BuildingService(MonopolyCheckerService()))
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
