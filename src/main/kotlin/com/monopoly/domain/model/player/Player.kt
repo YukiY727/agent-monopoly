@@ -131,8 +131,6 @@ class Player(
         moveTo(BoardPosition(newPosition))
     }
 
-    fun getTotalAssets(): Int = calculateTotalAssets().amount
-
     fun sendToJail() {
         state =
             state.copy(
