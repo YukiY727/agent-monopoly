@@ -14,7 +14,7 @@ class BuildingServiceTest : StringSpec({
     // Given: BROWNグループのうち1つだけを所有するPlayer
     // When: buildHouse()
     // Then: falseを返し、建物は建たない
-    "should not allow building house without monopoly" {
+    "色グループを全部持っていないと家を建てられない" {
         val player = Player("Alice", AlwaysPlayerStrategy())
         val property: StreetProperty =
             PropertyTestFixtures
@@ -39,7 +39,7 @@ class BuildingServiceTest : StringSpec({
     // Given: BROWNグループ全て所有、houseCost=$50、所持金=$1500
     // When: buildHouse()
     // Then: trueを返し、家が1つ建ち、所持金が$1450
-    "should allow building house with monopoly and enough money" {
+    "色グループを全部持っていてお金が足りれば家を建てられる" {
         val player = Player("Bob", AlwaysPlayerStrategy())
 
         val property1: StreetProperty =
@@ -81,7 +81,7 @@ class BuildingServiceTest : StringSpec({
     // Given: BROWNグループ全て所有、houseCost=$50、所持金=$30
     // When: buildHouse()
     // Then: falseを返し、家は建たない、所持金は変わらない
-    "should not allow building house without enough money" {
+    "お金が足りないと家を建てられない" {
         val player = Player("Carol", AlwaysPlayerStrategy())
         player.subtractMoney(1470) // 1500 - 1470 = 30
 
@@ -122,7 +122,7 @@ class BuildingServiceTest : StringSpec({
     // Given: BROWNグループ全て所有、property1に家1、property2に家0
     // When: property1にbuildHouse()
     // Then: falseを返し、property1の家は1のまま
-    "should enforce even building rule - cannot build second house when other property has zero" {
+    "同じ色グループに家が0軒の土地があると2軒目の家を建てられない（均等に建てる決まり）" {
         val player = Player("Dave", AlwaysPlayerStrategy())
 
         val property1: StreetProperty =
@@ -163,7 +163,7 @@ class BuildingServiceTest : StringSpec({
     // Given: BROWNグループ全て所有、両方に家1
     // When: property1にbuildHouse()
     // Then: trueを返し、property1の家が2
-    "should allow building when all properties have equal houses" {
+    "同じ色グループの土地の家の数が揃っていれば次の家を建てられる" {
         val player = Player("Eve", AlwaysPlayerStrategy())
 
         val property1: StreetProperty =
@@ -210,7 +210,7 @@ class BuildingServiceTest : StringSpec({
     // Given: 家4つ、hotelCost=$50、所持金=$1500
     // When: buildHotel()
     // Then: trueを返し、ホテルが建ち、家が0、所持金が$1450
-    "should allow building hotel when property has 4 houses" {
+    "家が4軒ある土地にはホテルを建てられる" {
         val player = Player("Frank", AlwaysPlayerStrategy())
 
         val property1: StreetProperty =
@@ -257,7 +257,7 @@ class BuildingServiceTest : StringSpec({
     // Given: 家3つ、hotelCost=$50、所持金=$1500
     // When: buildHotel()
     // Then: falseを返し、ホテルは建たず、所持金も変わらない
-    "should not allow building hotel when property has less than 4 houses" {
+    "家が3軒以下の土地にはホテルを建てられない" {
         val player = Player("Grace", AlwaysPlayerStrategy())
 
         val property: StreetProperty =
@@ -302,7 +302,7 @@ class BuildingServiceTest : StringSpec({
     // Given: 家4つ、hotelCost=$50、所持金=$30
     // When: buildHotel()
     // Then: falseを返し、ホテルは建たない
-    "should not allow building hotel without enough money" {
+    "お金が足りないとホテルを建てられない" {
         val player = Player("Henry", AlwaysPlayerStrategy())
         player.subtractMoney(1470) // 1500 - 1470 = 30
 
@@ -347,7 +347,7 @@ class BuildingServiceTest : StringSpec({
     // Given: 家が既に4つあるプロパティ、モノポリーあり
     // When: buildHouse()
     // Then: falseを返し、家は増えない
-    "should not allow building 5th house when property already has 4 houses" {
+    "家が4軒ある土地に5軒目の家は建てられない" {
         val player = Player("Ivy", AlwaysPlayerStrategy())
 
         val property1: StreetProperty =
@@ -388,7 +388,7 @@ class BuildingServiceTest : StringSpec({
     // Given: ホテルが既にあるプロパティ、モノポリーあり
     // When: buildHotel()
     // Then: falseを返し、状態は変わらない
-    "should not allow building second hotel when property already has hotel" {
+    "ホテルがある土地に2つ目のホテルは建てられない" {
         val player = Player("Jack", AlwaysPlayerStrategy())
 
         val property1: StreetProperty =
