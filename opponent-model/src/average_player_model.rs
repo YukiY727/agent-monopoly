@@ -37,11 +37,17 @@ impl AveragePlayerModel {
         &self,
         events: &[DecisionEvent],
     ) -> NegativeLogLikelihood {
-        let sum_of_minus_log_probability: f64 = events
+        let events_with_real_choice: Vec<&DecisionEvent> = events
+            .iter()
+            .filter(|event| has_both_buy_and_pass(event))
+            .collect();
+        let sum_of_minus_log_probability: f64 = events_with_real_choice
             .iter()
             .map(|event| -self.predict_probability(event.chosen()).value().ln())
             .sum();
-        NegativeLogLikelihood::new(sum_of_minus_log_probability / events.len() as f64)
+        NegativeLogLikelihood::new(
+            sum_of_minus_log_probability / events_with_real_choice.len() as f64,
+        )
     }
 }
 
