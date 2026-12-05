@@ -24,7 +24,7 @@ class JailSystemTest : StringSpec({
     // Given: 刑務所に収監されているPlayer
     // When: escapeJailByPayment()を呼ぶ
     // Then: jailStatusがFreeになり、$50減る
-    "50ドル払うと刑務所から出られる" {
+    "罰金の50ドルを払うと刑務所から出られる" {
         val player = Player("Alice", AlwaysPlayerStrategy())
         player.sendToJail()
         val initialMoney = player.money
@@ -73,7 +73,7 @@ class JailSystemTest : StringSpec({
     // Given: 刑務所に収監されているPlayer
     // When: forceEscapeJail()を呼ぶ
     // Then: jailStatusがFreeになり、$50減る
-    "刑務所から出されるときは50ドル払う" {
+    "刑務所から出されるときは罰金の50ドルを払う" {
         val player = Player("Alice", AlwaysPlayerStrategy())
         player.sendToJail()
         val initialMoney = player.money

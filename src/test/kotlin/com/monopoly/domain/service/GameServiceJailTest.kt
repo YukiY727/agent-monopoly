@@ -57,7 +57,7 @@ class GameServiceJailTest : StringSpec({
     }
 
     // TC-JAIL-INTEG-001: 刑務所にいて脱出に失敗（支払い拒否、ゾロ目なし）
-    "刑務所にいて払わずゾロ目も出なければ刑務所に残り刑務所にいるターン数が1増える" {
+    "刑務所にいて罰金を払わずゾロ目も出なければ刑務所に残り刑務所にいるターン数が1増える" {
         // Setup
         val player = Player("Jailbird", PayStrategy(shouldPay = false))
         player.sendToJail() // JailStatus.Jailed, turnsInJail = 0
@@ -140,7 +140,7 @@ class GameServiceJailTest : StringSpec({
         return gameState
     }
 
-    "刑務所にいるターン数が上限に着くとサイコロを振らずに50ドル払って出される" {
+    "刑務所にいるターン数が上限に着くとサイコロを振らずに罰金を払って出される" {
         // Given: 刑務所で3ターン過ごしたプレイヤー
         val player = Player("LongStay", PayStrategy(shouldPay = false))
         player.sendToJail()
@@ -160,7 +160,7 @@ class GameServiceJailTest : StringSpec({
         gameState.currentPlayer shouldNotBe player
     }
 
-    "刑務所で払うことを選ぶとサイコロを振らずに刑務所から出る" {
+    "刑務所で罰金を払うことを選ぶとサイコロを振らずに刑務所から出る" {
         // Given: 罰金を払うことを選ぶプレイヤー
         val player = Player("Payer", PayStrategy(shouldPay = true))
         player.sendToJail()
