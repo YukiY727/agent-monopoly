@@ -7,7 +7,7 @@ import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 
 class AlwaysPlayerStrategyTest : StringSpec({
-    "should return true when player has enough money" {
+    "お金が足りていれば物件を買う" {
         val strategy = AlwaysPlayerStrategy()
         val property: Property =
             PropertyTestFixtures.createTestProperty(
@@ -24,7 +24,7 @@ class AlwaysPlayerStrategyTest : StringSpec({
         result shouldBe true
     }
 
-    "should return false when player does not have enough money" {
+    "お金が足りなければ物件を買わない" {
         val strategy = AlwaysPlayerStrategy()
         val property: Property =
             PropertyTestFixtures.createTestProperty(
@@ -41,7 +41,7 @@ class AlwaysPlayerStrategyTest : StringSpec({
         result shouldBe false
     }
 
-    "should return true when player has exactly enough money" {
+    "お金が価格とちょうど同じなら物件を買う" {
         val strategy = AlwaysPlayerStrategy()
         val property: Property =
             PropertyTestFixtures.createTestProperty(
@@ -59,7 +59,7 @@ class AlwaysPlayerStrategyTest : StringSpec({
     }
 
     // Auction bid tests with default parameters
-    "should bid 30% of property price when no current bid (default)" {
+    "まだ入札が無ければ物件の価格の30%で入札する（既定の設定）" {
         val strategy = AlwaysPlayerStrategy()
         val property: Property =
             PropertyTestFixtures.createTestProperty(
@@ -76,7 +76,7 @@ class AlwaysPlayerStrategyTest : StringSpec({
         bid shouldBe 30 // 100 * 0.3
     }
 
-    "should bid current bid + 10 when there is a current bid (default)" {
+    "入札があれば今の入札より10ドル高く入札する（既定の設定）" {
         val strategy = AlwaysPlayerStrategy()
         val property: Property =
             PropertyTestFixtures.createTestProperty(
@@ -93,7 +93,7 @@ class AlwaysPlayerStrategyTest : StringSpec({
         bid shouldBe 60 // 50 + 10
     }
 
-    "should pass when initial bid would exceed 80% of money (default)" {
+    "最初の入札が所持金の80%を超えるなら降りる（既定の設定）" {
         val strategy = AlwaysPlayerStrategy()
         val property: Property =
             PropertyTestFixtures.createTestProperty(
@@ -114,7 +114,7 @@ class AlwaysPlayerStrategyTest : StringSpec({
     }
 
     // Auction bid tests with custom aggressive parameters
-    "should bid 50% of property price with aggressive strategy" {
+    "強気の設定ではまだ入札が無ければ物件の価格の50%で入札する" {
         val aggressiveStrategy =
             AlwaysPlayerStrategy(
                 maxBidRatio = 0.9,
@@ -136,7 +136,7 @@ class AlwaysPlayerStrategyTest : StringSpec({
         bid shouldBe 50 // 100 * 0.5
     }
 
-    "should bid current bid + 20 with aggressive strategy" {
+    "強気の設定では今の入札より20ドル高く入札する" {
         val aggressiveStrategy =
             AlwaysPlayerStrategy(
                 maxBidRatio = 0.9,
@@ -159,7 +159,7 @@ class AlwaysPlayerStrategyTest : StringSpec({
     }
 
     // Auction bid tests with custom cautious parameters
-    "should bid 20% of property price with cautious strategy" {
+    "慎重な設定ではまだ入札が無ければ物件の価格の20%で入札する" {
         val cautiousStrategy =
             AlwaysPlayerStrategy(
                 maxBidRatio = 0.5,
@@ -181,7 +181,7 @@ class AlwaysPlayerStrategyTest : StringSpec({
         bid shouldBe 20 // 100 * 0.2
     }
 
-    "should bid current bid + 5 with cautious strategy" {
+    "慎重な設定では今の入札より5ドル高く入札する" {
         val cautiousStrategy =
             AlwaysPlayerStrategy(
                 maxBidRatio = 0.5,
@@ -203,7 +203,7 @@ class AlwaysPlayerStrategyTest : StringSpec({
         bid shouldBe 55 // 50 + 5
     }
 
-    "should pass when bid would exceed max with cautious strategy" {
+    "慎重な設定では入札が上限を超えるなら降りる" {
         val cautiousStrategy =
             AlwaysPlayerStrategy(
                 maxBidRatio = 0.5,
