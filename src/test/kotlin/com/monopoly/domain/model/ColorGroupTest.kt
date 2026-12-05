@@ -13,7 +13,7 @@ class ColorGroupTest : StringSpec({
     // Given: なし
     // When: ColorGroup.entries を取得
     // Then: 8種類のカラーグループがすべて存在する
-    "should have all 8 color groups defined" {
+    "色グループは8個ある" {
         val colorGroups = ColorGroup.entries
 
         colorGroups shouldHaveSize 8
@@ -31,7 +31,7 @@ class ColorGroupTest : StringSpec({
     // Given: なし
     // When: ColorGroup.BROWNを取得
     // Then: BROWN定数が存在する
-    "BROWN color group should exist" {
+    "色グループにBROWNがある" {
         val colorGroup = ColorGroup.BROWN
 
         colorGroup.name shouldBe "BROWN"
@@ -41,7 +41,7 @@ class ColorGroupTest : StringSpec({
     // Given: なし
     // When: ColorGroup.LIGHT_BLUEを取得
     // Then: LIGHT_BLUE定数が存在する
-    "LIGHT_BLUE color group should exist" {
+    "色グループにLIGHT_BLUEがある" {
         val colorGroup = ColorGroup.LIGHT_BLUE
 
         colorGroup.name shouldBe "LIGHT_BLUE"
@@ -51,7 +51,7 @@ class ColorGroupTest : StringSpec({
     // Given: なし
     // When: ColorGroup.PINKを取得
     // Then: PINK定数が存在する
-    "PINK color group should exist" {
+    "色グループにPINKがある" {
         val colorGroup = ColorGroup.PINK
 
         colorGroup.name shouldBe "PINK"
@@ -61,7 +61,7 @@ class ColorGroupTest : StringSpec({
     // Given: なし
     // When: ColorGroup.ORANGEを取得
     // Then: ORANGE定数が存在する
-    "ORANGE color group should exist" {
+    "色グループにORANGEがある" {
         val colorGroup = ColorGroup.ORANGE
 
         colorGroup.name shouldBe "ORANGE"
@@ -71,7 +71,7 @@ class ColorGroupTest : StringSpec({
     // Given: なし
     // When: ColorGroup.REDを取得
     // Then: RED定数が存在する
-    "RED color group should exist" {
+    "色グループにREDがある" {
         val colorGroup = ColorGroup.RED
 
         colorGroup.name shouldBe "RED"
@@ -81,7 +81,7 @@ class ColorGroupTest : StringSpec({
     // Given: なし
     // When: ColorGroup.YELLOWを取得
     // Then: YELLOW定数が存在する
-    "YELLOW color group should exist" {
+    "色グループにYELLOWがある" {
         val colorGroup = ColorGroup.YELLOW
 
         colorGroup.name shouldBe "YELLOW"
@@ -91,7 +91,7 @@ class ColorGroupTest : StringSpec({
     // Given: なし
     // When: ColorGroup.GREENを取得
     // Then: GREEN定数が存在する
-    "GREEN color group should exist" {
+    "色グループにGREENがある" {
         val colorGroup = ColorGroup.GREEN
 
         colorGroup.name shouldBe "GREEN"
@@ -101,7 +101,7 @@ class ColorGroupTest : StringSpec({
     // Given: なし
     // When: ColorGroup.DARK_BLUEを取得
     // Then: DARK_BLUE定数が存在する
-    "DARK_BLUE color group should exist" {
+    "色グループにDARK_BLUEがある" {
         val colorGroup = ColorGroup.DARK_BLUE
 
         colorGroup.name shouldBe "DARK_BLUE"
@@ -111,7 +111,7 @@ class ColorGroupTest : StringSpec({
     // Given: 文字列の名前
     // When: ColorGroup.valueOfを使用
     // Then: 対応するColorGroupが返される
-    "valueOf should return correct color group" {
+    "名前の文字列から色グループを取れる" {
         ColorGroup.valueOf("BROWN") shouldBe ColorGroup.BROWN
         ColorGroup.valueOf("LIGHT_BLUE") shouldBe ColorGroup.LIGHT_BLUE
         ColorGroup.valueOf("PINK") shouldBe ColorGroup.PINK
@@ -126,7 +126,7 @@ class ColorGroupTest : StringSpec({
     // Given: なし
     // When: ordinalを確認
     // Then: 定義順序通りの値が返される
-    "should have correct ordinal values based on definition order" {
+    "色グループの順番は書いた順になる" {
         ColorGroup.BROWN.ordinal shouldBe 0
         ColorGroup.LIGHT_BLUE.ordinal shouldBe 1
         ColorGroup.PINK.ordinal shouldBe 2
@@ -141,7 +141,7 @@ class ColorGroupTest : StringSpec({
     // Given: Property with ColorGroup
     // When: colorGroupフィールドにアクセス
     // Then: 正しいColorGroupが設定される
-    "color groups should be usable in Property objects" {
+    "物件は色グループを持てる" {
         val brownProperty: Property =
             PropertyTestFixtures.createTestProperty(
                 name = "Mediterranean Avenue",

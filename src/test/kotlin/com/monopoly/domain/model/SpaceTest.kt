@@ -13,7 +13,7 @@ class SpaceTest : StringSpec({
     // Given: なし
     // When: Goスペースを作成
     // Then: position と spaceType が正しく設定される
-    "Go space should be initialized with correct position and type" {
+    "GOのマスは位置と種類を持つ" {
         val goSpace = Space.Go(position = 0)
 
         goSpace.position shouldBe 0
@@ -24,7 +24,7 @@ class SpaceTest : StringSpec({
     // Given: Property
     // When: PropertySpaceを作成
     // Then: position, spaceType, property が正しく設定される
-    "PropertySpace should be initialized with correct position, type and property" {
+    "物件のマスは位置と種類と物件を持つ" {
         val property: Property =
             PropertyTestFixtures.createTestProperty(
                 name = "Mediterranean Avenue",
@@ -44,7 +44,7 @@ class SpaceTest : StringSpec({
     // Given: PropertySpace
     // When: propertyフィールドにアクセス
     // Then: 正しいPropertyが返される
-    "PropertySpace should allow access to property field" {
+    "物件のマスから物件を取り出せる" {
         val property: Property =
             PropertyTestFixtures.createTestProperty(
                 name = "Park Place",
@@ -63,7 +63,7 @@ class SpaceTest : StringSpec({
     // Given: なし
     // When: Other スペースを異なるSpaceTypeで作成
     // Then: position と spaceType が正しく設定される
-    "Other space should be initialized with custom space type" {
+    "そのほかのマスは渡した種類を持つ" {
         val chanceSpace = Space.Other(position = 7, spaceType = SpaceType.CHANCE)
         val taxSpace = Space.Other(position = 4, spaceType = SpaceType.TAX)
 
@@ -78,7 +78,7 @@ class SpaceTest : StringSpec({
     // Given: 異なるSpaceサブクラス
     // When: インスタンスタイプをチェック
     // Then: 正しいサブクラスとして認識される
-    "Space subclasses should be correctly identified" {
+    "マスの種類ごとに別の型として見分けられる" {
         val goSpace: Space = Space.Go(0)
         val testProperty: Property =
             PropertyTestFixtures.createTestProperty(
@@ -100,7 +100,7 @@ class SpaceTest : StringSpec({
     // Given: なし
     // When: 異なる位置でGoスペースを作成（通常は0だが、他の位置でも作成可能）
     // Then: 指定した位置が正しく設定される
-    "Go space can be created at any position" {
+    "GOのマスはどの位置にも作れる" {
         val goSpace = Space.Go(position = 10)
 
         goSpace.position shouldBe 10
@@ -111,7 +111,7 @@ class SpaceTest : StringSpec({
     // Given: なし
     // When: Other スペースを様々なSpaceTypeで作成
     // Then: それぞれのタイプが正しく設定される
-    "Other space should support various space types" {
+    "そのほかのマスはいろいろな種類で作れる" {
         val communityChest = Space.Other(2, SpaceType.COMMUNITY_CHEST)
         val railroad = Space.Other(5, SpaceType.RAILROAD)
         val utility = Space.Other(12, SpaceType.UTILITY)
