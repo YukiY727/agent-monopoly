@@ -13,7 +13,7 @@ class PropertyOwnershipTest : StringSpec({
     // Given: なし
     // When: PropertyOwnership.Unowned を取得
     // Then: Unowned インスタンスが取得できる
-    "Unowned should be a singleton object" {
+    "所有者のいない状態は1つだけある" {
         val unowned = PropertyOwnership.Unowned
 
         unowned.shouldBeInstanceOf<PropertyOwnership.Unowned>()
@@ -23,7 +23,7 @@ class PropertyOwnershipTest : StringSpec({
     // Given: Player
     // When: PropertyOwnership.OwnedByPlayerを作成
     // Then: playerフィールドが正しく設定される
-    "OwnedByPlayer should be initialized with player" {
+    "プレイヤーが所有している状態はそのプレイヤーを持つ" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val ownership = PropertyOwnership.OwnedByPlayer(player)
 
@@ -35,7 +35,7 @@ class PropertyOwnershipTest : StringSpec({
     // Given: OwnedByPlayer
     // When: playerフィールドにアクセス
     // Then: 正しいPlayerが返される
-    "OwnedByPlayer should allow access to player field" {
+    "プレイヤーが所有している状態からプレイヤーを取り出せる" {
         val player = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val ownership = PropertyOwnership.OwnedByPlayer(player)
 
@@ -47,7 +47,7 @@ class PropertyOwnershipTest : StringSpec({
     // Given: PropertyOwnership のインスタンス
     // When: インスタンスタイプをチェック
     // Then: 正しいサブクラスとして認識される
-    "PropertyOwnership subclasses should be correctly identified" {
+    "所有の状態は種類ごとに別の型として見分けられる" {
         val unowned: PropertyOwnership = PropertyOwnership.Unowned
         val owned: PropertyOwnership =
             PropertyOwnership.OwnedByPlayer(
@@ -62,7 +62,7 @@ class PropertyOwnershipTest : StringSpec({
     // Given: PropertyOwnership.Unowned
     // When: 異なる参照で比較
     // Then: singleton なので同じインスタンス
-    "Unowned should be a singleton and equal to itself" {
+    "所有者のいない状態はどこから取っても同じもの" {
         val unowned1 = PropertyOwnership.Unowned
         val unowned2 = PropertyOwnership.Unowned
 
@@ -74,7 +74,7 @@ class PropertyOwnershipTest : StringSpec({
     // Given: 同じPlayerを持つOwnedByPlayer
     // When: 等価性をチェック
     // Then: data classなので内容が同じなら等しい
-    "OwnedByPlayer with same player should be equal" {
+    "同じプレイヤーが所有している状態どうしは等しい" {
         val player = Player(name = "David", strategy = AlwaysPlayerStrategy())
         val ownership1 = PropertyOwnership.OwnedByPlayer(player)
         val ownership2 = PropertyOwnership.OwnedByPlayer(player)
@@ -86,7 +86,7 @@ class PropertyOwnershipTest : StringSpec({
     // Given: 異なるPlayerを持つOwnedByPlayer
     // When: 等価性をチェック
     // Then: 異なるPlayerなので等しくない
-    "OwnedByPlayer with different players should not be equal" {
+    "違うプレイヤーが所有している状態どうしは等しくない" {
         val player1 = Player(name = "Eve", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Frank", strategy = AlwaysPlayerStrategy())
         val ownership1 = PropertyOwnership.OwnedByPlayer(player1)
@@ -99,7 +99,7 @@ class PropertyOwnershipTest : StringSpec({
     // Given: Unowned と OwnedByPlayer
     // When: 等価性をチェック
     // Then: 異なる型なので等しくない
-    "Unowned and OwnedByPlayer should not be equal" {
+    "所有者のいない状態とプレイヤーが所有している状態は等しくない" {
         val unowned = PropertyOwnership.Unowned
         val owned =
             PropertyOwnership.OwnedByPlayer(
@@ -113,7 +113,7 @@ class PropertyOwnershipTest : StringSpec({
     // Given: 複数のPlayer
     // When: それぞれでOwnedByPlayerを作成
     // Then: 各インスタンスは独立している
-    "Multiple OwnedByPlayer instances should be independent" {
+    "プレイヤーごとの所有している状態はそれぞれ別のもの" {
         val player1 = Player(name = "Hannah", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Ian", strategy = AlwaysPlayerStrategy())
         val player3 = Player(name = "Jane", strategy = AlwaysPlayerStrategy())
