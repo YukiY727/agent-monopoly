@@ -14,7 +14,7 @@ class GameStateTest : StringSpec({
     // Given: 2人のPlayer
     // When: 新しいGameStateを作成
     // Then: プレイヤーが登録され、currentPlayerIndexが0、gameOverがfalse
-    "game state should be initialized correctly" {
+    "ゲームの状態は最初のプレイヤーの番でゲームが終わっていない状態で始まる" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -30,7 +30,7 @@ class GameStateTest : StringSpec({
     // Given: GameStateでcurrentPlayerIndex=1
     // When: getCurrentPlayer()
     // Then: プレイヤー2を返す
-    "should return current player" {
+    "今の番のプレイヤーが分かる" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -46,7 +46,7 @@ class GameStateTest : StringSpec({
     // Given: GameStateでcurrentPlayerIndex=0、プレイヤー3人
     // When: nextPlayer()
     // Then: currentPlayerがplayer2
-    "should move to next player" {
+    "次のプレイヤーの番に移る" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val player3 = Player(name = "Charlie", strategy = AlwaysPlayerStrategy())
@@ -62,7 +62,7 @@ class GameStateTest : StringSpec({
     // Given: GameStateでプレイヤー2が破産、currentPlayerIndex=0
     // When: nextPlayer()
     // Then: currentPlayerがplayer3
-    "should skip bankrupt player" {
+    "破産したプレイヤーの番は飛ばす" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val player3 = Player(name = "Charlie", strategy = AlwaysPlayerStrategy())
@@ -81,7 +81,7 @@ class GameStateTest : StringSpec({
     // Given: GameStateで3人中1人が破産
     // When: getActivePlayerCount()
     // Then: 2
-    "should count active players correctly" {
+    "破産していないプレイヤーの数を数えられる" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val player3 = Player(name = "Charlie", strategy = AlwaysPlayerStrategy())
@@ -95,7 +95,7 @@ class GameStateTest : StringSpec({
     }
 
     // TC-035: ゲームオーバーフラグの設定
-    "should set game over flag" {
+    "ゲームを終わった状態にできる" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -107,7 +107,7 @@ class GameStateTest : StringSpec({
     }
 
     // TC-036: ターン番号の取得
-    "should get turn number" {
+    "ターン番号が分かる" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -117,7 +117,7 @@ class GameStateTest : StringSpec({
     }
 
     // TC-037: ターン番号の増加
-    "should increment turn number" {
+    "ターン番号を1増やせる" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -130,7 +130,7 @@ class GameStateTest : StringSpec({
     }
 
     // TC-038: プレイヤーが1周する
-    "should cycle through all players" {
+    "最後のプレイヤーの次は最初のプレイヤーの番に戻る" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -143,7 +143,7 @@ class GameStateTest : StringSpec({
     }
 
     // TC-039: 最後の1人が残った場合
-    "should handle when only one player is active" {
+    "2人のうち1人が破産すると破産していないプレイヤーは1人と数える" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -155,7 +155,7 @@ class GameStateTest : StringSpec({
     }
 
     // TC-040: 全プレイヤーが破産していない状態でのアクティブプレイヤー数
-    "should count all players as active when no one is bankrupt" {
+    "誰も破産していなければ全員を破産していないプレイヤーとして数える" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val player3 = Player(name = "Charlie", strategy = AlwaysPlayerStrategy())
@@ -171,7 +171,7 @@ class GameStateTest : StringSpec({
     // Given: なし
     // When: GameStateを作成（デフォルト引数）
     // Then: events.size()が0、eventsがMutableList
-    "events field should be initialized as empty mutable list" {
+    "ゲームイベントの記録は空で始まる" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -186,7 +186,7 @@ class GameStateTest : StringSpec({
     // Given: GameState
     // When: events.add(GameStarted(...))
     // Then: events.size()が1、eventsにGameStartedが含まれる
-    "should be able to add event" {
+    "ゲームイベントを記録に足せる" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -208,7 +208,7 @@ class GameStateTest : StringSpec({
     // Given: GameState
     // When: events.add(GameStarted(...))、events.add(TurnStarted(...))、events.add(DiceRolled(...))
     // Then: events[0]がGameStarted、events[1]がTurnStarted、events[2]がDiceRolled
-    "events should be recorded in order" {
+    "ゲームイベントは足した順に記録される" {
         val player1 = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val player2 = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         val board = BoardFixtures.createStandardBoard()
@@ -250,7 +250,7 @@ class GameStateTest : StringSpec({
     // Given: GameState、ボード上に所有されているプロパティ
     // When: releaseProperty(property)
     // Then: ボード上のプロパティが未所有になる
-    "should release property on board" {
+    "盤面の物件を所有者のいない状態に戻せる" {
         val player1: Player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =
             PropertyTestFixtures.createTestProperty(
@@ -280,7 +280,7 @@ class GameStateTest : StringSpec({
     // Given: GameState、ボード上の未所有プロパティ
     // When: updateProperty(ownedProperty)
     // Then: ボード上のプロパティが所有状態になる
-    "should update property on board" {
+    "盤面の物件を新しい状態に置き換えられる" {
         val player1: Player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
         val property: Property =
             PropertyTestFixtures.createTestProperty(
