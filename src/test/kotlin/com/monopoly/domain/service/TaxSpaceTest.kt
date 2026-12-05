@@ -36,7 +36,7 @@ class TaxSpaceTest : StringSpec({
     }
 
     // TC-TAX-001: Player lands on income tax and pays $200
-    "Player landing on income tax should pay $200" {
+    "所得税のマスに止まると200ドル払う" {
         val player = Player("Alice", AlwaysPlayerStrategy())
         val initialMoney = player.money
 
@@ -61,7 +61,7 @@ class TaxSpaceTest : StringSpec({
     }
 
     // TC-TAX-002: Player lands on luxury tax and pays $100
-    "Player landing on luxury tax should pay $100" {
+    "物品税のマスに止まると100ドル払う" {
         val player = Player("Bob", AlwaysPlayerStrategy())
         val initialMoney = player.money
 
@@ -86,7 +86,7 @@ class TaxSpaceTest : StringSpec({
     }
 
     // TC-TAX-003: Player with insufficient funds goes bankrupt on tax
-    "Player with insufficient funds should go bankrupt on tax payment" {
+    "お金が足りないと税金を払って破産する" {
         val player = Player("Charlie", AlwaysPlayerStrategy())
         player.subtractMoney(1400) // Leave only $100
 
