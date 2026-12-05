@@ -16,6 +16,7 @@
 | 位置 | もの | `BoardPosition` | プレイヤーがいるマスの番号（0〜39） |
 | 物件 | もの | `Property` | 買えるマス（土地・鉄道・公共事業） |
 | 色グループ | もの | `ColorGroup` | 同じ色の土地のまとまり |
+| 独占 | もの | `Monopoly`（`hasMonopoly`） | 1人のプレイヤーが、1つの色グループの土地を全部持っていること。家やホテルを建てる条件 |
 | オークション | もの | `Auction` | 誰も買わなかった物件を競りにかけること |
 | 戦略 | もの | `PlayerStrategy` | プレイヤーが判断を決めるやり方（Bot の中身） |
 
@@ -43,5 +44,5 @@
 | 名前 | 何が揃っていないか |
 |---|---|
 | 選択肢を `Option` と呼ばない | Rust の標準の型 `Option` と紛らわしいので `Choice` にした。JSON の項目名も `choices` / `chosen` にした（ADR-0005）。仕様書にはまだ `options` / `action` が残っていて、書き換えの提案を入れてある |
-| `MonopolyCheckerService` | 色グループを全部持つこと（独占）を調べるクラスだが、ゲーム名の Monopoly と区別しにくい。「独占」の言葉をまだ用語表に入れていない |
+| `MonopolyCheckerService` | 色グループを全部持つこと（独占）を調べるクラスだが、ゲーム名の Monopoly と区別しにくい。クラス名に「独占」の言葉が出ていない |
 | `shouldBuy` などの `should〜` | `claude.md` では真偽を返す関数は `is`/`has` で始めると決めたが、`PlayerStrategy` の関数は `should〜` になっている |
