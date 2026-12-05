@@ -33,7 +33,7 @@ class CardEffectTest : StringSpec({
     }
 
     // TC-CARD-001: ReceiveMoney card increases player money
-    "ReceiveMoney card should increase player money" {
+    "お金を受け取るカードで所持金が増える" {
         val player = Player("Alice", AlwaysPlayerStrategy())
         val initialMoney = player.money
 
@@ -58,7 +58,7 @@ class CardEffectTest : StringSpec({
     }
 
     // TC-CARD-002: PayMoney card decreases player money
-    "PayMoney card should decrease player money" {
+    "お金を払うカードで所持金が減る" {
         val player = Player("Bob", AlwaysPlayerStrategy())
         val initialMoney = player.money
 
@@ -76,7 +76,7 @@ class CardEffectTest : StringSpec({
     }
 
     // TC-CARD-003: GoToJail card sends player to jail
-    "GoToJail card should send player to jail" {
+    "刑務所へ行くカードで刑務所に送られる" {
         val player = Player("Charlie", AlwaysPlayerStrategy())
         player.state.jailStatus shouldBe JailStatus.Free
 
@@ -94,7 +94,7 @@ class CardEffectTest : StringSpec({
     }
 
     // TC-CARD-004: GetOutOfJailFree card is held by player
-    "GetOutOfJailFree card should be held by player" {
+    "刑務所から出られるカードはプレイヤーの手元に残る" {
         val player = Player("Dave", AlwaysPlayerStrategy())
         player.state.heldCards.size shouldBe 0
 
@@ -112,7 +112,7 @@ class CardEffectTest : StringSpec({
     }
 
     // TC-CARD-005: Using GetOutOfJailFree card removes it from player
-    "Using GetOutOfJailFree card should remove it from player" {
+    "刑務所から出られるカードを使うと手元から無くなる" {
         val player = Player("Eve", AlwaysPlayerStrategy())
 
         val card =
@@ -132,7 +132,7 @@ class CardEffectTest : StringSpec({
     }
 
     // TC-CARD-006: MoveTo card with specific position
-    "MoveTo card should move player to specific position" {
+    "移動するカードで決まった位置に移る" {
         val player = Player("Frank", AlwaysPlayerStrategy())
         player.setPosition(5)
 
@@ -153,7 +153,7 @@ class CardEffectTest : StringSpec({
     }
 
     // TC-CARD-007: MoveTo card passing GO collects $200
-    "MoveTo card passing GO should collect bonus" {
+    "移動するカードでGOを通過するとGOボーナスを受け取る" {
         val player = Player("Grace", AlwaysPlayerStrategy())
         player.setPosition(35) // Near end of board
         val initialMoney = player.money
@@ -180,7 +180,7 @@ class CardEffectTest : StringSpec({
     }
 
     // TC-CARD-008: Integration test - Drawing and processing ReceiveMoney card
-    "Drawing ReceiveMoney card through GameService should increase money" {
+    "ゲームの中でお金を受け取るカードを引くと所持金が増える" {
         val player = Player("Henry", AlwaysPlayerStrategy())
         val initialMoney = player.money
 
@@ -217,7 +217,7 @@ class CardEffectTest : StringSpec({
     }
 
     // TC-CARD-009: Integration test - Drawing and processing PayMoney card
-    "Drawing PayMoney card through GameService should decrease money" {
+    "ゲームの中でお金を払うカードを引くと所持金が減る" {
         val player = Player("Ivy", AlwaysPlayerStrategy())
         val initialMoney = player.money
 
@@ -253,7 +253,7 @@ class CardEffectTest : StringSpec({
     }
 
     // TC-CARD-010: Integration test - GoToJail card
-    "Drawing GoToJail card through GameService should send player to jail" {
+    "ゲームの中で刑務所へ行くカードを引くと刑務所に送られる" {
         val player = Player("Jack", AlwaysPlayerStrategy())
         player.state.jailStatus shouldBe JailStatus.Free
 
@@ -285,7 +285,7 @@ class CardEffectTest : StringSpec({
     }
 
     // TC-CARD-011: Integration test - GetOutOfJailFree card is kept by player
-    "Drawing GetOutOfJailFree card should be kept by player" {
+    "ゲームの中で刑務所から出られるカードを引くと手元に残る" {
         val player = Player("Kate", AlwaysPlayerStrategy())
         player.state.heldCards.size shouldBe 0
 
@@ -349,7 +349,7 @@ class CardEffectTest : StringSpec({
         return gameState
     }
 
-    "Drawing MoveTo card through GameService should move player and record the move" {
+    "ゲームの中で移動するカードを引くと移ってPlayerMovedが記録される" {
         // Given: チャンス（7）にいるプレイヤーが、15 へ進むカードを引く
         val player = Player("Ivy", AlwaysPlayerStrategy())
         val initialMoney = player.money
@@ -366,7 +366,7 @@ class CardEffectTest : StringSpec({
         moved.passedGo shouldBe false
     }
 
-    "Drawing MoveTo card that passes GO through GameService should collect GO bonus" {
+    "ゲームの中でGOを通過する移動するカードを引くとGOボーナスを受け取る" {
         // Given: チャンス（36）にいるプレイヤーが、GO を越えて 5 へ進むカードを引く
         val player = Player("Jack", AlwaysPlayerStrategy())
         val initialMoney = player.money
@@ -380,7 +380,7 @@ class CardEffectTest : StringSpec({
         gameState.events.filterIsInstance<GameEvent.PlayerMoved>().single().passedGo shouldBe true
     }
 
-    "Drawing MoveTo card that passes GO without collecting money should not pay GO bonus" {
+    "GOボーナスの無い移動するカードでGOを越えるとGOボーナスはもらえずGOを通過したことにもならない" {
         // Given: GO を越えるが、お金をもらえないカード
         val player = Player("Kate", AlwaysPlayerStrategy())
         val initialMoney = player.money
@@ -399,7 +399,7 @@ class CardEffectTest : StringSpec({
         gameState.events.filterIsInstance<GameEvent.PlayerMoved>().single().passedGo shouldBe false
     }
 
-    "Drawing MoveTo card through GameService should process the space the player lands on" {
+    "ゲームの中で移動するカードを引くと止まったマスの処理が行われる" {
         // Given: 共同基金（2）へ進むカードと、$50 もらえる共同基金のカード
         val player = Player("Leo", AlwaysPlayerStrategy())
         val initialMoney = player.money
@@ -424,7 +424,7 @@ class CardEffectTest : StringSpec({
         player.money shouldBe initialMoney + Money.GO_BONUS.amount + 50
     }
 
-    "Drawing MoveTo card without target position through GameService should not move player" {
+    "行き先の無い移動するカードを引いても移らない" {
         // Given: 位置ではなくマスの種類（最寄りの鉄道）で行き先を示すカード
         val player = Player("Mia", AlwaysPlayerStrategy())
 
