@@ -140,7 +140,7 @@ class GameServiceJailTest : StringSpec({
         return gameState
     }
 
-    "刑務所にいるターン数が上限に着くとサイコロを振らずに罰金を払って出される" {
+    "刑務所にいるターン数が上限に着くとサイコロを振らずに50ドル払って出される" {
         // Given: 刑務所で3ターン過ごしたプレイヤー
         val player = Player("LongStay", PayStrategy(shouldPay = false))
         player.sendToJail()

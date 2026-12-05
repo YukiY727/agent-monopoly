@@ -31,7 +31,7 @@ class GameServiceMoveTest : StringSpec({
     // Given: 位置38のPlayer、所持金$1500
     // When: movePlayer(player, 5, gameState)
     // Then: 位置が3、所持金が$1700
-    "GOを通過すると200ドル受け取る" {
+    "GOを通過するとGOボーナスの200ドルを受け取る" {
         // Given
         val player = Player(name = "Bob", strategy = AlwaysPlayerStrategy())
         player.setPosition(38)

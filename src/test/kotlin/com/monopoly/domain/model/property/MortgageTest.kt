@@ -32,7 +32,7 @@ class MortgageTest : StringSpec({
     }
 
     // TC-MORTGAGE-002: Unmortgage a property
-    "物件の抵当を外すと抵当に入っていない状態になり支払いが要る" {
+    "土地の抵当を外すと抵当に入っていない状態になり支払いが要る" {
         val player = Player("Bob", AlwaysPlayerStrategy())
         val property =
             StreetProperty(
