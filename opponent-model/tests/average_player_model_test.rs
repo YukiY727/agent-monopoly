@@ -12,7 +12,7 @@ fn buy_property_decision_event(chosen: Choice) -> DecisionEvent {
 }
 
 #[test]
-fn average_player_model_predicts_buy_probability_as_share_of_buy_decisions() {
+fn 平均の人のモデルは買うを選んだ割合を買う確率として予測する() {
     // Given: 4件のうち3件で「買う」を選んだ判断イベント
     let events = vec![
         buy_property_decision_event(Choice::Buy),
@@ -30,7 +30,7 @@ fn average_player_model_predicts_buy_probability_as_share_of_buy_decisions() {
 }
 
 #[test]
-fn average_player_model_predicts_probabilities_of_buy_and_pass_that_sum_to_one() {
+fn 平均の人のモデルが予測する買うと見送るの確率を足すと1になる() {
     // Given: 4件のうち3件で「買う」、1件で「見送る」を選んだ判断イベント
     let events = vec![
         buy_property_decision_event(Choice::Buy),
@@ -50,7 +50,7 @@ fn average_player_model_predicts_probabilities_of_buy_and_pass_that_sum_to_one()
 }
 
 #[test]
-fn average_player_model_predicts_buy_probability_of_one_when_every_decision_was_buy() {
+fn 全部の判断で買うを選んでいたら平均の人のモデルは買う確率を1と予測する() {
     // Given: 3件とも「買う」を選んだ判断イベント
     let events = vec![
         buy_property_decision_event(Choice::Buy),
@@ -67,7 +67,7 @@ fn average_player_model_predicts_buy_probability_of_one_when_every_decision_was_
 }
 
 #[test]
-fn average_player_model_predicts_buy_probability_of_zero_when_every_decision_was_pass() {
+fn 全部の判断で見送るを選んでいたら平均の人のモデルは買う確率を0と予測する() {
     // Given: 3件とも「見送る」を選んだ判断イベント
     let events = vec![
         buy_property_decision_event(Choice::Pass),
@@ -84,7 +84,7 @@ fn average_player_model_predicts_buy_probability_of_zero_when_every_decision_was
 }
 
 #[test]
-fn average_player_model_refuses_to_learn_from_no_decision_events() {
+fn 判断イベントが無いと平均の人のモデルは学ぶのを断る() {
     // Given: 判断イベントが1件も無い
     let events: Vec<DecisionEvent> = vec![];
 
@@ -96,7 +96,7 @@ fn average_player_model_refuses_to_learn_from_no_decision_events() {
 }
 
 #[test]
-fn average_player_model_ignores_decision_events_where_pass_was_the_only_choice() {
+fn 平均の人のモデルは見送るしか選べなかった判断イベントを数えない() {
     // Given: 「買う」と「見送る」の両方を選べて「買う」を選んだ判断イベント2件と、
     //        お金が足りないなどで「見送る」しか選べなかった判断イベント1件
     let pass_only_line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["pass"],"chosen":"pass"}"#;
@@ -115,7 +115,7 @@ fn average_player_model_ignores_decision_events_where_pass_was_the_only_choice()
 }
 
 #[test]
-fn average_player_model_refuses_to_learn_when_no_decision_event_had_a_real_choice() {
+fn 選ぶ余地のある判断イベントが無いと平均の人のモデルは学ぶのを断る() {
     // Given: 「見送る」しか選べなかった判断イベントだけ
     let pass_only_line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["pass"],"chosen":"pass"}"#;
     let events = vec![DecisionEvent::parse(pass_only_line).unwrap()];
