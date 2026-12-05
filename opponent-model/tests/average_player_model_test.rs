@@ -84,7 +84,7 @@ fn 全部の判断で見送るを選んでいたら平均の人のモデルは�
 }
 
 #[test]
-fn 判断イベントが無いと平均の人のモデルは学ぶのを断る() {
+fn 判断イベントが無いと平均の人のモデルは学べない() {
     // Given: 判断イベントが1件も無い
     let events: Vec<DecisionEvent> = vec![];
 
@@ -115,7 +115,7 @@ fn 平均の人のモデルは見送るしか選べなかった判断イベン�
 }
 
 #[test]
-fn 選ぶ余地のある判断イベントが無いと平均の人のモデルは学ぶのを断る() {
+fn 選ぶ余地のある判断イベントが無いと平均の人のモデルは学べない() {
     // Given: 「見送る」しか選べなかった判断イベントだけ
     let pass_only_line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["pass"],"chosen":"pass"}"#;
     let events = vec![DecisionEvent::parse(pass_only_line).unwrap()];
