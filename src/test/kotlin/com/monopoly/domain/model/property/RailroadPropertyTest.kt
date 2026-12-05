@@ -9,7 +9,7 @@ import io.kotest.matchers.shouldBe
 class RailroadPropertyTest : StringSpec({
 
     // TC-RAILROAD-001: Calculate rent with 1 railroad
-    "Rent with 1 railroad should be $25" {
+    "鉄道を1つ持っていると家賃は25ドル" {
         val railroad =
             RailroadProperty(
                 name = "Reading Railroad",
@@ -23,7 +23,7 @@ class RailroadPropertyTest : StringSpec({
     }
 
     // TC-RAILROAD-002: Calculate rent with 2 railroads
-    "Rent with 2 railroads should be $50" {
+    "鉄道を2つ持っていると家賃は50ドル" {
         val railroad =
             RailroadProperty(
                 name = "Pennsylvania Railroad",
@@ -37,7 +37,7 @@ class RailroadPropertyTest : StringSpec({
     }
 
     // TC-RAILROAD-003: Calculate rent with 3 railroads
-    "Rent with 3 railroads should be $100" {
+    "鉄道を3つ持っていると家賃は100ドル" {
         val railroad =
             RailroadProperty(
                 name = "B&O Railroad",
@@ -51,7 +51,7 @@ class RailroadPropertyTest : StringSpec({
     }
 
     // TC-RAILROAD-004: Calculate rent with 4 railroads
-    "Rent with 4 railroads should be $200" {
+    "鉄道を4つ持っていると家賃は200ドル" {
         val railroad =
             RailroadProperty(
                 name = "Short Line",
@@ -65,7 +65,7 @@ class RailroadPropertyTest : StringSpec({
     }
 
     // TC-RAILROAD-005: Calculate rent with 0 railroads (edge case)
-    "Rent with 0 railroads should be $0" {
+    "鉄道を1つも持っていないと家賃は0ドル" {
         val railroad =
             RailroadProperty(
                 name = "Reading Railroad",
@@ -79,7 +79,7 @@ class RailroadPropertyTest : StringSpec({
     }
 
     // TC-RAILROAD-006: Railroad ownership
-    "Railroad can be owned by player" {
+    "鉄道はプレイヤーが所有できる" {
         val player = Player("Alice", AlwaysPlayerStrategy())
         val railroad =
             RailroadProperty(
@@ -97,7 +97,7 @@ class RailroadPropertyTest : StringSpec({
     }
 
     // TC-RAILROAD-007: Railroad can be released
-    "Railroad can be released from ownership" {
+    "鉄道は所有者のいない状態に戻せる" {
         val player = Player("Bob", AlwaysPlayerStrategy())
         val railroad =
             RailroadProperty(
@@ -115,7 +115,7 @@ class RailroadPropertyTest : StringSpec({
     }
 
     // TC-RAILROAD-008: Railroad price value
-    "Railroad price value should match price" {
+    "鉄道の価格はMoneyの型でも同じ額になる" {
         val railroad =
             RailroadProperty(
                 name = "Reading Railroad",
@@ -127,7 +127,7 @@ class RailroadPropertyTest : StringSpec({
     }
 
     // TC-RAILROAD-009: Railroad rent value
-    "Railroad rent value should be the rent with 1 railroad ($25)" {
+    "鉄道の基本の家賃は1つ持っているときの25ドル" {
         val railroad =
             RailroadProperty(
                 name = "Reading Railroad",
