@@ -81,7 +81,7 @@ class PlayerTest : StringSpec({
 
     // TC-005: 総資産計算(プロパティあり)
     // Given: 所持金$1000、価格$200のプロパティ2つ所有
-    // When: getTotalAssets()
+    // When: calculateTotalAssets()
     // Then: $1400を返す
     "総資産は所持金と持っている物件の価格の合計" {
         val player: Player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
@@ -110,17 +110,17 @@ class PlayerTest : StringSpec({
         player.addProperty(property1)
         player.addProperty(property2)
 
-        player.getTotalAssets() shouldBe 1400
+        player.calculateTotalAssets() shouldBe Money(1400)
     }
 
     // TC-006: 総資産計算(プロパティなし)
     // Given: 所持金$1500、プロパティなし
-    // When: getTotalAssets()
+    // When: calculateTotalAssets()
     // Then: $1500を返す
     "物件を持っていなければ総資産は所持金と同じ" {
         val player = Player(name = "Alice", strategy = AlwaysPlayerStrategy())
 
-        player.getTotalAssets() shouldBe 1500
+        player.calculateTotalAssets() shouldBe Money(1500)
     }
 
     // TC-007: 破産フラグ
