@@ -1,7 +1,7 @@
 use opponent_model::{Choice, DecisionEvent};
 
 #[test]
-fn buy_decision_event_tells_which_choice_was_chosen() {
+fn 買うかの判断イベントから選んだ選択肢が分かる() {
     // Given: 「買うか」の判断で「買う」を選んだ判断イベント1件
     let line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["buy","pass"],"chosen":"buy"}"#;
 
@@ -13,7 +13,7 @@ fn buy_decision_event_tells_which_choice_was_chosen() {
 }
 
 #[test]
-fn decision_event_keeps_choices_that_were_not_chosen() {
+fn 判断イベントは選ばなかった選択肢も残す() {
     // Given: 「買う」と「見送る」から「買う」を選んだ判断イベント1件
     let line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["buy","pass"],"chosen":"buy"}"#;
 
@@ -26,7 +26,7 @@ fn decision_event_keeps_choices_that_were_not_chosen() {
 }
 
 #[test]
-fn decision_event_whose_chosen_is_not_among_choices_is_rejected() {
+fn 選んだ選択肢が選択肢の一覧に無い判断イベントは読めない() {
     // Given: 選べたのは「見送る」だけなのに、「買う」を選んだことになっている1行
     let line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["pass"],"chosen":"buy"}"#;
 
@@ -38,7 +38,7 @@ fn decision_event_whose_chosen_is_not_among_choices_is_rejected() {
 }
 
 #[test]
-fn decision_event_with_unknown_choice_is_rejected() {
+fn 知らない選択肢を選んだ判断イベントは読めない() {
     // Given: 知らない選択肢「抵当に入れる」を選んだことになっている1行
     let line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["buy","pass"],"chosen":"mortgage"}"#;
 
@@ -50,7 +50,7 @@ fn decision_event_with_unknown_choice_is_rejected() {
 }
 
 #[test]
-fn line_that_is_not_json_is_rejected() {
+fn 途中で切れたjsonの行は読めない() {
     // Given: 途中で切れていて、JSON として読めない1行
     let line = r#"{"game_id":"g1","turn":3,"#;
 
@@ -62,7 +62,7 @@ fn line_that_is_not_json_is_rejected() {
 }
 
 #[test]
-fn decision_event_with_duplicated_choices_is_rejected() {
+fn 選択肢が重なっている判断イベントは読めない() {
     // Given: 選択肢の一覧に「買う」が2回ある1行
     let line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["buy","buy"],"chosen":"buy"}"#;
 
@@ -74,7 +74,7 @@ fn decision_event_with_duplicated_choices_is_rejected() {
 }
 
 #[test]
-fn decision_event_with_no_choices_is_rejected() {
+fn 選択肢の一覧が空の判断イベントは読めない() {
     // Given: 選択肢の一覧が空の1行
     let line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":[],"chosen":"buy"}"#;
 
