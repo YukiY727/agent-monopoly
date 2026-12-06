@@ -40,6 +40,9 @@ impl AveragePlayerModel {
         ChoiceProbability::new(chosen_count as f64 / total_count as f64)
     }
 
+    /// 出典: [Murphy 2022] 10.3.2.1 節 式 (10.58)。選んだ選択肢の確率の −ln を、判断イベント1件あたりで平均する。
+    ///
+    /// Why not: 4.2.1 節 式 (4.6) の合計ではなく平均にしたのは、判断イベントの数が違うデータどうしでも比べられるようにするため。
     pub fn measure_negative_log_likelihood(
         &self,
         events: &[DecisionEvent],
