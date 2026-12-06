@@ -11,7 +11,7 @@ pub struct AveragePlayerModel {
 }
 
 impl AveragePlayerModel {
-    /// 出典: [Murphy 2022] 4.2.3 節 式 (4.25)。選んだ回数 ÷ 全部の回数（最尤推定）。
+    /// 出典: [Murphy 2022] 4.2.3 節 式 (4.25)（最尤推定）。
     ///
     /// Why not: ラプラスのならし（回数に 1 を足す）を入れないのは、本物のログには
     /// 「買う」と「見送る」の両方が十分に入っていて、確率が 0 になることはほとんど無いから。
@@ -40,7 +40,7 @@ impl AveragePlayerModel {
         ChoiceProbability::new(chosen_count as f64 / total_count as f64)
     }
 
-    /// 出典: [Murphy 2022] 10.3.2.1 節 式 (10.58)。選んだ選択肢の確率の −ln を、判断イベント1件あたりで平均する。
+    /// 出典: [Murphy 2022] 10.3.2.1 節 式 (10.58)。
     ///
     /// Why not: 4.2.1 節 式 (4.6) の合計ではなく平均にしたのは、判断イベントの数が違うデータどうしでも比べられるようにするため。
     pub fn measure_negative_log_likelihood(
