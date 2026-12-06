@@ -10,6 +10,7 @@ pub struct AveragePlayerModel {
 }
 
 impl AveragePlayerModel {
+    /// 出典: [Murphy 2022] 4.2.3 節 式 (4.25)。選んだ回数 ÷ 全部の回数（最尤推定）。
     pub fn learn(events: &[DecisionEvent]) -> Result<Self, LearnError> {
         let events_with_real_choice: Vec<&DecisionEvent> = events
             .iter()
