@@ -55,7 +55,7 @@ fun main() {
     println("Winner: ${winner.name}")
     println("Final Money: \$${winner.money}")
     println("Properties Owned: ${winner.ownedProperties.size}")
-    println("Total Assets: \$${winner.getTotalAssets()}")
+    println("Total Assets: \$${winner.calculateTotalAssets().amount}")
     println()
     println("Game Statistics:")
     println("  - Total Turns: ${gameState.turnNumber}")
@@ -70,7 +70,7 @@ fun main() {
             "  - ${player.name}: $status | " +
                 "Money: \$${player.money} | " +
                 "Properties: ${player.ownedProperties.size} | " +
-                "Total Assets: \$${player.getTotalAssets()}"
+                "Total Assets: \$${player.calculateTotalAssets().amount}"
         println(playerInfo)
     }
     println()
