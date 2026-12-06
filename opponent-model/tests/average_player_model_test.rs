@@ -128,7 +128,7 @@ fn 選ぶ余地のある判断イベントが無いと平均の人のモデル�
 }
 
 #[test]
-fn 平均の人のモデルのmeasure_negative_log_likelihoodは1件あたりの平均を返す_murphy_2022_式4_6() {
+fn 平均の人のモデルのmeasure_negative_log_likelihoodは1件あたりの平均を返す_murphy_2022_式10_58() {
     // Given: 4件のうち3件で「買う」を選んだ判断イベントと、そこから学んだ平均の人のモデル
     let events = vec![
         buy_property_decision_event(Choice::Buy),
