@@ -41,7 +41,6 @@ mod tests {
     fn 負の対数尤度は無限大でも作れる() {
         // Given / When: 無限大で負の対数尤度を作る
         // Then: 作れて、値は無限大のまま
-        // Why not: 無限大を弾かないのは、ならしを入れず、一度も選ばれなかった選択肢で −ln 0 = ∞ になるのを許すと決めたから
         assert_eq!(
             NegativeLogLikelihood::new(f64::INFINITY).value(),
             f64::INFINITY
