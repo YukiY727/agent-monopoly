@@ -11,6 +11,11 @@ pub struct AveragePlayerModel {
 
 impl AveragePlayerModel {
     /// 出典: [Murphy 2022] 4.2.3 節 式 (4.25)。選んだ回数 ÷ 全部の回数（最尤推定）。
+    ///
+    /// Why not: ラプラスのならし（回数に 1 を足す）を入れないのは、本物のログには
+    /// 「買う」と「見送る」の両方が十分に入っていて、確率が 0 になることはほとんど無いから。
+    /// 一度も選ばれなかった選択肢の確率は 0 になり、負の対数尤度は無限大になる。
+    /// 無限大が出たら、ならしを入れることを考え直す。
     pub fn learn(events: &[DecisionEvent]) -> Result<Self, LearnError> {
         let events_with_real_choice: Vec<&DecisionEvent> = events
             .iter()
