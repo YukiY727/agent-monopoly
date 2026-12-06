@@ -172,3 +172,21 @@ fn 平均の人のモデルのmeasure_negative_log_likelihoodは選ぶ余地の�
     let expected = -0.75_f64.ln();
     assert!((negative_log_likelihood.value() - expected).abs() < 1e-12);
 }
+
+#[test]
+fn 平均の人のモデルのmeasure_negative_log_likelihoodは一度も選ばれなかった選択肢で無限大を返す() {
+    // Given: 3件とも「買う」を選んだ判断イベントから学んだ平均の人のモデル（「見送る」の確率は 0）
+    let model = AveragePlayerModel::learn(&[
+        buy_property_decision_event(Choice::Buy),
+        buy_property_decision_event(Choice::Buy),
+        buy_property_decision_event(Choice::Buy),
+    ])
+    .unwrap();
+
+    // When: 「見送る」を選んだ判断イベントで、負の対数尤度を測る
+    let negative_log_likelihood =
+        model.measure_negative_log_likelihood(&[buy_property_decision_event(Choice::Pass)]);
+
+    // Then: −ln 0 なので、無限大
+    assert_eq!(negative_log_likelihood.value(), f64::INFINITY);
+}
