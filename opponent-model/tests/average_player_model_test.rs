@@ -128,7 +128,7 @@ fn 選ぶ余地のある判断イベントが無いと平均の人のモデル�
 }
 
 #[test]
-fn average_player_model_measures_mean_negative_log_likelihood_murphy_2022_eq_4_6() {
+fn 平均の人のモデルのmeasure_negative_log_likelihoodは1件あたりの平均を返す_murphy_2022_式4_6() {
     // Given: 4件のうち3件で「買う」を選んだ判断イベントと、そこから学んだ平均の人のモデル
     let events = vec![
         buy_property_decision_event(Choice::Buy),
@@ -148,7 +148,7 @@ fn average_player_model_measures_mean_negative_log_likelihood_murphy_2022_eq_4_6
 }
 
 #[test]
-fn average_player_model_measures_negative_log_likelihood_ignoring_pass_only_decision_events() {
+fn 平均の人のモデルのmeasure_negative_log_likelihoodは選ぶ余地の無い判断イベントを数えない() {
     // Given: 4件のうち3件で「買う」を選んだ判断イベントから学んだ平均の人のモデルと、
     //        測る判断イベントとして、両方選べて「買う」を選んだもの1件と、「見送る」しか選べなかったもの1件
     let model = AveragePlayerModel::learn(&[
