@@ -18,10 +18,8 @@ impl AveragePlayerModel {
     /// 一度も選ばれなかった選択肢の確率は 0 になり、負の対数尤度は無限大になる。
     /// 無限大が出たら、ならしを入れることを考え直す。
     pub fn learn(events: &[DecisionEvent]) -> Result<Self, LearnError> {
-        let events_with_room_to_choose: Vec<&DecisionEvent> = events
-            .iter()
-            .filter(|event| has_both_buy_and_pass(event))
-            .collect();
+        let events_with_room_to_choose: Vec<&DecisionEvent> =
+            keep_events_with_room_to_choose(events);
         if events_with_room_to_choose.is_empty() {
             return Err(LearnError::no_decision_events());
         }
@@ -47,10 +45,8 @@ impl AveragePlayerModel {
         &self,
         events: &[DecisionEvent],
     ) -> Result<NegativeLogLikelihood, MeasureError> {
-        let events_with_room_to_choose: Vec<&DecisionEvent> = events
-            .iter()
-            .filter(|event| has_both_buy_and_pass(event))
-            .collect();
+        let events_with_room_to_choose: Vec<&DecisionEvent> =
+            keep_events_with_room_to_choose(events);
         if events_with_room_to_choose.is_empty() {
             return Err(MeasureError::no_decision_events());
         }
@@ -62,6 +58,13 @@ impl AveragePlayerModel {
             sum_of_minus_log_probability / events_with_room_to_choose.len() as f64,
         ))
     }
+}
+
+fn keep_events_with_room_to_choose(events: &[DecisionEvent]) -> Vec<&DecisionEvent> {
+    events
+        .iter()
+        .filter(|event| has_both_buy_and_pass(event))
+        .collect()
 }
 
 /// Why not: 選択肢が1つしかなかった判断を数えないのは、
