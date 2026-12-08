@@ -18,16 +18,16 @@ impl AveragePlayerModel {
     /// 一度も選ばれなかった選択肢の確率は 0 になり、負の対数尤度は無限大になる。
     /// 無限大が出たら、ならしを入れることを考え直す。
     pub fn learn(events: &[DecisionEvent]) -> Result<Self, LearnError> {
-        let events_with_real_choice: Vec<&DecisionEvent> = events
+        let events_with_room_to_choose: Vec<&DecisionEvent> = events
             .iter()
             .filter(|event| has_both_buy_and_pass(event))
             .collect();
-        if events_with_real_choice.is_empty() {
+        if events_with_room_to_choose.is_empty() {
             return Err(LearnError::no_decision_events());
         }
         Ok(Self {
-            buy_count: count_chosen(&events_with_real_choice, Choice::Buy),
-            pass_count: count_chosen(&events_with_real_choice, Choice::Pass),
+            buy_count: count_chosen(&events_with_room_to_choose, Choice::Buy),
+            pass_count: count_chosen(&events_with_room_to_choose, Choice::Pass),
         })
     }
 
@@ -47,19 +47,19 @@ impl AveragePlayerModel {
         &self,
         events: &[DecisionEvent],
     ) -> Result<NegativeLogLikelihood, MeasureError> {
-        let events_with_real_choice: Vec<&DecisionEvent> = events
+        let events_with_room_to_choose: Vec<&DecisionEvent> = events
             .iter()
             .filter(|event| has_both_buy_and_pass(event))
             .collect();
-        if events_with_real_choice.is_empty() {
+        if events_with_room_to_choose.is_empty() {
             return Err(MeasureError::no_decision_events());
         }
-        let sum_of_minus_log_probability: f64 = events_with_real_choice
+        let sum_of_minus_log_probability: f64 = events_with_room_to_choose
             .iter()
             .map(|event| -self.predict_probability(event.chosen()).value().ln())
             .sum();
         Ok(NegativeLogLikelihood::new(
-            sum_of_minus_log_probability / events_with_real_choice.len() as f64,
+            sum_of_minus_log_probability / events_with_room_to_choose.len() as f64,
         ))
     }
 }
