@@ -50,12 +50,12 @@ impl AveragePlayerModel {
         if events_with_room_to_choose.is_empty() {
             return Err(MeasureError::no_events_with_room_to_choose());
         }
-        let sum_of_minus_log_probability: f64 = events_with_room_to_choose
+        let sum_of_negative_log_likelihood: f64 = events_with_room_to_choose
             .iter()
             .map(|event| -self.predict_probability(event.chosen()).value().ln())
             .sum();
         Ok(NegativeLogLikelihood::new(
-            sum_of_minus_log_probability / events_with_room_to_choose.len() as f64,
+            sum_of_negative_log_likelihood / events_with_room_to_choose.len() as f64,
         ))
     }
 }
