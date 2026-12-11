@@ -92,7 +92,7 @@ fn 判断イベントが無いと平均の人のモデルは学べない() {
     let result = AveragePlayerModel::learn(&events);
 
     // Then: 判断イベントが無い、という理由で学ぶのを断る
-    assert!(result.unwrap_err().is_no_decision_events());
+    assert!(result.unwrap_err().is_no_events_with_room_to_choose());
 }
 
 #[test]
@@ -124,7 +124,7 @@ fn 選ぶ余地のある判断イベントが無いと平均の人のモデル�
     let result = AveragePlayerModel::learn(&events);
 
     // Then: 数えられる判断イベントが無い、という理由で学ぶのを断る
-    assert!(result.unwrap_err().is_no_decision_events());
+    assert!(result.unwrap_err().is_no_events_with_room_to_choose());
 }
 
 #[test]
