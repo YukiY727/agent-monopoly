@@ -48,7 +48,7 @@ impl AveragePlayerModel {
         let events_with_room_to_choose: Vec<&DecisionEvent> =
             keep_events_with_room_to_choose(events);
         if events_with_room_to_choose.is_empty() {
-            return Err(MeasureError::no_decision_events());
+            return Err(MeasureError::no_events_with_room_to_choose());
         }
         let sum_of_minus_log_probability: f64 = events_with_room_to_choose
             .iter()

@@ -4,24 +4,24 @@
 pub struct MeasureError(MeasureErrorKind);
 
 impl MeasureError {
-    pub(crate) fn no_decision_events() -> Self {
-        Self(MeasureErrorKind::NoDecisionEvents)
+    pub(crate) fn no_events_with_room_to_choose() -> Self {
+        Self(MeasureErrorKind::NoEventsWithRoomToChoose)
     }
 
-    pub fn is_no_decision_events(&self) -> bool {
-        matches!(self.0, MeasureErrorKind::NoDecisionEvents)
+    pub fn is_no_events_with_room_to_choose(&self) -> bool {
+        matches!(self.0, MeasureErrorKind::NoEventsWithRoomToChoose)
     }
 }
 
 #[derive(Debug)]
 enum MeasureErrorKind {
-    NoDecisionEvents,
+    NoEventsWithRoomToChoose,
 }
 
 impl std::fmt::Display for MeasureError {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self.0 {
-            MeasureErrorKind::NoDecisionEvents => {
+            MeasureErrorKind::NoEventsWithRoomToChoose => {
                 write!(
                     formatter,
                     "選ぶ余地のある判断イベントが1件も無いので、負の対数尤度を測れません"

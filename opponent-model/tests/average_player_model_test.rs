@@ -203,5 +203,5 @@ fn 選ぶ余地のある判断イベントが無いと平均の人のモデル�
     let result = model.measure_negative_log_likelihood(&events);
 
     // Then: 数えられる判断イベントが無い、という理由で測れない
-    assert!(result.unwrap_err().is_no_decision_events());
+    assert!(result.unwrap_err().is_no_events_with_room_to_choose());
 }
