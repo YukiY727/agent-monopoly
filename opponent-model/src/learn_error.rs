@@ -4,25 +4,28 @@
 pub struct LearnError(LearnErrorKind);
 
 impl LearnError {
-    pub(crate) fn no_decision_events() -> Self {
-        Self(LearnErrorKind::NoDecisionEvents)
+    pub(crate) fn no_events_with_room_to_choose() -> Self {
+        Self(LearnErrorKind::NoEventsWithRoomToChoose)
     }
 
-    pub fn is_no_decision_events(&self) -> bool {
-        matches!(self.0, LearnErrorKind::NoDecisionEvents)
+    pub fn is_no_events_with_room_to_choose(&self) -> bool {
+        matches!(self.0, LearnErrorKind::NoEventsWithRoomToChoose)
     }
 }
 
 #[derive(Debug)]
 enum LearnErrorKind {
-    NoDecisionEvents,
+    NoEventsWithRoomToChoose,
 }
 
 impl std::fmt::Display for LearnError {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self.0 {
-            LearnErrorKind::NoDecisionEvents => {
-                write!(formatter, "判断イベントが1件も無いので、学べません")
+            LearnErrorKind::NoEventsWithRoomToChoose => {
+                write!(
+                    formatter,
+                    "選ぶ余地のある判断イベントが1件も無いので、学べません"
+                )
             }
         }
     }

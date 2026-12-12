@@ -92,7 +92,7 @@ fn 判断イベントが無いと平均の人のモデルは学べない() {
     let result = AveragePlayerModel::learn(&events);
 
     // Then: 判断イベントが無い、という理由で学ぶのを断る
-    assert!(result.unwrap_err().is_no_decision_events());
+    assert!(result.unwrap_err().is_no_events_with_room_to_choose());
 }
 
 #[test]
@@ -124,5 +124,84 @@ fn 選ぶ余地のある判断イベントが無いと平均の人のモデル�
     let result = AveragePlayerModel::learn(&events);
 
     // Then: 数えられる判断イベントが無い、という理由で学ぶのを断る
-    assert!(result.unwrap_err().is_no_decision_events());
+    assert!(result.unwrap_err().is_no_events_with_room_to_choose());
+}
+
+#[test]
+fn 平均の人のモデルのmeasure_negative_log_likelihoodは1件あたりの平均を返す_murphy_2022_式10_58() {
+    // Given: 4件のうち3件で「買う」を選んだ判断イベントと、そこから学んだ平均の人のモデル
+    let events = vec![
+        buy_property_decision_event(Choice::Buy),
+        buy_property_decision_event(Choice::Buy),
+        buy_property_decision_event(Choice::Pass),
+        buy_property_decision_event(Choice::Buy),
+    ];
+    let model = AveragePlayerModel::learn(&events).unwrap();
+
+    // When: 同じ判断イベントで、負の対数尤度を測る
+    let negative_log_likelihood = model.measure_negative_log_likelihood(&events).unwrap();
+
+    // Then: −(3 × ln 0.75 + ln 0.25) ÷ 4
+    // ln は2進数の小数で誤差なく表せないので、f64 の計算の誤差（1e-15 程度）より十分大きい 1e-12 まで許す
+    let expected = -(3.0 * 0.75_f64.ln() + 0.25_f64.ln()) / 4.0;
+    assert!((negative_log_likelihood.value() - expected).abs() < 1e-12);
+}
+
+#[test]
+fn 平均の人のモデルのmeasure_negative_log_likelihoodは選ぶ余地の無い判断イベントを数えない() {
+    // Given: 4件のうち3件で「買う」を選んだ判断イベントから学んだ平均の人のモデルと、
+    //        測る判断イベントとして、両方選べて「買う」を選んだもの1件と、「見送る」しか選べなかったもの1件
+    let model = AveragePlayerModel::learn(&[
+        buy_property_decision_event(Choice::Buy),
+        buy_property_decision_event(Choice::Buy),
+        buy_property_decision_event(Choice::Pass),
+        buy_property_decision_event(Choice::Buy),
+    ])
+    .unwrap();
+    let pass_only_line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["pass"],"chosen":"pass"}"#;
+    let events = vec![
+        buy_property_decision_event(Choice::Buy),
+        DecisionEvent::parse(pass_only_line).unwrap(),
+    ];
+
+    // When: 負の対数尤度を測る
+    let negative_log_likelihood = model.measure_negative_log_likelihood(&events).unwrap();
+
+    // Then: 選ぶ余地のなかった判断は数えず、−ln 0.75 ÷ 1
+    // ln は2進数の小数で誤差なく表せないので、f64 の計算の誤差（1e-15 程度）より十分大きい 1e-12 まで許す
+    let expected = -0.75_f64.ln();
+    assert!((negative_log_likelihood.value() - expected).abs() < 1e-12);
+}
+
+#[test]
+fn 平均の人のモデルのmeasure_negative_log_likelihoodは一度も選ばれなかった選択肢で無限大を返す() {
+    // Given: 3件とも「買う」を選んだ判断イベントから学んだ平均の人のモデル（「見送る」の確率は 0）
+    let model = AveragePlayerModel::learn(&[
+        buy_property_decision_event(Choice::Buy),
+        buy_property_decision_event(Choice::Buy),
+        buy_property_decision_event(Choice::Buy),
+    ])
+    .unwrap();
+
+    // When: 「見送る」を選んだ判断イベントで、負の対数尤度を測る
+    let negative_log_likelihood = model
+        .measure_negative_log_likelihood(&[buy_property_decision_event(Choice::Pass)])
+        .unwrap();
+
+    // Then: −ln 0 なので、無限大
+    assert_eq!(negative_log_likelihood.value(), f64::INFINITY);
+}
+
+#[test]
+fn 選ぶ余地のある判断イベントが無いと平均の人のモデルのmeasure_negative_log_likelihoodは測れない() {
+    // Given: 判断イベントから学んだ平均の人のモデルと、「見送る」しか選べなかった判断イベントだけの測るデータ
+    let model = AveragePlayerModel::learn(&[buy_property_decision_event(Choice::Buy)]).unwrap();
+    let pass_only_line = r#"{"game_id":"g1","turn":3,"seq":0,"player_id":"p2","decision_type":"buy_property","choices":["pass"],"chosen":"pass"}"#;
+    let events = vec![DecisionEvent::parse(pass_only_line).unwrap()];
+
+    // When: 負の対数尤度を測る
+    let result = model.measure_negative_log_likelihood(&events);
+
+    // Then: 数えられる判断イベントが無い、という理由で測れない
+    assert!(result.unwrap_err().is_no_events_with_room_to_choose());
 }
