@@ -78,6 +78,9 @@
 | 確率を予測する | 行い | `predict_probability` | 相手行動モデルが、ある選択肢を選ぶ確率（`ChoiceProbability`）を返すこと | — | — | — |
 | 負の対数尤度 | もの | `NegativeLogLikelihood` | 相手行動モデルが、判断イベントで実際に選ばれた選択肢に付けた確率の −ln を、判断イベント1件あたりで平均したもの。選ぶ余地の無い判断イベントは数えない。0 以上で、無限大も取る。小さいほど予測が良い | NLL(θ) | ナット（自然対数） | [Murphy 2022] 4.2.1 節 式 (4.6) は合計。ここで使う1件あたりの平均の形と、それが交差エントロピーの平均になることは 10.3.2.1 節 式 (10.58) |
 | 負の対数尤度を測る | 行い | `measure_negative_log_likelihood` | 相手行動モデルが、判断イベントに対する負の対数尤度（`NegativeLogLikelihood`）を返すこと | — | — | — |
+| 曲がり具合 | もの | `value_curvature` | θ の軸の1つ。1 より小さいほど、金額の差に鈍くなる（得のときは慎重、損のときは賭けに出る）。得と損で同じ値を使う | α | 単位なし | [Tversky & Kahneman 1992] |
+| 損失回避 | もの | `loss_aversion` | θ の軸の1つ。1 より大きいほど、同じ額の損を得より重く感じる（損の重さ ÷ 得の重さ） | λ | 単位なし（倍） | [Kahneman & Tversky 1979] |
+| 合理性 | もの | `rationality` | θ の軸の1つ。大きいほど、いつも良い選択肢を選ぶ。0 ならでたらめに選ぶ | φ | 単位なし（お金は最初の所持金で割ってそろえるため） | [McKelvey & Palfrey 1995] |
 | 読めなかったこと | もの | `ParseError` | 判断イベントの JSON を読むのに失敗したこと | — | — | — |
 | 学べなかったこと | もの | `LearnError` | 相手行動モデルが判断イベントから学ぶのに失敗したこと（例：選ぶ余地のある判断イベントが1件も無い） | — | — | — |
 | 測れなかったこと | もの | `MeasureError` | 相手行動モデルが判断イベントから負の対数尤度を測るのに失敗したこと（例：選ぶ余地のある判断イベントが1件も無い） | — | — | — |
@@ -87,6 +90,9 @@
 | 略記 | 本 |
 |---|---|
 | [Murphy 2022] | Kevin P. Murphy, *Probabilistic Machine Learning: An Introduction*, MIT Press, 2022. 式の番号はオンライン版（2025-04-18）による。https://probml.github.io/pml-book/book1.html |
+| [Kahneman & Tversky 1979] | Daniel Kahneman and Amos Tversky, "Prospect Theory: An Analysis of Decision under Risk", *Econometrica*, 47(2), 263–291, 1979. |
+| [Tversky & Kahneman 1992] | Amos Tversky and Daniel Kahneman, "Advances in Prospect Theory: Cumulative Representation of Uncertainty", *Journal of Risk and Uncertainty*, 5(4), 297–323, 1992. |
+| [McKelvey & Palfrey 1995] | Richard D. McKelvey and Thomas R. Palfrey, "Quantal Response Equilibria for Normal Form Games", *Games and Economic Behavior*, 10(1), 6–38, 1995. |
 
 ## 揃っていない名前
 
