@@ -81,6 +81,10 @@
 | 曲がり具合 | もの | `value_curvature` | θ の軸の1つ。1 より小さいほど、金額の差に鈍くなる（得のときは慎重、損のときは賭けに出る）。得と損で同じ値を使う | α | 単位なし | [Tversky & Kahneman 1992] |
 | 損失回避 | もの | `loss_aversion` | θ の軸の1つ。1 より大きいほど、同じ額の損を得より重く感じる（損の重さ ÷ 得の重さ） | λ | 単位なし（倍） | [Kahneman & Tversky 1979] |
 | 合理性 | もの | `rationality` | θ の軸の1つ。大きいほど、いつも良い選択肢を選ぶ。0 ならでたらめに選ぶ | φ | 単位なし（お金は最初の所持金で割ってそろえるため） | [McKelvey & Palfrey 1995] |
+| 先読み | 行い | （まだ無い） | 判断の選択肢ごとに、エンジンで先のターンまでサイコロを振って打ち、結果の総資産の分布を作ること。先読みの間は、自分もほかの人も決まった打ち方（今は `AlwaysPlayerStrategy`）で打つ。英語では rollout | — | — | [Tesauro & Galperin 1996] |
+| 先読みの長さ | もの | （まだ無い） | 先読みで、判断した人の手番を何回分まで進めるか。盤面を1周するのにかかる自分の手番の平均の回数にし、エンジンで測って決める | N | 自分の手番の回数 | — |
+| 先読みで振る回数 | もの | （まだ無い） | 1つの選択肢について、先読みを何回くり返すか。結果の分布は、この回数の結果（それぞれ同じ確率）で表す | M | 回 | — |
+| 共通乱数 | もの | （まだ無い） | 先読みで、どの選択肢にも同じサイコロの目の列を使うこと。運の良し悪しが選択肢に同じように入り、選択肢どうしの差のぶれが小さくなる | — | — | [Law 2015] 第11章 |
 | 読めなかったこと | もの | `ParseError` | 判断イベントの JSON を読むのに失敗したこと | — | — | — |
 | 学べなかったこと | もの | `LearnError` | 相手行動モデルが判断イベントから学ぶのに失敗したこと（例：選ぶ余地のある判断イベントが1件も無い） | — | — | — |
 | 測れなかったこと | もの | `MeasureError` | 相手行動モデルが判断イベントから負の対数尤度を測るのに失敗したこと（例：選ぶ余地のある判断イベントが1件も無い） | — | — | — |
@@ -93,6 +97,8 @@
 | [Kahneman & Tversky 1979] | Daniel Kahneman and Amos Tversky, "Prospect Theory: An Analysis of Decision under Risk", *Econometrica*, 47(2), 263–291, 1979. |
 | [Tversky & Kahneman 1992] | Amos Tversky and Daniel Kahneman, "Advances in Prospect Theory: Cumulative Representation of Uncertainty", *Journal of Risk and Uncertainty*, 5(4), 297–323, 1992. |
 | [McKelvey & Palfrey 1995] | Richard D. McKelvey and Thomas R. Palfrey, "Quantal Response Equilibria for Normal Form Games", *Games and Economic Behavior*, 10(1), 6–38, 1995. |
+| [Tesauro & Galperin 1996] | Gerald Tesauro and Gregory R. Galperin, "On-line Policy Improvement using Monte-Carlo Search", *Advances in Neural Information Processing Systems 9* (NIPS 1996), 1997. |
+| [Law 2015] | Averill M. Law, *Simulation Modeling and Analysis*, 5th ed., McGraw-Hill, 2015. 第11章は分散を減らす方法。共通乱数の節の番号は確かめていない |
 
 ## 揃っていない名前
 
