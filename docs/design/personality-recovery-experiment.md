@@ -201,4 +201,9 @@
 - 平均の人のモデルで打つ形は、2と同じ理由で今は採らない
 - 困ること：ほかの人も強気と仮定するので、ほかの人が慎重なときは家賃の出入りの見込みがずれる
 - 「ほかの人をどう見込むか」（例：相手を怖がる）も性格の違いかもしれないが、θ の3つの軸の外にある。入れるなら「軸の外」の癖としてあとで足す
-- 見直す条件：2と同じ
+- 理論には2つの考え方がある。aは2つ目に近く、bは1つ目に当たる
+  - 均衡（見込みは正しい）：QRE（McKelvey & Palfrey (1995)）は、ほかの人についての見込みが、実際の選ぶ確率と一致すると仮定する
+  - 限られた見込み：レベル k（Stahl & Wilson (1995)、Nagel (1995)）は、ほかの人を自分より単純な打ち方だと見込む
+    - Dale O. Stahl and Paul W. Wilson, "On Players' Models of Other Players: Theory and Experimental Evidence", *Games and Economic Behavior*, 10(1), 218–254, 1995.
+    - Rosemarie Nagel, "Unraveling in Guessing Games: An Experimental Study", *American Economic Review*, 85(5), 1313–1326, 1995.
+- 見直す条件：相手行動モデルが状態を見て、5つの場面を扱えるようになったら、ほかの人の手を「相手行動モデルが推定した打ち方」に差し替える。ADR-0006 の世界モデルがほかの人の手を予測するのと同じ形で、人のデータでも作れる。本当の打ち方（b）に近づけながら、実験と人のデータで作り方をそろえられる。モデルが育たないうちは、`AlwaysPlayerStrategy` のまま
